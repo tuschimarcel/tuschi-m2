@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klinik-Karriere M2</title>
+<meta name="claude:search" content="Ein gamifizierter Lern-Tracker für das zweite medizinische Staatsexamen (M2): Ein beleuchtetes Klinikgebäude zeigt den Fortschritt, jede Station ist ein Fach mit Themen, für die man drei Sterne sammelt. Mit Karriere-Leveln vom Famulus bis zum Chefarzt, Tagesaufgaben, Erfolgen, Side Quests und einem 125-Tage-Lernplan. Ähnlich einem Rollenspiel-Quest-Log oder Habit-Tracker für die Examensvorbereitung.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA eine Uniklinik in der Abenddämmerung: jedes gelernte Thema macht ein Fenster hell; dazu der Dienstausweis, der mit jeder Beförderung die Farbe wechselt
+   COLOUR Klinik-Petrol als Grundfeld, Fensterlicht-Gelb für Fortschritt, Notaufnahme-Rot als Akzent; TYPE Barlow Condensed + Barlow (Geschwister der Marathon Quest) */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f5,#0a1619);--card:light-dark(#fff,#10242a);--ink:light-dark(#0e2a2f,#e2eeec);--mute:light-dark(#506b6b,#93adab);--line:light-dark(#d5e1df,#22393e);--soft:light-dark(#e8efed,#16302f);--teal:light-dark(#0d6e67,#3cc0b1);--deep:#0a3239;--red:light-dark(#d4213a,#ff5a69);--gold:#ffc94a;--ok:light-dark(#17804b,#4cc38a);--warn:light-dark(#a46400,#f0b429);--s1:light-dark(#0f8f82,#33c5b5);--s2:light-dark(#4b55c8,#8d95ff);--s3:light-dark(#c98700,#ffc94a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0}html{scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cd{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px}
+a{color:var(--teal)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}.muted{color:var(--mute)}.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#eaf6f4;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:8px;font:800 24px/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}
+.chip{font-size:14px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap}
+.store{margin-left:auto;font-size:13px;color:#a9c4c1}
+.sbtn{min-height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center}
+.sbtn svg{width:16px;height:16px}.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs a{flex:none;color:#bfd6d3;text-decoration:none;font:700 17px "Barlow Condensed",sans-serif;padding:8px 12px 10px;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{color:#fff;border-color:var(--gold)}
+@media(max-width:700px){.top{position:static}.store{flex-basis:100%;margin:0}}@media(max-width:520px){.bar .chip{display:none}}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#heute"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#ff5a69"/><path d="M10 5h6v5h5v6h-5v5h-6v-5H5v-6h5z" fill="#fff"/></svg>Klinik-Karriere</a>
+    <span class="chip">M2 · 12.–14. Oktober 2027</span>
+    <span class="store" id="store">Speicher wird verbunden …</span>
+    <button class="sbtn" id="syncbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>Jetzt synchronisieren</span></button>
+  </div>
+  <nav class="wrap tabs" aria-label="Bereiche">
+    <a href="#heute">Heute</a><a href="#stationen">Stationen</a><a href="#dienstplan">Dienstplan</a><a href="#karriere">Karriere</a><a href="#logbuch">Logbuch</a>
+  </nav>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,#071f26 0%,#0a3239 55%,#0f4a4f 100%);color:#eaf6f4;padding:22px 0 18px}
+.hgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.badge{position:relative;background:#fdfdfb;color:#122;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;max-width:360px;width:100%;justify-self:center}
+.badge .band{background:var(--stc,#e9f1ef);color:var(--stk,#123);padding:12px 16px 10px;font:700 13px Barlow,sans-serif;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px}
+.badge .hole{position:absolute;top:8px;left:50%;width:46px;height:8px;margin-left:-23px;border-radius:9px;background:rgba(0,0,0,.25)}
+.bbody{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;padding:14px 16px 6px;align-items:center}
+.photo{width:86px;height:104px;border-radius:10px;background:#dfe9e7;overflow:hidden;display:block}
+.bname{font:800 30px/1 "Barlow Condensed",sans-serif}.btitle{font:700 19px/1.15 "Barlow Condensed",sans-serif;color:#0d6e67;margin-top:4px}
+.bstage{font-size:13px;color:#5b6f6e;margin-top:4px}
+.blvl{font:800 46px/1 "Barlow Condensed",sans-serif;color:#d4213a;text-align:center}.blvl small{display:block;font:600 12px Barlow,sans-serif;color:#5b6f6e}
+.xpbar{height:12px;margin:8px 16px 0;border-radius:9px;background:#e3ebe9;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5a69,#ffc94a);border-radius:9px;transition:width .6s}
+.xpt{font-size:13px;color:#4d6261;padding:5px 16px 0}
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed #cfdad8;margin-top:12px}
+.bstats div{padding:10px 8px;text-align:center;font-size:12px;color:#5b6f6e}.bstats b{display:block;font:800 24px/1 "Barlow Condensed",sans-serif;color:#122}
+.bld{min-width:0}.bld svg{width:100%;height:auto;display:block}
+#building{overflow-x:auto;scrollbar-width:thin}@media(max-width:700px){#building svg{min-width:720px}}
+.swipe{display:none}@media(max-width:700px){.swipe{display:inline}}
+.room{cursor:pointer}.room:hover .rw,.room:focus-visible .rw{stroke:#ffc94a;stroke-width:3}.room:focus{outline:none}
+.bcap{font-size:14px;color:#a9c4c1;margin:6px 0 0;text-align:center}
+.cdrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cd1{flex:1 1 150px;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;display:flex;align-items:baseline;gap:8px}
+.cd1 b{font:800 34px/1 "Barlow Condensed",sans-serif;color:#fff}.cd1 span{font-size:14px;color:#bfd6d3}
+</style>
+<main>
+<section id="v-heute">
+  <div class="hero">
+    <div class="wrap hgrid">
+      <div class="badge" id="badge"><div class="band"><span>KLINIKUM M2 · DIENSTAUSWEIS</span><span>Nr. 2027-10</span></div><div class="bbody"><div class="photo"></div><div><div class="bname">Marcel</div><div class="btitle">Famulus</div></div><div class="blvl">01</div></div><div class="xpbar"><i style="width:0"></i></div><div class="xpt">&nbsp;</div><div class="bstats"><div><b>0 %</b>Prüfungsreife</div><div><b>0</b>Tage Serie</div><div><b>0</b>Sterne</div></div></div>
+      <div class="bld"><div id="building" aria-label="Deine Klinik"></div><p class="bcap">Jedes helle Fenster ist gelernter Stoff. Tipp auf eine Station, um ihre Themen zu sehen.<span class="swipe"> Zum Umsehen seitlich wischen.</span></p></div>
+    </div>
+    <div class="wrap cdrow" id="countdown"></div>
+  </div>
+
+<style>
+.sec{margin-top:22px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:24px;margin-bottom:10px}.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.pri{background:var(--teal);border-color:transparent;color:#fff}.btn.red{background:var(--red);border-color:transparent;color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:default}a.btn{text-decoration:none;color:inherit}
+.quest{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.quest:first-of-type{border-top:0}.qi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:800 16px "Barlow Condensed",sans-serif}
+.quest.done .qi{background:var(--ok);color:#fff}.quest .qt{font-weight:600}.quest small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.quest.opt .qt::after{content:" · Bonus";color:var(--mute);font-weight:400}
+.qfoot{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}.qfoot b{color:var(--ink)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:420px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qb{min-height:74px;border-radius:12px;border:1px solid var(--line);background:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;text-align:left;gap:2px}
+.qb b{font:700 17px/1.1 "Barlow Condensed",sans-serif}.qb span{font-size:12px;color:var(--mute)}.qb:hover{border-color:var(--teal)}
+.big{font:800 40px/1 "Barlow Condensed",sans-serif}.bar1{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar1 i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0}.kv b{font-weight:700}
+.need{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;min-height:44px}
+.need:first-of-type{border-top:0}.need small{color:var(--mute);display:block;font-size:12px}
+</style>
+  <div class="wrap sec g2">
+    <div class="card" id="quests"></div>
+    <div class="card" id="quick"><div class="row2"><h2>Schnell eintragen</h2></div><div class="quick">
+      <button class="qb" data-act="f-topic"><b>Thema abhaken</b><span>Sterne setzen</span></button>
+      <button class="qb" data-act="f-kap"><b>AMBOSS-Kapitel</b><span>gelesen</span></button>
+      <button class="qb" data-act="f-mt"><b>Meditricks</b><span>angeschaut</span></button>
+      <button class="qb" data-act="f-kz"><b>Kreuzsession</b><span>Fragen + Quote</span></button>
+      <button class="qb" data-act="f-ak"><b>Anki</b><span>Wiederholungen</span></button>
+      <button class="qb" data-act="f-vi"><b>Oberarzt-Visite</b><span>5 Fallfragen</span></button>
+    </div></div>
+  </div>
+  <div class="wrap sec g3">
+    <div class="card" id="plancard"></div>
+    <div class="card" id="nextcard"></div>
+    <div class="card" id="laufcard"></div>
+  </div>
+  <div class="wrap sec"><div class="card" id="needcard"></div></div>
+</section>
+
+<style>
+.fl{margin-top:22px}.flh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.flh h2{font-size:22px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;display:block;width:100%}
+.fc:hover{border-color:var(--teal)}.fc h3{font-size:20px}.fc .st{font-size:13px;color:var(--mute)}
+.sb{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--soft);margin:10px 0 6px}.sb i{display:block;height:100%}
+.sb .a{background:var(--s1)}.sb .b{background:var(--s2)}.sb .c{background:var(--s3)}
+.fcm{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:6px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.inp{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;width:100%}
+.fchip{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600}
+.fchip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:transparent}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.tn{font-weight:600;font-size:15px}.tn small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.hy{display:inline-block;font:700 11px Barlow,sans-serif;color:#fff;background:var(--red);border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:2px}
+.tg{display:inline-block;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:5px;vertical-align:1px;font-weight:500}
+.fd{color:var(--warn)!important}
+.tst{display:flex;gap:5px;align-items:center}
+.sbt{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:4px;padding:0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.sbt svg{width:18px;height:18px;flex:none}.sbt[aria-pressed=true]{color:#fff;border-color:transparent}
+.sbt.b1[aria-pressed=true]{background:var(--s1)}.sbt.b2[aria-pressed=true]{background:var(--s2)}.sbt.b4[aria-pressed=true]{background:var(--s3);color:#2b1d00}
+.sbt.vi{color:var(--teal)}
+@media(max-width:640px){.sbt span{display:none}.trow{grid-template-columns:minmax(0,1fr)}.tst{justify-content:flex-start}}
+</style>
+<section id="v-stationen" hidden>
+  <div class="wrap sec">
+    <div class="row2"><h1 style="font-size:40px">Stationen</h1><span class="muted" id="stsum"></span></div>
+    <div class="tools"><div style="flex:1 1 260px"><label class="muted" for="tq" style="font-size:13px">Thema suchen</label><input class="inp" id="tq" type="search" placeholder="z. B. Herzinsuffizienz, Lithium, CTG" autocomplete="off"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end" id="tfilt"></div></div>
+    <div id="tres"></div>
+    <div id="floors"></div>
+  </div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.cal .h{font-size:12px;color:var(--mute);text-align:center;font-weight:700}
+.cd2{min-height:58px;border-radius:9px;background:var(--soft);padding:4px 5px;font-size:11px;line-height:1.2;position:relative;border:1px solid transparent;overflow:hidden}
+.cd2 .dn{font-weight:700;font-size:11px;color:var(--mute)}.cd2 b{display:block;font:700 14px/1.1 "Barlow Condensed",sans-serif;margin-top:2px}
+.cd2.done{background:var(--ok);color:#fff}.cd2.done .dn{color:#e2fff0}.cd2.buf{background:light-dark(#ffe3b3,#4a3410)}.cd2.rest{background:transparent;border-color:var(--line)}
+.cd2.res{background:light-dark(#dfe8ff,#1c2547)}.cd2.today{border:2px solid var(--red)}.cd2.exam{background:var(--red);color:#fff}.cd2.exam .dn{color:#ffe1e4}
+.cd2.race{background:light-dark(#1452f0,#3d6dff);color:#fff}.cd2.race .dn{color:#dfe8ff}.cd2.out{visibility:hidden}
+.pstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:640px){.pstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pstat div{background:var(--soft);border-radius:12px;padding:10px 12px}.pstat b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}.pstat span{font-size:13px;color:var(--mute)}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.field{display:flex;flex-direction:column;gap:3px;flex:1 1 150px}.field label{font-size:13px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;align-items:end;height:90px;margin-top:10px;position:relative}
+.wk .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--gold);font-size:12px;color:var(--warn);text-align:right;line-height:1.4}
+.wk i{display:block;background:var(--teal);border-radius:4px 4px 0 0;min-height:2px}.wk i.goal{background:var(--gold)}
+</style>
+<section id="v-dienstplan" hidden>
+  <div class="wrap sec" id="planview"></div>
+</section>
+
+<style>
+.lad{display:grid;gap:6px}
+.lv{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:11px;background:var(--soft)}
+.lv .n{font:800 24px/1 "Barlow Condensed",sans-serif;text-align:center}.lv small{display:block;color:var(--mute);font-size:12px}
+.lv.cur{outline:2px solid var(--red);background:var(--card)}.lv.lock{opacity:.55}
+.lv .dot{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.a1{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
+.a1 .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:800 15px "Barlow Condensed",sans-serif;color:var(--mute)}
+.a1.on .ic{background:var(--gold);color:#3a2700}.a1.gold .ic{background:linear-gradient(135deg,#ffe08a,#d9a520);color:#3a2700}
+.a1 b{display:block;font-size:15px}.a1 small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.a1 .pb{height:5px;border-radius:9px;background:var(--soft);margin-top:5px;overflow:hidden}.a1 .pb i{display:block;height:100%;background:var(--teal)}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sq:first-of-type{border-top:0}.sq b{font-size:16px}.sq small{display:block;color:var(--mute);font-size:13px}.sq .xp{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
+.sq.done b::after{content:" · geschafft";color:var(--ok);font-weight:600}
+.xpb{display:grid;gap:6px}.xpb div{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}.xpb em{font-style:normal;text-align:right;font-weight:700}
+</style>
+<section id="v-karriere" hidden>
+  <div class="wrap sec" id="careerview"></div>
+</section>
+
+<style>
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;overflow-x:auto;padding-bottom:4px}
+.hm i{width:12px;height:12px;border-radius:3px;background:var(--soft)}.hm i.l1{background:light-dark(#b6e3dc,#1d4f4a)}.hm i.l2{background:light-dark(#6cc6b8,#23796f)}.hm i.l3{background:light-dark(#1f9a8a,#2fb3a2)}.hm i.l4{background:light-dark(#0b5f58,#6fe3d3)}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.lg:first-of-type{border-top:0}.lg .x{font-weight:700;color:var(--red);white-space:nowrap}.lg .dl{color:var(--mute);font-size:13px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}.okt{color:var(--ok)}.wrn{color:var(--warn)}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+</style>
+<section id="v-logbuch" hidden>
+  <div class="wrap sec" id="logview"></div>
+</section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(3,15,18,.6);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;width:100%;max-width:760px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mbox h2{font-size:28px}.mhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;border-radius:11px;border:1px solid var(--line);background:var(--soft);padding:10px 12px;margin-top:8px;cursor:pointer;font-size:15px}
+.opt.right{background:var(--ok);color:#fff;border-color:transparent}.opt.wrong{background:var(--red);color:#fff;border-color:transparent}
+.toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,420px)}
+.toast{background:#0a3239;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;animation:tin .3s ease}
+.toast b{color:#ffc94a;font:800 22px "Barlow Condensed",sans-serif;white-space:nowrap}@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.lvup{text-align:center;padding:10px 0}.lvup .big{font-size:64px;color:var(--red)}
+</style>
+<div class="modal" id="modal" hidden><div class="mbox" id="panel" role="dialog" aria-modal="true" aria-labelledby="mh"></div></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>/* ---------- Inhalte: Stationen (Fächer) und Themen ----------
+   Feld: [Schlüssel, Fach, Kurzname, Station, Etage, Gewicht in % der M2-Fragen, Stations-Abzeichen, Themen]
+   Themen: * = High-Yield, #tags (ekg, abx, notfall, impf, leit, zebra, onko, psyph), getrennt durch |
+   Etagen: 0 UG, 1 EG, 2 1.OG, 3 2.OG, 4 3.OG, 5 4.OG, 6 5.OG, 7 6.OG */
+const FACH_RAW = [
+['pharma','Pharmakologie & Toxikologie','Pharma','Klinikapotheke',0,10,'Pillendreher',
+'*Pharmakokinetik & -dynamik|*Interaktionen & CYP450|*ACE-Hemmer, Sartane & Aliskiren|*Betablocker & Calciumantagonisten|*Diuretika|*Antiarrhythmika#ekg|Herzglykoside|Nitrate & Antianginosa|*Antikoagulanzien (Heparine, DOAK, VKA)|*Thrombozytenaggregationshemmer|Fibrinolytika & Antidote der Gerinnung|*Lipidsenker|*Orale Antidiabetika & GLP-1-Agonisten|*Insuline|Schilddrüsentherapeutika|*Glukokortikoide|Osteoporosemittel|*NSAR & Coxibe|*Opioide|*Nicht-Opioid-Analgetika|Lokalanästhetika|*Narkosemittel & Muskelrelaxanzien|*Betalaktam-Antibiotika#abx|*Makrolide, Tetrazykline & Aminoglykoside#abx|*Fluorchinolone, Glykopeptide & Reserveantibiotika#abx|*Tuberkulostatika#abx|*Virostatika#abx|Antimykotika#abx|Antiparasitika & Malariamittel#abx|*Zytostatika#onko|*Immunsuppressiva & Biologika|*Antidepressiva#psyph|*Antipsychotika#psyph|*Lithium & Phasenprophylaktika#psyph|*Benzodiazepine & Hypnotika#psyph|*Antiepileptika#psyph|*Parkinson-Therapeutika#psyph|Antidementiva|*Asthma- & COPD-Therapeutika|*PPI, Antiemetika & Prokinetika|Laxanzien & Antidiarrhoika|*Vegetatives Nervensystem|Antihistaminika|Hormonelle Kontrazeptiva & Hormontherapie|*Arzneimittel in Schwangerschaft & Stillzeit|*Vergiftungen & Antidote#notfall|*Alkohol- & Drogenintoxikationen#notfall|Arzneimittelrecht & klinische Prüfung|Unerwünschte Wirkungen & Pharmakovigilanz'],
+['mikro','Mikrobiologie, Virologie & Hygiene','Mikro','Mikrobiologie & Hygiene',0,4,'Keimfrei',
+'*Staphylokokken|*Streptokokken & Enterokokken|*Neisserien|*Enterobakterien|*Pseudomonas & Nonfermenter|*Clostridien|*Mykobakterien|Listerien & Corynebakterien|*Spirochäten|Chlamydien, Mykoplasmen & Rickettsien|*Haemophilus, Bordetella & Legionellen|Helicobacter & Campylobacter|*Herpesviren|*Hepatitisviren|*HIV & Retroviren|*Respiratorische Viren|Enteroviren & Noroviren|Masern-, Mumps- & Rötelnvirus|*Pilze|*Protozoen|Helminthen|*Antibiotikaresistenz & multiresistente Erreger#abx|*Erregerdiagnostik|*Sterilisation & Desinfektion|*Händehygiene & Krankenhaushygiene|*Nosokomiale Infektionen|*Infektionsschutzgesetz & Meldepflicht|*Impfstoffe & Impfprinzipien#impf|Prionen#zebra'],
+['patho','Pathologie','Patho','Pathologie',0,2,'Unterm Mikroskop',
+'*Zellschädigung, Nekrose & Apoptose|*Entzündung & Granulome|*Thrombose, Embolie & Infarkt|*Tumorpathologie: Dignität, Grading & Staging#onko|*Karzinogenese & Onkogene#onko|Immunhistochemie & Molekularpathologie|Atherosklerose|Speicherkrankheiten#zebra|Biopsie, Zytologie & Schnellschnitt|Obduktion|Ödem & Hämodynamik|Hypertrophie, Hyperplasie & Metaplasie'],
+['rechtsmed','Rechtsmedizin','Rechtsmed.','Rechtsmedizin',0,2,'Spurensicherung',
+'*Leichenschau & Todesbescheinigung|*Todeszeichen & Todeszeitschätzung|*Natürlicher & nichtnatürlicher Tod|*Stumpfe & scharfe Gewalt|Schussverletzungen|*Ersticken, Erhängen & Erwürgen|Ertrinken, Hitze- & Kältetod|Verkehrsunfall|*Kindesmisshandlung aus rechtsmedizinischer Sicht|Sexualdelikte & Spurensicherung|*Forensische Toxikologie & Blutalkohol|*Schweigepflicht, Aufklärung & Einwilligung'],
+['genetik','Humangenetik','Genetik','Humangenetik',0,1.5,'Gen-ial',
+'*Erbgänge & Stammbaumanalyse|*Autosomal-dominante Erkrankungen|*Autosomal-rezessive Erkrankungen|*X-chromosomale Erkrankungen|*Numerische & strukturelle Chromosomenaberrationen|Mitochondriale Vererbung#zebra|*Genomic Imprinting|*Trinukleotid-Repeat-Erkrankungen|*Pränataldiagnostik|*Genetische Beratung & Gendiagnostikgesetz|*Erbliche Tumorsyndrome (BRCA, Lynch)#onko|*Populationsgenetik & Hardy-Weinberg'],
+['radio','Radiologie & Nuklearmedizin','Radio','Radiologie',1,2,'Durchblick',
+'*Strahlenschutz & Strahlenbiologie|*Röntgen-Thorax-Befundung|*CT-Grundlagen & Kontrastmittel|*MRT-Grundlagen & Kontraindikationen|*Sonografie-Grundlagen|*Szintigrafie & PET|*Radiojodtherapie|*Strahlentherapie & Nebenwirkungen#onko|Interventionelle Radiologie|Bildgebung beim akuten Abdomen|*Schädel-CT bei Blutung & Infarkt|Mammografie & Screening|Skelettradiologie|Kontrastmittelreaktionen#notfall'],
+['labor','Klinische Chemie & Labormedizin','Labor','Zentrallabor',1,1.5,'Laborratte',
+'*Präanalytik & Referenzbereiche|*Testgüte: Sensitivität, Spezifität & prädiktive Werte|*Blutbild & Gerinnungsdiagnostik|*Leber- & Cholestaseparameter|*Nierenfunktion & GFR|*Kardiale Marker|*Entzündungsmarker|Elektrolyte & Blutgase im Labor|*Urin- & Liquordiagnostik|*Schilddrüsendiagnostik|Tumormarker im Labor|Qualitätssicherung (RiliBÄK)'],
+['allgmed','Allgemeinmedizin','Allgemeinmed.','Hausarzt-Ambulanz',1,1.5,'Hausbesuch',
+'*Abwendbar gefährliche Verläufe|*Prävention & Gesundheits-Check-up|*Krebsfrüherkennung#onko|*Disease-Management-Programme|*Multimorbidität & Polypharmazie|*Häufige Beratungsanlässe|Hausärztliche Versorgung & Überweisung|Hausbesuch & ambulante Palliativversorgung|Evidenzbasierte Medizin in der Praxis|Reisemedizinische Beratung'],
+['chir','Chirurgie','Chirurgie','Chirurgie & OP-Säle',2,6,'Schnittmeister',
+'*Akutes Abdomen#notfall,leit|*Appendizitis|*Ileus#notfall|*Hernien|*Divertikulitis|*Kolorektale Chirurgie|*Analerkrankungen|Ösophagus- & Magenchirurgie#onko|Bariatrische Chirurgie|Pankreas- & Leberchirurgie#onko|*Mesenterialischämie#notfall|Gastrointestinale Perforation#notfall|*Schilddrüsenchirurgie|*Mammachirurgie#onko|*Polytrauma & Schockraum#notfall|*Thoraxtrauma#notfall|*Abdominaltrauma & Milzruptur#notfall|*Verbrennungen#notfall|*Wundheilung & Wundinfektionen|*Perioperatives Management|*Postoperative Komplikationen|*Karotisstenose|Aortenchirurgie & EVAR|Varizenchirurgie|Herzchirurgie: Bypass & Klappenersatz|Thoraxchirurgie & Lungenresektion|Kinderchirurgie|Transplantationschirurgie|*Haut- & Weichteilinfektionen|Pilonidalsinus|Kleine Chirurgie & Nahttechnik'],
+['ortho','Orthopädie & Unfallchirurgie','Ortho/Unfall','Orthopädie & Unfallchirurgie',2,4,'Knochenjob',
+'*Frakturlehre & Frakturheilung|*Distale Radiusfraktur|*Proximale Femurfraktur|*Sprunggelenksfrakturen|*Wirbelkörperfrakturen|Beckenfrakturen|*Schulterluxation & Rotatorenmanschette|Klavikula- & Humerusfrakturen|*Kompartmentsyndrom#notfall|*Kreuzband- & Meniskusverletzungen|Achillessehnenruptur|*Kindliche Frakturen|*Osteomyelitis & septische Arthritis|*Coxarthrose & Gonarthrose|*Hüftdysplasie|*Morbus Perthes|*Epiphyseolysis capitis femoris|*Skoliose|Morbus Scheuermann|*Rückenschmerz|Spinalkanalstenose|*Karpaltunnelsyndrom|Fußdeformitäten & Hallux valgus|*Knochentumoren#onko|Tendopathien & Epikondylitis|Klumpfuß|Morbus Osgood-Schlatter'],
+['anae','Anästhesie, Notfall- & Intensivmedizin','Anä/Intensiv','Anästhesie & Intensivstation',2,3.5,'Tiefschlaf-Profi',
+'*Kardiopulmonale Reanimation#notfall|*Atemwegsmanagement#notfall|*Narkoseverfahren & ASA-Klassifikation|Prämedikation & Nüchternheit|*Maligne Hyperthermie#notfall|Regionalanästhesie|*Schock#notfall|*Anaphylaxie#notfall|*Akute Dyspnoe#notfall,leit|*Akuter Thoraxschmerz#notfall,leit|*Bewusstseinsstörungen & GCS#notfall|*Beatmung|*Volumentherapie & Infusionen|Analgosedierung & Delir auf Intensiv|Intensivmedizinische Scores|*Hypothermie & Ertrinken#notfall|*Hitzeschäden & Elektrounfall#notfall|Tauchunfall & Höhenkrankheit#zebra|*Massenanfall von Verletzten & Triage#notfall|*Notfallmedikamente#notfall|*Hirntoddiagnostik & Organspende'],
+['reha','Rehabilitation, Physikalische Medizin & Naturheilverfahren','Reha','Physio & Reha',2,0.5,'Wieder auf den Beinen',
+'*Rehabilitation & ICF|Physikalische Therapie|Physio- & Ergotherapie|Naturheilverfahren & Phytotherapie|Balneologie & Klimatherapie|Hilfsmittelversorgung'],
+['gyn','Gynäkologie & Geburtshilfe','Gyn','Frauenklinik & Kreißsaal',3,5,'Geburtshelfer',
+'*Menstruationszyklus & Zyklusstörungen|*Amenorrhö|*PCO-Syndrom|*Endometriose|*Uterus myomatosus|*Kontrazeption|Sterilität & Kinderwunschbehandlung|*Klimakterium & Hormonersatztherapie|*Vulvovaginale Infektionen|*Adnexitis & sexuell übertragbare Infektionen|*Zervixkarzinom & HPV-Screening#onko|*Endometriumkarzinom#onko|*Ovarialkarzinom#onko|Ovarialtumoren & Adnextorsion|*Mammakarzinom#onko|Benigne Brusterkrankungen & Mastitis|Deszensus & Harninkontinenz der Frau|*Schwangerschaftsvorsorge & Mutterpass|*Extrauteringravidität#notfall|*Abort|Hyperemesis gravidarum|*Präeklampsie, Eklampsie & HELLP#notfall|*Gestationsdiabetes|*Blutungen in der Spätschwangerschaft#notfall|*Frühgeburt & vorzeitiger Blasensprung|*Infektionen in der Schwangerschaft (TORCH)|*Rhesus-Inkompatibilität|*Physiologische Geburt|Regelwidrige Geburt & operative Entbindung|*CTG-Interpretation|*Postpartale Blutung#notfall|Wochenbett & Stillen|Mehrlingsschwangerschaft'],
+['paed','Pädiatrie','Pädiatrie','Kinderklinik',3,6,'Kinderleicht',
+'*Neugeborenen-Erstversorgung & APGAR|*Neugeborenenikterus|*Atemnotsyndrom des Frühgeborenen|*Neugeborenen-Screening|Neonatale Infektionen & Sepsis|*Angeborene Herzfehler|*Exanthematische Kinderkrankheiten|*STIKO-Impfkalender#impf|*Fieberkrampf|*Pseudokrupp & Epiglottitis#notfall|*Bronchiolitis & RSV|*Mukoviszidose|*Hypertrophe Pylorusstenose|*Invagination|Morbus Hirschsprung|*Gastroenteritis & Dehydratation beim Kind|*Kawasaki-Syndrom|*IgA-Vaskulitis (Purpura Schönlein-Henoch)|*Hämolytisch-urämisches Syndrom|*ALL im Kindesalter#onko|*Neuroblastom & Nephroblastom#onko|*Kindesmisshandlung|Plötzlicher Kindstod|*Entwicklungsmeilensteine|Wachstumsstörungen & Kleinwuchs|Pubertas praecox & tarda|*Chromosomenaberrationen (Trisomien, Turner, Klinefelter)|*Angeborene Stoffwechseldefekte (PKU, Galaktosämie)#zebra|Adrenogenitales Syndrom#zebra|Nephrotisches Syndrom im Kindesalter|Vesikoureteraler Reflux|Infantile Zerebralparese|*Rachitis & Vitamin-D-Prophylaxe|U-Untersuchungen & Vorsorge'],
+['derma','Dermatologie & Venerologie','Derma','Hautklinik',3,3,'Hautnah',
+'*Effloreszenzenlehre|*Psoriasis|*Atopische Dermatitis|*Kontaktekzem|*Urtikaria & Angioödem|*Arzneimittelexantheme, SJS & TEN#notfall|*Akne & Rosazea|*Pemphigus & bullöses Pemphigoid|*Malignes Melanom#onko|*Basalzellkarzinom#onko|*Plattenepithelkarzinom & aktinische Keratose#onko|Nävi & benigne Hauttumoren|*Impetigo & Erysipel|*Herpes simplex & Herpes zoster|*Dermatomykosen|*Skabies & Pedikulose|Lichen ruber planus|Kutaner Lupus & Dermatomyositis|Ulcus cruris|Haarerkrankungen|Kutane Lymphome#zebra|*Syphilis & STI in der Dermatologie'],
+['uro','Urologie','Uro','Urologie',3,2.5,'Steinreich',
+'*Harnwegsinfektion & Pyelonephritis|*Urolithiasis|*Benigne Prostatahyperplasie|*Prostatakarzinom#onko|*Harnblasenkarzinom#onko|*Nierenzellkarzinom#onko|*Hodentumoren#onko|*Hodentorsion#notfall|Epididymitis & Orchitis|Hydrozele & Varikozele|*Maldescensus testis|Phimose & Paraphimose|*Harninkontinenz|Neurogene Blasenfunktionsstörung|Harnverhalt#notfall|Erektile Dysfunktion|*Hämaturie-Abklärung#leit|Urosepsis & Priapismus#notfall'],
+['gastro','Gastroenterologie & Hepatologie','Gastro','Gastroenterologie & Endoskopie',4,3,'Bauchgefühl',
+'*Refluxkrankheit & Barrett-Ösophagus|Achalasie & Motilitätsstörungen|*Ösophaguskarzinom#onko|*Gastritis & Ulkuskrankheit|*Magenkarzinom#onko|*Obere gastrointestinale Blutung#notfall|Untere gastrointestinale Blutung|*Zöliakie|*Morbus Crohn|*Colitis ulcerosa|Reizdarmsyndrom|*Kolorektales Karzinom#onko|*Kolonpolypen & Darmkrebsvorsorge|*Akute Pankreatitis|Chronische Pankreatitis|*Pankreaskarzinom#onko|*Cholelithiasis & Cholezystitis|*PBC & PSC|*Virushepatitiden A–E|*Fettlebererkrankung (alkoholisch & MASLD)|*Leberzirrhose & Komplikationen|*Hepatozelluläres Karzinom#onko|*Hämochromatose|*Morbus Wilson#zebra|Autoimmunhepatitis|Akutes Leberversagen#notfall|*Ikterus-Differenzialdiagnose#leit|Malassimilation & Laktoseintoleranz|Neuroendokrine Tumoren des GI-Trakts#onko'],
+['haema','Hämatologie & Onkologie','Häma/Onko','Hämatologie & Onkologie',4,3,'Blutsbruder',
+'*Eisenmangelanämie|*Megaloblastäre Anämie (B12 & Folsäure)|*Hämolytische Anämien|*Thalassämien & Sichelzellkrankheit|Aplastische Anämie|*Akute Leukämien (AML & ALL)#onko|*Chronische myeloische Leukämie#onko|*Chronische lymphatische Leukämie#onko|*Myeloproliferative Neoplasien#onko|Myelodysplastische Syndrome#onko|*Hodgkin-Lymphom#onko|*Non-Hodgkin-Lymphome#onko|*Multiples Myelom#onko|*Hämophilie & Von-Willebrand-Syndrom|*Immunthrombozytopenie, HIT & TTP|Verbrauchskoagulopathie (DIC)|Thrombophilie & Antiphospholipid-Syndrom|*Transfusionsmedizin|Febrile Neutropenie#notfall|Onkologische Notfälle & Tumorlyse#notfall,onko|Paraneoplastische Syndrome#onko|Tumormarker, TNM & Staging#onko|Supportivtherapie in der Onkologie|Stammzelltransplantation|Splenomegalie & Asplenie|Lymphknotenschwellung#leit|Mastozytose#zebra'],
+['rheuma','Rheumatologie & Immunologie','Rheuma','Rheumatologie & Immunologie',4,1.5,'Gelenkig',
+'*Rheumatoide Arthritis|*Axiale Spondyloarthritis|Psoriasisarthritis|*Reaktive Arthritis|*Systemischer Lupus erythematodes|Systemische Sklerose|Sjögren-Syndrom|Polymyositis & Dermatomyositis|*Riesenzellarteriitis & Polymyalgia rheumatica|*ANCA-assoziierte Vaskulitiden|Panarteriitis nodosa|Morbus Behçet#zebra|*Allergien & Anaphylaxie#notfall|Angeborene & erworbene Immundefekte|Amyloidose#zebra|Fibromyalgie-Syndrom|Arthritis-Differenzialdiagnose#leit'],
+['infekt','Infektiologie & Tropenmedizin','Infektio','Infektiologie & Isolierstation',4,1.5,'Fieberkurve',
+'*Sepsis & septischer Schock#notfall|*HIV-Infektion & AIDS|*Malaria|Fieber nach Tropenaufenthalt|*Lyme-Borreliose|*Infektiöse Mononukleose|Herpesviren bei Immunsuppression|Influenza & COVID-19|*Infektiöse Gastroenteritis|*Clostridioides-difficile-Infektion|Typhus & Paratyphus|*Syphilis|Gonorrhö & Chlamydien-Infektionen|Toxoplasmose|Invasive Mykosen|Wurmerkrankungen|Fieber unklarer Genese#leit|*Impfungen im Erwachsenenalter#impf|Dengue & Tropenviren#zebra'],
+['geri','Geriatrie, Palliativ- & Schmerzmedizin','Geriatrie/Palliativ','Geriatrie & Palliativstation',4,1.5,'Alt und weise',
+'*Geriatrisches Assessment|*Sturz & Frailty|Delir im Alter|*Polypharmazie & PRISCUS-Liste|*Dekubitus|Harninkontinenz im Alter|*Symptomkontrolle in der Palliativmedizin|*Tumorschmerztherapie & WHO-Stufenschema|*Sterbephase & Sterbebegleitung|*Chronischer Schmerz & Chronifizierung|Neuropathischer Schmerz|Malnutrition im Alter'],
+['kardio','Kardiologie & Angiologie','Kardio','Kardiologie & Herzkatheter',5,4,'Herzensangelegenheit',
+'*KHK & stabile Angina pectoris#leit|*Akutes Koronarsyndrom#notfall,leit|*Herzinsuffizienz#leit|*Arterielle Hypertonie|Hypertensiver Notfall#notfall|*EKG-Grundlagen & Befundung#ekg|*Vorhofflimmern & Vorhofflattern#ekg|*Bradykarde Rhythmusstörungen & AV-Blöcke#ekg|*Supraventrikuläre Tachykardien & WPW#ekg|*Ventrikuläre Tachykardie & Kammerflimmern#ekg,notfall|Long-QT-Syndrom & plötzlicher Herztod#ekg|Herzschrittmacher & ICD#ekg|*Aortenklappenstenose|Aortenklappeninsuffizienz|*Mitralklappeninsuffizienz|Mitralklappenstenose|*Infektiöse Endokarditis|Myokarditis|*Perikarditis & Perikardtamponade#notfall|*Kardiomyopathien (HCM, DCM)|Angeborene Herzfehler im Erwachsenenalter|*Synkope#leit|Kardiogener Schock#notfall|*Periphere arterielle Verschlusskrankheit|*Akuter Extremitätenarterienverschluss#notfall|*Bauchaortenaneurysma|*Aortendissektion#notfall|*Tiefe Beinvenenthrombose|Chronisch-venöse Insuffizienz & Varikosis|Raynaud-Syndrom|Kardiovaskuläre Prävention & Risikoscores|Kardiale Amyloidose#zebra'],
+['pneumo','Pneumologie','Pneumo','Pneumologie',5,2.5,'Luftikus',
+'*Asthma bronchiale#leit|*COPD#leit|*Ambulant erworbene Pneumonie|Nosokomiale Pneumonie|*Tuberkulose|*Lungenembolie#notfall,leit|*Lungenkarzinom#onko|*Idiopathische Lungenfibrose & ILD|*Sarkoidose|*Pneumothorax#notfall|*Pleuraerguss|Mukoviszidose im Erwachsenenalter|Bronchiektasen|*Respiratorische Insuffizienz & Blutgasanalyse|ARDS|Schlafapnoe-Syndrom|Pulmonale Hypertonie|*Lungenfunktionsdiagnostik|Exogen-allergische Alveolitis|Pleuramesotheliom#onko|Alpha-1-Antitrypsin-Mangel#zebra'],
+['nephro','Nephrologie, Wasser & Elektrolyte','Nephro','Nephrologie & Dialyse',5,2,'Nierenkönig',
+'*Akute Nierenschädigung|*Chronische Nierenkrankheit|*Nephrotisches Syndrom|*Glomerulonephritiden & nephritisches Syndrom|IgA-Nephropathie|*Diabetische Nephropathie|Zystennieren (ADPKD)|Nierenarterienstenose & renale Hypertonie|Dialyse & Nierentransplantation|*Hypo- & Hypernatriämie|*Hypo- & Hyperkaliämie#notfall|*Kalzium- & Phosphathaushalt|*Säure-Basen-Störungen|Tubulointerstitielle Nephritis|Renal-tubuläre Azidosen|Ödeme-Differenzialdiagnose#leit'],
+['endo','Endokrinologie & Stoffwechsel','Endo','Endokrinologie & Diabetologie',5,2.5,'Hormongesteuert',
+'*Diabetes mellitus Typ 1|*Diabetes mellitus Typ 2|*Diabetische Ketoazidose & hyperosmolares Koma#notfall|*Hypoglykämie#notfall|Diabetische Folgeerkrankungen|*Hyperthyreose & Morbus Basedow|*Hypothyreose & Hashimoto-Thyreoiditis|*Schilddrüsenknoten & -karzinome#onko|Subakute Thyreoiditis de Quervain|*Primärer Hyperparathyreoidismus|Hypoparathyreoidismus|*Cushing-Syndrom|*Nebenniereninsuffizienz & Addison-Krise#notfall|*Primärer Hyperaldosteronismus|*Phäochromozytom|*Hypophysenadenome & Prolaktinom|Akromegalie|Hypophyseninsuffizienz|*Diabetes insipidus & SIADH|MEN-Syndrome#zebra|*Osteoporose|Adipositas & metabolisches Syndrom|*Fettstoffwechselstörungen|*Gicht & Hyperurikämie|Porphyrien#zebra'],
+['neuro','Neurologie','Neuro','Neurologie & Stroke Unit',6,6,'Nervenstark',
+'*Ischämischer Schlaganfall & TIA#notfall|*Intrazerebrale Blutung#notfall|*Subarachnoidalblutung#notfall,leit|Sinus- & Hirnvenenthrombose|*Epilepsien|*Status epilepticus#notfall|*Multiple Sklerose|*Morbus Parkinson|Atypische Parkinson-Syndrome|*Demenzen|*Migräne#leit|*Spannungs- & Clusterkopfschmerz|Trigeminusneuralgie|*Bakterielle Meningitis#notfall|*Virale Enzephalitis|Hirnabszess|*Hirntumoren (Gliome & Meningeome)#onko|*Guillain-Barré-Syndrom|*Polyneuropathien|*Myasthenia gravis|*Amyotrophe Lateralsklerose|Muskeldystrophien & Myotonien#zebra|*Periphere Nervenläsionen|*Bandscheibenvorfall & Radikulopathie|*Querschnittssyndrome|*Fazialisparese|*Schwindel (BPLS, Neuritis vestibularis)#leit|Bewusstseinsstörungen & Hirntod|Restless-Legs-Syndrom|Chorea Huntington#zebra|*Neurologische Untersuchung & Reflexe|Liquordiagnostik|Normaldruckhydrozephalus'],
+['psych','Psychiatrie & Psychotherapie','Psychiatrie','Psychiatrie',6,5,'Seelenklempner',
+'*Psychopathologischer Befund|*Depression|*Bipolare Störung|*Schizophrenie|Schizoaffektive & wahnhafte Störungen|*Angststörungen|*Zwangsstörung|*PTBS & Anpassungsstörungen|*Persönlichkeitsstörungen|*Alkoholabhängigkeit & Entzug|*Delir#notfall|*Wernicke-Enzephalopathie & Korsakow-Syndrom|*Drogenabhängigkeit|*Essstörungen|*Suizidalität & Krisenintervention#notfall|*ADHS|Autismus-Spektrum-Störung|Ticstörungen & Tourette-Syndrom|Schlafstörungen|*Psychotherapieverfahren|*Unterbringung & Betreuungsrecht|*Malignes neuroleptisches Syndrom & Serotoninsyndrom#notfall|Sexualstörungen & Geschlechtsinkongruenz|Kinder- & Jugendpsychiatrie|Dissoziative Störungen'],
+['psychosom','Psychosomatik','Psychosom.','Psychosomatik',6,1.5,'Kopf und Bauch',
+'*Somatische Belastungsstörung & funktionelle Störungen|Konversionsstörungen|*Arzt-Patienten-Kommunikation & Breaking Bad News|Psychoonkologie|Chronischer Schmerz biopsychosozial|Abwehrmechanismen & Psychodynamik|Burnout, Stress & Coping|Psychosomatik der Essstörungen'],
+['hno','HNO-Heilkunde','HNO','HNO-Klinik',6,2.5,'Ganz Ohr',
+'*Otitis media|Otitis externa|*Hörsturz & Tinnitus|*Morbus Menière|*Hörprüfungen (Weber, Rinne, Audiometrie)|Otosklerose|*Cholesteatom|*Vestibularisschwannom|*Rhinosinusitis|*Epistaxis#notfall|*Tonsillitis & Peritonsillarabszess|*Larynxkarzinom#onko|*Oropharynx- & Mundhöhlenkarzinom#onko|*Rekurrensparese|*Speicheldrüsenerkrankungen|Halszysten & -fisteln|Fremdkörper & Atemwegsnotfall#notfall'],
+['augen','Augenheilkunde','Augen','Augenklinik',6,2,'Weitblick',
+'*Rotes Auge#leit|*Konjunktivitis|*Keratitis|*Uveitis|*Akutes Winkelblockglaukom#notfall|*Offenwinkelglaukom|*Katarakt|*Diabetische Retinopathie|Hypertensive Retinopathie|*Netzhautgefäßverschlüsse#notfall|*Ablatio retinae#notfall|*Altersbedingte Makuladegeneration|Refraktionsfehler & Amblyopie|Strabismus|*Pupillenstörungen & Horner-Syndrom|*Gesichtsfeldausfälle & Sehbahn|*Verletzungen & Verätzungen des Auges#notfall'],
+['asu','Arbeits-, Sozial- & Umweltmedizin','Arbeit/Sozial','Arbeits- & Sozialmedizin',7,2,'Arbeitsschutz',
+'*Berufskrankheiten & BK-Verfahren|*Arbeitsunfall & Wegeunfall|Arbeitsmedizinische Vorsorge|*Lärm, Vibration & Strahlung am Arbeitsplatz|*Gefahrstoffe & Pneumokoniosen|*Sozialversicherungssystem (SGB)|*Arbeitsunfähigkeit, Rehabilitation & Rente|Schwerbehinderung & GdB|*Pflegeversicherung & Pflegegrade|*Gesundheitssystem & Finanzierung|*Prävention: primär, sekundär, tertiär|*Umweltmedizin|Mutterschutz & Jugendarbeitsschutz|*Nadelstichverletzung & Postexpositionsprophylaxe#notfall'],
+['epi','Epidemiologie, Biometrie & Informatik','Epi/Biometrie','Studienzentrum',7,2,'Signifikant!',
+'*Studiendesigns|*Inzidenz, Prävalenz & Mortalität|*Risikomaße: RR, ARR, NNT & Odds Ratio|*Diagnostische Tests in Studien|*Bias & Confounding|*Statistische Tests & p-Wert|Konfidenzintervalle|*Lage- & Streuungsmaße|Korrelation & Regression|Überlebenszeitanalyse|*Screening & Lead-Time-Bias|*Evidenzstufen & Metaanalysen|Datenschutz & Medizininformatik|Klinische Studienphasen'],
+['gte','Geschichte, Theorie & Ethik','Ethik','Ethikkomitee',7,1.5,'Hippokratischer Eid',
+'*Prinzipienethik|*Aufklärung, Einwilligung & Autonomie|*Patientenverfügung & Vorsorgevollmacht|*Sterbehilfe & Therapiezieländerung|*Schwangerschaftsabbruch & Präimplantationsdiagnostik|*Forschungsethik & Deklaration von Helsinki|Medizin im Nationalsozialismus|Ressourcenallokation & Organspende']
+];
+const FLOORS = ['UG · Apotheke & Institute', 'EG · Diagnostik & Ambulanz', '1. OG · Operatives Zentrum', '2. OG · Frauen, Kinder, Haut & Uro', '3. OG · Medizinische Klinik II', '4. OG · Medizinische Klinik I', '5. OG · Kopfzentrum', '6. OG · Lehre & Verwaltung'];
+
+/* ---------- Karriere-Stufen ---------- */
+const STAGES = { Studium: '#e9f1ef', PJ: '#9fd3f2', Assistenzzeit: '#2ab3a3', Facharzt: '#2f7d5b', Oberarzt: '#24407a', Chefarzt: '#7c1d33', Legende: '#d9a520' };
+const LEVELS = [
+  [0, 'Famulus', 'Studium', 'Erster Tag. Der Kittel ist noch zu groß.'],
+  [150, 'Famulus mit Stethoskop', 'Studium', 'Ein Stethoskop hängt jetzt an deinem Ausweis.'],
+  [400, 'Blutabnahme-Ass', 'Studium', 'Die Station ruft dich zuerst, wenn eine Vene schwierig ist.'],
+  [750, 'Zugangs-Profi', 'Studium', 'Kein Arm ist vor dir sicher.'],
+  [1200, 'Visitenwagen-Pilot', 'Studium', 'Du darfst den Visitenwagen schieben. Und manchmal sprechen.'],
+  [1800, 'PJler · 1. Tertial', 'PJ', 'Neuer Ausweis in Hellblau.'],
+  [2600, 'PJler · 2. Tertial', 'PJ', 'Du stellst Patienten in der Frühbesprechung vor.'],
+  [3600, 'PJler · 3. Tertial', 'PJ', 'Der Rettungswagen steht jetzt vor deiner Notaufnahme.'],
+  [4800, 'M3-Prüfling', 'PJ', 'Nur noch die Mündliche trennt dich von der Approbation.'],
+  [6300, 'Assistenzarzt', 'Assistenzzeit', 'Ausweis in Klinik-Grün, dazu dein eigener Pieper.'],
+  [8000, 'Nachtdienst-erprobt', 'Assistenzzeit', 'Über deiner Klinik geht nachts der Mond auf.'],
+  [10000, 'Stationsarzt', 'Assistenzzeit', 'Eine Station hört auf dein Kommando.'],
+  [12500, 'Notaufnahme-Rotation', 'Assistenzzeit', 'Das Notaufnahme-Schild leuchtet rot.'],
+  [15500, 'Intensiv-Rotation', 'Assistenzzeit', 'Beatmung, Katecholamine, Nerven aus Stahl.'],
+  [19000, 'Facharztprüfling', 'Assistenzzeit', 'Der Logbuch-Ordner ist endlich voll.'],
+  [23000, 'Facharzt', 'Facharzt', 'Die Urkunde hängt im Arztzimmer.'],
+  [28000, 'Funktionsoberarzt', 'Facharzt', 'Du hast jetzt den Schlüssel zum Herzkatheter.'],
+  [34000, 'Oberarzt', 'Oberarzt', 'Ausweis in Dunkelblau. Die PJler grüßen zuerst.'],
+  [41000, 'Leitender Oberarzt', 'Oberarzt', 'Du schreibst die Dienstpläne. Auch deinen.'],
+  [49000, 'Chefarzt', 'Chefarzt', 'Auf dem Dach landet dein Rettungshubschrauber.'],
+  [58000, 'Ärztlicher Direktor', 'Chefarzt', 'Ganz oben brennt jetzt Licht in deinem Büro.'],
+  [68000, 'Klinikvorstand', 'Chefarzt', 'Das Klinikum trägt dein Logo auf dem Dach.'],
+  [79000, 'Lehrstuhlinhaber', 'Legende', 'Studierende kreuzen deine Altfragen.'],
+  [91000, 'Ehrendoktor', 'Legende', 'Zwei Doktortitel. Mindestens.'],
+  [105000, 'Legende in Weiß', 'Legende', 'Goldener Ausweis. Hammerexamen? Erledigt.']
+];
+
+/* ---------- Langläufe aus der Marathon Quest (Sommer 2027) ---------- */
+const LONGRUNS = { '2027-06-13': 24, '2027-06-20': 26, '2027-06-27': 28, '2027-07-04': 20, '2027-07-11': 28, '2027-07-18': 29, '2027-07-25': 30, '2027-08-01': 20, '2027-08-08': 32, '2027-08-15': 28, '2027-08-22': 30, '2027-08-29': 20, '2027-09-05': 33, '2027-09-12': 24, '2027-09-19': 16, '2027-09-26': 42.2 };
+const EXAM = '2027-10-12', MARATHON = '2027-09-26', TRACK_START = '2026-12-01';
+</script>
+<script>window.KQ_SUPA={"url": "https://nheggcqmsplotpflrcew.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oZWdnY3Ftc3Bsb3RwZmxyY2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1Nzk1MjcsImV4cCI6MjExMjE1NTUyN30.-J_PkMXIGnH6y77z3i2dlrM0Y8fljKPFk0nTdSFRURg"};</script>
+<script>(() => {
+'use strict';
+/* ---------- Helfer ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
+const dd = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const today = () => iso(new Date());
+const wday = s => pd(s).getDay();
+const MON = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const fD = s => { const d = pd(s); return d.getDate() + '. ' + MON[d.getMonth()]; };
+const fDs = s => { const d = pd(s); return d.getDate() + '.' + (d.getMonth() + 1) + '.'; };
+const de = n => Math.round(n).toLocaleString('de-DE');
+const pc = x => Math.round(x * 100) + ' %';
+const month = s => s.slice(0, 7);
+const monday = s => addD(s, -((wday(s) + 6) % 7));
+const now = () => Date.now();
+const uid = () => now().toString(36) + Math.random().toString(36).slice(2, 6);
+const slug = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const clean = o => JSON.parse(JSON.stringify(o));
+const popc = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1);
+const plural = (n, a, b) => de(n) + ' ' + (n === 1 ? a : b);
+const tageStr = n => n === 0 ? 'heute' : n === 1 ? 'morgen' : 'in ' + de(n) + ' Tagen';
+
+/* ---------- Inhalte vorbereiten ---------- */
+const FACH = FACH_RAW.map(([k, n, s, st, fl, w, b, raw]) => ({ k, n, s, st, fl, w, b, t: raw.split('|').map(x => { const hy = x[0] === '*'; const [name, tg] = x.replace(/^\*/, '').split('#'); const sl = slug(name); return { id: k + ':' + sl, f: k, sl, n: name, hy, tags: tg ? tg.split(',') : [] }; }) }));
+const FK = Object.fromEntries(FACH.map(f => [f.k, f]));
+const TOP = new Map(); FACH.forEach(f => f.t.forEach(t => TOP.set(t.id, t)));
+const WSUM = FACH.reduce((s, f) => s + f.w, 0);
+const TAGN = { ekg: 'EKG', abx: 'Antibiotika', notfall: 'Notfall', impf: 'Impfen', leit: 'Leitsymptom', zebra: 'Zebra', onko: 'Onko', psyph: 'Psychopharmaka' };
+const INNERE = ['kardio', 'pneumo', 'gastro', 'nephro', 'endo', 'haema', 'rheuma', 'infekt'];
+const BITN = ['Gelesen', 'Gemerkt', 'Gekreuzt'], BITX = [15, 25, 40];
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
+const KIND = { kap: 'AMBOSS-Kapitel', mt: 'Meditricks', kz: 'Kreuzsession', ak: 'Anki', vi: 'Oberarzt-Visite' };
+
+/* ---------- Erfolge ---------- */
+const lvOf = xp => { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; return i; };
+const ACH = [
+  ['erst', 'Sterne', 'Erster Patient', 'Ersten Stern vergeben', 25, s => [s.stars, 1]],
+  ['hattrick', 'Sterne', 'Hattrick', 'Ein Thema mit allen drei Sternen', 50, s => [s.topics3, 1]],
+  ['st50', 'Sterne', 'Sternenstaub', '50 Sterne gesammelt', 100, s => [s.stars, 50]],
+  ['st250', 'Sterne', 'Sternbild', '250 Sterne gesammelt', 250, s => [s.stars, 250]],
+  ['st750', 'Sterne', 'Milchstraße', '750 Sterne gesammelt', 500, s => [s.stars, 750]],
+  ['st1500', 'Sterne', 'Supernova', '1.500 Sterne gesammelt', 800, s => [s.stars, 1500]],
+  ['hy100', 'Sterne', 'High-Yield-Jäger', '100 High-Yield-Themen mit drei Sternen', 400, s => [s.hy3, 100]],
+  ['rund', 'Sterne', 'Rundgang', 'In jeder Station mindestens ein Stern', 150, s => [s.fachAny, FACH.length]],
+  ['gold', 'Sterne', 'Goldstandard', 'Eine Station komplett mit drei Sternen', 300, s => [s.fachGold, 1]],
+  ['r10', 'Prüfungsreife', 'Erste Visite überstanden', 'Prüfungsreife 10 %', 75, s => [Math.floor(s.reife * 100), 10]],
+  ['r25', 'Prüfungsreife', 'Ein Viertel', 'Prüfungsreife 25 %', 150, s => [Math.floor(s.reife * 100), 25]],
+  ['r50', 'Prüfungsreife', 'Halbe Miete', 'Prüfungsreife 50 %', 300, s => [Math.floor(s.reife * 100), 50]],
+  ['r75', 'Prüfungsreife', 'Dreiviertel', 'Prüfungsreife 75 %', 500, s => [Math.floor(s.reife * 100), 75]],
+  ['r90', 'Prüfungsreife', 'Examensreif', 'Prüfungsreife 90 %', 800, s => [Math.floor(s.reife * 100), 90]],
+  ['s3', 'Serie', 'Eingearbeitet', '3 Tage Serie', 30, s => [s.best, 3]],
+  ['s7', 'Serie', 'Dienstwoche', '7 Tage Serie', 75, s => [s.best, 7]],
+  ['s21', 'Serie', 'Gewohnheitstier', '21 Tage Serie', 200, s => [s.best, 21]],
+  ['s42', 'Serie', 'Marathon-Serie', '42 Tage Serie, eine pro Kilometer', 350, s => [s.best, 42]],
+  ['s100', 'Serie', 'Hundert Dienste', '100 Tage Serie', 700, s => [s.best, 100]],
+  ['pw', 'Serie', 'Perfekte Woche', '7 Tage am Stück alle Tagesaufgaben', 250, s => [s.perfRun, 7]],
+  ['a1k', 'Anki', 'Karteikasten', '1.000 Anki-Wiederholungen', 75, s => [s.ankiTot, 1000]],
+  ['a10k', 'Anki', 'Karteikarten-Kaiser', '10.000 Anki-Wiederholungen', 300, s => [s.ankiTot, 10000]],
+  ['a50k', 'Anki', 'Spaced-Repetition-Maschine', '50.000 Anki-Wiederholungen', 700, s => [s.ankiTot, 50000]],
+  ['a0', 'Anki', 'Inbox Zero', 'Beim Abgleich keine fälligen Anki-Karten mehr', 60, s => [s.ankiZero, 1]],
+  ['k100', 'Kreuzen', 'Kreuzritter', '100 Fragen gekreuzt', 75, s => [s.kzTot, 100]],
+  ['k1k', 'Kreuzen', 'Kreuzzug', '1.000 Fragen gekreuzt', 250, s => [s.kzTot, 1000]],
+  ['k5k', 'Kreuzen', 'Altfragen-Archäologe', '5.000 Fragen gekreuzt', 700, s => [s.kzTot, 5000]],
+  ['k60', 'Kreuzen', 'Bestanden!', 'Eine Session ab 20 Fragen mit mindestens 60 %', 30, s => [s.k60, 1]],
+  ['k90', 'Kreuzen', 'Einser-Kandidat', 'Eine Session ab 30 Fragen mit mindestens 90 %', 150, s => [s.k90, 1]],
+  ['k320', 'Kreuzen', 'Hammer', '320 Fragen in einer Woche, so viele wie das ganze M2', 300, s => [s.kzWeekMax, 320]],
+  ['v1', 'Visite', 'Erste Visite', 'Eine Oberarzt-Visite gemacht', 40, s => [s.vis, 1]],
+  ['v10', 'Visite', 'Chefvisite', '10 Visiten bestanden', 200, s => [s.visPass, 10]],
+  ['v5', 'Visite', 'Fehlerfrei', 'Eine Visite mit 5 von 5', 80, s => [s.visPerf, 1]],
+  ['m42', 'Meditricks', 'Bildgedächtnis', '42 Meditricks angeschaut', 120, s => [s.mtTot, 42]],
+  ['kap100', 'AMBOSS', 'Bücherwurm', '100 AMBOSS-Kapitel eingetragen', 150, s => [s.kapTot, 100]],
+  ['lt1', 'Dienstplan', 'Dienstantritt', 'Lerntag 1 geschafft', 50, s => [s.lt, 1]],
+  ['lt25', 'Dienstplan', 'Erstes Viertel', 'Lerntag 25 geschafft', 150, s => [s.lt, 25]],
+  ['lt50', 'Dienstplan', 'Halbzeit', 'Lerntag 50 geschafft', 300, s => [s.lt, 50]],
+  ['lt75', 'Dienstplan', 'Schlussspurt', 'Lerntag 75 geschafft', 400, s => [s.lt, 75]],
+  ['lt100', 'Dienstplan', 'Zielgerade', 'Alle 100 Lerntage geschafft', 700, s => [s.lt, 100]],
+  ['puffer', 'Dienstplan', 'Puffer-Profi', 'Lerntag 50 ohne einen einzigen Puffertag', 300, s => [s.lt50clean, 1]],
+  ['frei4', 'Dienstplan', 'Work-Life-Balance', 'In der Lernphase 4 freie Tage am Stück wirklich frei', 120, s => [s.restRun, 4]],
+  ['nacht', 'Tageszeit', 'Nachtschicht', 'Etwas zwischen 23 und 4 Uhr eingetragen', 40, s => [s.night, 1]],
+  ['frueh', 'Tageszeit', 'Frühdienst', 'Etwas vor 7 Uhr eingetragen', 40, s => [s.early, 1]],
+  ['we', 'Tageszeit', 'Wochenenddienst', 'An Samstag und Sonntag derselben Woche gelernt', 40, s => [s.weekend, 1]],
+  ['doppel', 'Laufen', 'Doppelschicht', 'Am selben Tag mindestens 10 km gelaufen und alle Tagesaufgaben geschafft', 100, s => [s.doubleShift, 1]],
+  ['lrl', 'Laufen', 'Long Run & Learn', 'Nach einem Lauf ab 25 km am selben Tag noch gelernt', 100, s => [s.longLearn, 1]],
+  ['finisher', 'Laufen', 'Finisher', 'Berlin-Marathon am 26.9. gelaufen', 500, s => [s.finisher, 1]],
+  ['approb', 'Laufen', 'Doppel-Finisher', 'Marathon und M2 bestanden', 1000, s => [s.finisher && s.m2 ? 1 : 0, 1]],
+  ['zebra', 'Geheim', 'Zebra gesichtet', 'Fünf seltene Krankheitsbilder mit Stern', 80, s => [s.zebra, 5], 1],
+  ['comeback', 'Geheim', 'Comeback', 'Nach mindestens 7 Tagen Pause wieder eingestiegen', 60, s => [s.comeback, 1], 1],
+  ['m2', 'Geheim', 'Approbationsreif', 'M2 bestanden', 2000, s => [s.m2, 1], 1]
+].concat(FACH.map(f => ['st-' + f.k, 'Stationen', f.b, 'Station ' + f.st + ': jedes Thema mit mindestens einem Stern', Math.round(60 + f.w * 25), s => [s.fs[f.k].any, s.fs[f.k].n]]));
+
+/* ---------- Side Quests ---------- */
+const tagQ = (tag, min, need) => s => { const ts = [...TOP.values()].filter(t => t.tags.includes(tag)); return [ts.filter(t => popc(s.tops[t.id].m) >= min).length, need || ts.length]; };
+const SIDE = [
+  ['ekg', 'EKG-Führerschein', 'Alle EKG- und Rhythmus-Themen mit mindestens zwei Sternen.', 250, tagQ('ekg', 2)],
+  ['abx', 'Antibiotika-Sammelalbum', 'Alle Antibiotika-Themen mit zwei Sternen.', 250, tagQ('abx', 2)],
+  ['notfall', 'Notfallkoffer packen', '30 Notfall-Themen mit drei Sternen.', 400, tagQ('notfall', 3, 30)],
+  ['impf', 'Impfpass-Kontrolle', 'Impfkalender, Impfprinzipien und Erwachsenen-Impfungen mit drei Sternen.', 150, tagQ('impf', 3)],
+  ['psyph', 'Psychopharmaka-Profi', 'Alle Psychopharmaka-Themen der Apotheke mit drei Sternen.', 200, tagQ('psyph', 3)],
+  ['onko', 'Tumorboard', '30 onkologische Themen mit zwei Sternen.', 300, tagQ('onko', 2, 30)],
+  ['leit', 'Leitsymptom-Rundgang', 'Alle Leitsymptom-Themen mit mindestens einem Stern.', 200, tagQ('leit', 1)],
+  ['zebra', 'Zebra-Safari', '10 seltene Krankheitsbilder mit einem Stern.', 200, tagQ('zebra', 1, 10)],
+  ['innere', 'Innere-Rotation', 'In allen acht Stationen der Inneren mindestens ein Viertel der Sterne.', 300, s => [INNERE.filter(k => s.fs[k].p >= 0.25).length, 8]],
+  ['klein', 'Querschnitts-Aufräumer', 'In allen kleinen Fächern (bis 2 % der Fragen) die Hälfte der Themen mit Stern.', 300, s => { const ks = FACH.filter(f => f.w <= 2); return [ks.filter(f => s.fs[f.k].cov >= 0.5).length, ks.length]; }],
+  ['kinder', 'Kinderarzt-Hospitation', 'Pädiatrie: die Hälfte der Themen mit zwei Sternen.', 200, s => [s.fs.paed.two, Math.ceil(FK.paed.t.length / 2)]],
+  ['pharma7', 'Pharma-Woche', 'An 7 Tagen hintereinander einen neuen Stern in der Klinikapotheke.', 200, s => [s.pharmaRun, 7]],
+  ['mt42', 'Meditricks-Marathon', '42 Meditricks eintragen. 42,195 gehen auch.', 250, s => [s.mtTot, 42]],
+  ['probe', 'Probeexamen', 'An einem Tag mindestens 106 Fragen kreuzen, so viel wie ein Examenstag.', 300, s => [s.kzDayMax, 106]],
+  ['frueh150', 'Frühstarter', 'Vor Beginn der Lernphase 150 Themen mit mindestens einem Stern.', 300, s => [s.preAny, 150]],
+  ['ruhe', 'Ruhetag-Held', 'In der Lernphase 4 Dienstfrei-Tage hintereinander wirklich frei halten.', 150, s => [s.restRun, 4]],
+  ['podcast', 'Lern-Podcast beim Laufen', '5 AMBOSS-Audiofolgen oder Medizin-Podcasts beim lockeren Lauf hören. Selbst abhaken.', 150, s => [s.man.podcast || 0, 5], 1],
+  ['teach', 'Teach-back', '5 Themen laut jemandem erklären: Kommiliton, Mitbewohner oder Spiegel. Selbst abhaken.', 150, s => [s.man.teach || 0, 5], 1],
+  ['skizze', 'Malstunde', '10 Schemata aus dem Kopf zeichnen, etwa Gerinnung, RAAS oder Erbgänge. Selbst abhaken.', 150, s => [s.man.skizze || 0, 10], 1]
+];
+
+/* ---------- Speicher ---------- */
+const SUPA = window.KQ_SUPA || null, LSK = 'klinikkarriere-v1', CCR = 'Claude Code Remote', TRIGNAME = 'Klinik-Sync M2', KEYLS = 'kq-key';
+const KEYOK = k => typeof k === 'string' && /^[A-Za-z0-9_-]{20,64}$/.test(k);
+function readKey() {
+  let k = null; try { k = new URLSearchParams(location.search).get('k'); } catch (e) { }
+  if (KEYOK(k)) { try { localStorage.setItem(KEYLS, k); } catch (e) { } return k; }
+  try { const s2 = localStorage.getItem(KEYLS); if (KEYOK(s2)) return s2; } catch (e) { }
+  return null;
+}
+let KEY = SUPA ? (KEYOK(SUPA.k) ? SUPA.k : readKey()) : null;
+function privateScreen(msg) {
+  $('main').innerHTML = `<section class="wrap" style="padding:12vh 0"><div class="card" style="max-width:520px;margin:0 auto;text-align:center"><svg viewBox="0 0 26 26" width="48" height="48" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#ff5a69"/><path d="M10 5h6v5h5v6h-5v5h-6v-5H5v-6h5z" fill="#fff"/></svg><h1 style="font-size:34px;margin-top:10px">Klinik-Karriere</h1><p class="note">${esc(msg)}</p></div></section>`;
+  $('.tabs').hidden = true; setStore('Privat');
+}
+const COLS = ['cfg', 'topics', 'log', 'quests', 'plan', 'side', 'ach', 'visite', 'sync'];
+const S = { mode: 'init', docs: {}, dirty: new Set(), tm: {}, runs: [], health: {}, loaded: false, sig: '', view: 'heute', filt: 'alle', q: '', open: null, mcp: null, canSync: false, sample: null, prev: null, C: null, colsSeen: new Set(), vq: null, trig: null, sync: null };
+const D = p => S.docs[p];
+const DEF = { name: 'Marcel', start: '2027-06-09', rest: 0, lt: 100, wk: 6, fade: 60, m2: false };
+const cfg = () => Object.assign({}, DEF, D('cfg/main') || {});
+const WHOLE = p => p === 'cfg/main' || p === 'visite/pool' || p.startsWith('sync/');
+function mergeDoc(p, a, b) {
+  if (!a) return b; if (!b) return a;
+  if (WHOLE(p)) return ((a.t || a.at || 0) >= (b.t || b.at || 0)) ? a : b;
+  const o = Object.assign({}, a);
+  for (const k of Object.keys(b)) { const x = a[k], y = b[k]; if (k === 't') { o.t = Math.max(a.t || 0, b.t || 0); continue; } if (!x || ((y && y.t) || 0) > ((x && x.t) || 0)) o[k] = y; }
+  return o;
+}
+function setStore(t) { const el = $('#store'); if (el) el.textContent = t; }
+const storeOk = () => S.mode === 'supa' ? 'Gespeichert in deiner Datenbank' : S.mode === 'db' ? 'Gespeichert in deinem Claude-Konto' : 'Nur in diesem Browser gespeichert';
+function touch(p) { S.dirty.add(p); clearTimeout(S.tm[p]); S.tm[p] = setTimeout(() => flush(p), 500); refresh(); }
+function setKey(p, k, v) { const d = Object.assign({}, D(p) || {}); d[k] = Object.assign({}, v, { t: now() }); d.t = now(); S.docs[p] = d; touch(p); }
+function setCfg(patch) { S.docs['cfg/main'] = Object.assign({}, D('cfg/main') || {}, patch, { t: now() }); touch('cfg/main'); }
+async function flush(p) {
+  const data = S.docs[p]; if (!data) return;
+  try {
+    if (S.mode === 'supa') await rpc('mq_put', { p_rows: [{ path: 'kq/' + p, data: clean(data) }] });
+    else if (S.mode === 'db') await S.db.doc(p).set(clean(data));
+    else saveLocal();
+    if (S.docs[p] === data) S.dirty.delete(p);
+    setStore(storeOk());
+  } catch (e) { setStore('Speichern fehlgeschlagen: ' + String((e && e.message) || e).slice(0, 80)); }
+}
+function saveLocal() { try { localStorage.setItem(LSK, JSON.stringify(S.docs)); } catch (e) { } }
+function loadLocal() { try { return JSON.parse(localStorage.getItem(LSK) || 'null'); } catch (e) { return null; } }
+function ingest(remote, prefix) {
+  const out = Object.assign({}, S.docs);
+  for (const p of Object.keys(out)) if ((!prefix || p.startsWith(prefix)) && !(p in remote) && !S.dirty.has(p)) delete out[p];
+  for (const [p, r] of Object.entries(remote)) out[p] = S.dirty.has(p) ? mergeDoc(p, S.docs[p], r) : r;
+  S.docs = out;
+}
+async function rpc(fn, body) {
+  const r = await fetch(SUPA.url + '/rest/v1/rpc/' + fn, { method: 'POST', cache: 'no-store', headers: { apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ p_k: KEY }, body || {})) });
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { }
+  if (!r.ok) { const err = new Error((j && j.message) || ('HTTP ' + r.status)); err.code = j && j.code; throw err; }
+  return j;
+}
+async function sbLoad() {
+  let rows;
+  try { rows = await rpc('mq_list'); } catch (e) {
+    if (e.code === '28000' && !(SUPA && KEYOK(SUPA.k))) { try { localStorage.removeItem(KEYLS); } catch (e2) { } KEY = null; privateScreen('Dieser Link gilt nicht mehr. Öffne die Seite über deinen persönlichen Link.'); return false; }
+    setStore('Daten nicht erreichbar: ' + String(e.message).slice(0, 70)); return false; }
+  rows = Array.isArray(rows) ? rows : [];
+  const docs = {}, runs = [], health = {};
+  for (const r of rows) { if (!r || !r.path || !r.data) continue; if (r.path.startsWith('kq/')) docs[r.path.slice(3)] = r.data; else if (r.path.startsWith('runs/')) runs.push(r.data); else if (r.path.startsWith('health/')) health[r.path.slice(7)] = r.data; }
+  const sig = JSON.stringify([docs, runs.length, Object.keys(health).length]);
+  S.runs = runs; S.health = health;
+  if (sig !== S.sig) { S.sig = sig; ingest(docs, ''); }
+  setStore(storeOk()); if (!S.loaded) { S.loaded = true; S.prev = null; } refresh(); return true;
+}
+
+/* ---------- Rechnen ---------- */
+function runsByDay() {
+  const m = {}; const add = (d, km) => { if (d && km) m[d] = Math.max(m[d] || 0, km); };
+  if (S.mode === 'supa') S.runs.forEach(r => { if (r && r.kind === 'run') add(r.d, r.km); });
+  const lauf = D('sync/lauf'); if (lauf && Array.isArray(lauf.runs)) lauf.runs.forEach(r => add(r.d, r.km));
+  return m;
+}
+function calc() {
+  const c = cfg(), td = today(), act = {}, A = d => act[d] || (act[d] = { st: 0, s1: 0, deep: 0, fs: {}, kap: 0, mt: 0, kz: 0, k70: 0, ak: 0, akm: 0, vi: 0, lt: 0, qm: 0, rf: 0, xp: 0 });
+  const tops = {}, fs = {}, faded = [];
+  let stars = 0, topics3 = 0, topicsAny = 0, hy3 = 0, zebra = 0, xpStars = 0, preAny = 0;
+  for (const f of FACH) {
+    const doc = D('topics/' + f.k) || {};
+    let s = 0, any = 0, full = 0, two = 0, fd = 0, eff = 0, b1 = 0, b2 = 0, b3 = 0;
+    for (const t of f.t) {
+      const e = doc[t.sl], m = e && !e.del ? (e.m || 0) & 7 : 0, a = (e && e.a) || [];
+      const ds = [m & 1 ? a[0] : null, m & 2 ? a[1] : null, m & 4 ? a[2] : null];
+      const last = [...ds, e && e.r].filter(Boolean).sort().pop() || null;
+      const isF = !!(m && last && dd(last, td) > c.fade);
+      tops[t.id] = { m, a: ds, last, faded: isF };
+      const n = popc(m); s += n; if (n) any++; if (n >= 2) two++; if (n === 3) { full++; if (t.hy) hy3++; }
+      if (m & 1) b1++; if (m & 2) b2++; if (m & 4) b3++;
+      if (n && t.tags.includes('zebra')) zebra++;
+      if (n && ds.some(x => x && x < c.start)) preAny++;
+      eff += isF ? n * 0.75 : n; if (isF) { fd++; faded.push(t.id); }
+      ds.forEach((d, i) => { if (!d) return; const x = A(d); x.st++; x.fs[f.k] = 1; if (i === 0) x.s1++; else x.deep++; const v = Math.round(BITX[i] * (t.hy ? 1.5 : 1)); xpStars += v; x.xp += v; });
+      if (e && e.r) A(e.r).rf++;
+    }
+    const max = f.t.length * 3;
+    fs[f.k] = { s, any, full, two, fd, n: f.t.length, b1, b2, b3, p: s / max, pe: eff / max, cov: any / f.t.length };
+    stars += s; topicsAny += any; topics3 += full;
+  }
+  const reife = FACH.reduce((x, f) => x + f.w * fs[f.k].pe, 0) / WSUM;
+  /* Logbuch */
+  const logs = [];
+  for (const p of Object.keys(S.docs)) if (p.startsWith('log/')) for (const [id, e] of Object.entries(S.docs[p])) if (id !== 't' && e && !e.del && e.d) logs.push(Object.assign({ id, path: p }, e));
+  logs.sort((a, b) => (b.t || 0) - (a.t || 0));
+  const anki = D('sync/anki'), rev = (anki && anki.rev) || {};
+  let xpLogs = 0, kzTot = 0, mtTot = 0, kapTot = 0, vis = 0, visPass = 0, visPerf = 0, k60 = 0, k90 = 0, night = 0, early = 0;
+  for (const e of logs) {
+    const x = A(e.d), n = +e.n || 0; let v = 0;
+    if (e.k === 'kap') { x.kap += n; kapTot += n; v = 10 * n; }
+    else if (e.k === 'mt') { x.mt += n; mtTot += n; v = 8 * n; }
+    else if (e.k === 'kz') { const p = +e.p || 0; x.kz += n; kzTot += n; if (n >= 20 && p >= 70) x.k70 = 1; if (n >= 20 && p >= 60) k60 = 1; if (n >= 30 && p >= 90) k90 = 1; v = n + (n >= 20 ? (p >= 70 ? 25 : p >= 60 ? 10 : 0) : 0); }
+    else if (e.k === 'ak') { x.akm += n; }
+    else if (e.k === 'vi') { x.vi++; vis++; if ((e.r || 0) >= 4) visPass++; if ((e.r || 0) >= 5) visPerf = 1; v = (e.r || 0) >= 4 ? 50 : 15; }
+    xpLogs += v; x.xp += v;
+    if (e.t) { const h = new Date(e.t).getHours(); if (h >= 23 || h < 4) night = 1; if (h >= 4 && h < 7) early = 1; }
+  }
+  let xpAnki = 0, ankiTot = 0;
+  for (const d of new Set([...Object.keys(rev), ...Object.keys(act)])) {
+    if (d < TRACK_START) continue; const x = A(d); x.ak = rev[d] != null ? rev[d] : x.akm; ankiTot += x.ak; const v = Math.floor(x.ak / 5); xpAnki += v; x.xp += v;
+  }
+  /* Dienstplan */
+  const pl = planCalc(c, td);
+  pl.done.forEach(o => { const x = A(o.d); x.lt++; x.xp += 60; });
+  /* Tagesaufgaben */
+  const qman = {}, qdefs = {};
+  for (const p of Object.keys(S.docs)) if (p.startsWith('quests/')) for (const [k, e] of Object.entries(S.docs[p])) { if (k === 't' || !e) continue; if (k.includes(':')) { if (!e.del) qman[k] = 1; } else if (Array.isArray(e.q)) qdefs[k] = e.q; }
+  for (const k of Object.keys(qman)) { const [d0, qid] = k.split(':'), df = (qdefs[d0] || []).find(q => q.id === qid); if (!df || df.k !== 'frei') A(d0).qm++; }
+  const rbd = runsByDay();
+  const C = { c, td, act, tops, fs, faded, stars, topics3, topicsAny, hy3, reife, logs, anki, pl, qman, qdefs, rbd };
+  let xpQ = 0; const qday = {};
+  for (const [d, defs] of Object.entries(qdefs)) {
+    const st = defs.map(q => qDone(q, d, C)), req = defs.map((q, i) => !(i === 2 && (rbd[d] || 0) >= 18));
+    const dn = st.filter(Boolean).length, all = st.every((x, i) => x || !req[i]);
+    const v = dn * 20 + (all && dn ? 30 : 0); xpQ += v; A(d).xp += v; qday[d] = { st, req, all, dn };
+  }
+  C.qday = qday;
+  for (const d of Object.keys(act)) { const x = act[d]; x.any = !!(x.st || x.rf || x.kap || x.mt || x.kz || x.ak >= 10 || x.vi || x.lt || x.qm); }
+  /* Serie */
+  const isAct = d => act[d] && act[d].any;
+  const neutral = (d, missWeek) => { if (pl.inPhase(d)) return wday(d) === +c.rest; return !missWeek.has(monday(d)); };
+  let streak = 0; { const mw = new Set(); let d = isAct(td) ? td : addD(td, -1); for (let i = 0; i < 900 && d >= TRACK_START; i++, d = addD(d, -1)) { if (isAct(d)) streak++; else if (neutral(d, mw)) { if (!pl.inPhase(d)) mw.add(monday(d)); } else break; } }
+  let best = 0, cur = 0, comeback = 0, gap = 0, perfRun = 0, pr = 0, pharmaRun = 0, phr = 0, restRun = 0, rr = 0, weekend = 0, doubleShift = 0, longLearn = 0;
+  { const mw = new Set(); for (let d = TRACK_START; d <= td; d = addD(d, 1)) {
+      if (isAct(d)) { cur++; if (gap >= 7 && best > 0) comeback = 1; gap = 0; } else { gap++; if (!neutral(d, mw)) cur = 0; else if (!pl.inPhase(d)) mw.add(monday(d)); }
+      best = Math.max(best, cur);
+      const q = qday[d]; if (q && q.all && q.dn) { pr++; perfRun = Math.max(perfRun, pr); } else if (d < td) pr = 0;
+      if (act[d] && act[d].fs.pharma) { phr++; pharmaRun = Math.max(pharmaRun, phr); } else if (d < td) phr = 0;
+      if (pl.inPhase(d) && wday(d) === +c.rest && d < td) { if (!isAct(d)) { rr++; restRun = Math.max(restRun, rr); } else rr = 0; }
+      if (wday(d) === 0 && isAct(d) && isAct(addD(d, -1))) weekend = 1;
+      if ((rbd[d] || 0) >= 10 && q && q.all && q.dn) doubleShift = 1;
+      if ((rbd[d] || 0) >= 25 && isAct(d)) longLearn = 1;
+  } }
+  /* Kreuzen pro Woche und Tag */
+  const kzW = {}; let kzDayMax = 0; for (const [d, x] of Object.entries(act)) { if (!x.kz) continue; kzDayMax = Math.max(kzDayMax, x.kz); const w = monday(d); kzW[w] = (kzW[w] || 0) + x.kz; }
+  const kzWeekMax = Math.max(0, ...Object.values(kzW));
+  /* Statistik für Erfolge */
+  const sideDoc = D('side/main') || {}, man = {}; for (const [k, e] of Object.entries(sideDoc)) if (k !== 't' && e && !e.del) man[k] = e.c || 0;
+  let lt50clean = 0; if (pl.doneN >= 50) { const d50 = pl.done[49].d; if (pl.work.filter(w => w < d50).length <= 49) lt50clean = 1; }
+  const st = { stars, topics3, topicsAny, hy3, reife, fs, tops, zebra, preAny, best, streak, perfRun, pharmaRun, restRun, comeback, weekend, night, early, doubleShift, longLearn,
+    fachAny: FACH.filter(f => fs[f.k].any).length, fachGold: FACH.filter(f => fs[f.k].full === fs[f.k].n).length,
+    ankiTot, ankiZero: anki && anki.due === 0 ? 1 : 0, kzTot, kzDayMax, kzWeekMax, k60, k90, vis, visPass, visPerf, mtTot, kapTot,
+    lt: pl.doneN, lt50clean, finisher: (rbd[MARATHON] || 0) >= 40 ? 1 : 0, m2: c.m2 ? 1 : 0, man };
+  const achs = ACH.map(([id, cat, name, desc, xp, fn, secret]) => { const [cur, goal] = fn(st); return { id, cat, name, desc, xp, secret: !!secret, cur: Math.min(cur, goal), goal, on: cur >= goal }; });
+  const sides = SIDE.map(([id, name, desc, xp, fn, manual]) => { const [cur, goal] = fn(st); return { id, name, desc, xp, manual: !!manual, cur: Math.min(cur, goal), goal, on: cur >= goal }; });
+  const xpAch = achs.filter(a => a.on).reduce((s, a) => s + a.xp, 0), xpSide = sides.filter(a => a.on).reduce((s, a) => s + a.xp, 0), xpPlan = pl.doneN * 60;
+  const xpB = { Sterne: xpStars, Lerneinträge: xpLogs, Anki: xpAnki, Tagesaufgaben: xpQ, Lerntage: xpPlan, Erfolge: xpAch, 'Side Quests': xpSide };
+  const xp = Object.values(xpB).reduce((a, b) => a + b, 0), lv = lvOf(xp);
+  Object.assign(C, { st, achs, sides, xpB, xp, lv, streak, best });
+  return C;
+}
+function planCalc(c, td) {
+  const start = c.start, end = addD(EXAM, -1), rest = +c.rest, lt = Math.max(1, +c.lt || 100), days = [];
+  for (let d = start; d <= end; d = addD(d, 1)) days.push(d);
+  const work = days.filter(d => wday(d) !== rest), doc = D('plan/main') || {};
+  const done = Object.entries(doc).filter(([k, e]) => k.startsWith('lt') && e && !e.del && e.d).map(([k, e]) => ({ n: +k.slice(2), d: e.d })).sort((a, b) => a.n - b.n);
+  const doneN = done.length, past = work.filter(d => d < td).length, buf = work.length - lt;
+  const elapsed = past + (work.includes(td) && done.some(o => o.d === td) ? 1 : 0), used = Math.max(0, elapsed - doneN);
+  return { start, end, rest, lt, days, work, done, doneN, past, buf, used, left: buf - used, inPhase: d => d >= start && d <= end, active: td >= start && td <= end, before: td < start };
+}
+const qDone = (q, d, C) => !!C.qman[d + ':' + q.id] || qEval(q, d, C);
+function qEval(q, d, C) {
+  const a = C.act[d]; if (!a) return false;
+  switch (q.k) {
+    case 'star': return !!a.fs[q.f];
+    case 'deep': return a.deep > 0;
+    case 'read': return a.s1 > 0 || a.kap > 0;
+    case 'fresh': { const t = C.tops[q.tp]; return !!t && t.last === d; }
+    case 'anki': return (a.ak || 0) >= q.n;
+    case 'kreuz': return a.kz >= q.n;
+    case 'kreuz70': return a.k70 > 0;
+    case 'mt': return a.mt > 0;
+    case 'visite': return a.vi > 0;
+    case 'lt': return a.lt > 0;
+    default: return false;
+  }
+}
+function poolItems() { const p = D('visite/pool'); const used = new Set((S.C ? S.C.logs : []).filter(e => e.k === 'vi' && e.pool).map(e => e.tp + '@' + e.pool)); return p && p.items ? Object.entries(p.items).filter(([id, x]) => x && Array.isArray(x.q) && TOP.has(id) && !used.has(id + '@' + x.at)).map(([id, x]) => ({ id, q: x.q, at: x.at, src: x.src })) : []; }
+const visiteAvail = () => !!S.sample || poolItems().length > 0;
+function genQuests(d, C) {
+  const c = C.c, seed = hash(d);
+  if (C.pl.inPhase(d)) return wday(d) === +c.rest ? [{ id: 'q1', k: 'frei' }] : [{ id: 'q1', k: 'lt' }, { id: 'q2', k: 'kreuz70', n: 20 }, { id: 'q3', k: 'anki', n: 100 }];
+  const rank = FACH.map(f => ({ f, x: f.w * (1 - C.fs[f.k].p) + (hash(d + f.k) % 100) / 2000 })).sort((a, b) => b.x - a.x).slice(0, 6);
+  const f = rank[seed % rank.length].f, cand = f.t.filter(t => !C.tops[t.id].m), tp = (cand.find(t => t.hy) || cand[0] || f.t[0]).id;
+  const opts = ['anki', 'kreuz', 'mt'].concat(visiteAvail() ? ['visite'] : []), k2 = opts[(seed >>> 3) % opts.length];
+  const q2 = k2 === 'anki' ? { id: 'q2', k: 'anki', n: 50 } : k2 === 'kreuz' ? { id: 'q2', k: 'kreuz', n: 20 } : { id: 'q2', k: k2 };
+  let q3;
+  if (C.faded.length) q3 = { id: 'q3', k: 'fresh', tp: C.faded[(seed >>> 5) % C.faded.length] };
+  else { const ones = [...TOP.values()].filter(t => { const m = C.tops[t.id].m; return m && popc(m) < 3; }); q3 = ones.length ? { id: 'q3', k: 'deep', tp: ones[(seed >>> 5) % ones.length].id } : { id: 'q3', k: 'read' }; }
+  return [{ id: 'q1', k: 'star', f: f.k, tp }, q2, q3];
+}
+function qText(q, C, done) {
+  const t = q.tp && TOP.get(q.tp), next = C.pl.doneN + (done ? 0 : 1);
+  switch (q.k) {
+    case 'star': return ['Neuer Stern auf Station ' + FK[q.f].s, t ? 'Vorschlag: ' + t.n : ''];
+    case 'deep': return ['Einen zweiten oder dritten Stern holen', t ? 'Zum Beispiel: ' + t.n : ''];
+    case 'read': return ['Ein Thema lesen', 'Stern „Gelesen“ setzen oder ein AMBOSS-Kapitel eintragen'];
+    case 'fresh': return ['Auffrischen: ' + (t ? t.n : 'ein Thema'), t && C.tops[q.tp].last ? 'Zuletzt angefasst am ' + fD(C.tops[q.tp].last) : ''];
+    case 'anki': return ['Anki: ' + de(q.n) + ' Wiederholungen', C.anki ? 'Kommt automatisch über das Anki-Add-on' : 'Unter „Anki“ eintragen'];
+    case 'kreuz': return [de(q.n) + ' Fragen kreuzen', 'Als Kreuzsession eintragen'];
+    case 'kreuz70': return ['Kreuzsession mit mindestens 70 %', 'ab ' + q.n + ' Fragen'];
+    case 'mt': return ['Einen Meditrick ansehen', 'Danach unter „Meditricks“ eintragen'];
+    case 'visite': return ['Eine Oberarzt-Visite machen', '5 Fallfragen, ab 4 richtigen gibt es den dritten Stern'];
+    case 'lt': return [done ? 'Lerntag ' + next + ' geschafft' : next <= C.pl.lt ? 'Lerntag ' + next + ' abschließen' : 'Wiederholungstag', done ? 'Stark. Morgen geht es weiter.' : 'Im Dienstplan abhaken'];
+    case 'frei': return ['Dienstfrei: heute wirklich frei machen', 'Erholung gehört zum Plan. Abhaken, wenn du den Tag genossen hast.'];
+    default: return ['Aufgabe', ''];
+  }
+}
+
+/* ---------- Gebäude ---------- */
+function stageOf(lv) { return LEVELS[lv][2]; }
+function building(C) {
+  const lv = C.lv, X0 = 70, X1 = 930, H = 58, T = 78, fy = i => i === 0 ? 506 : T + (7 - i) * H;
+  const bright = 0.35 + 0.65 * Math.min(1, C.reife * 1.4);
+  let s = `<svg viewBox="0 0 1000 590" role="img" aria-labelledby="bt"><title id="bt">Deine Klinik: ${pc(C.reife)} Prüfungsreife</title><defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  for (let i = 0; i < 26; i++) { const h = hash('stern' + i); const x = 20 + h % 960, y = 6 + (h >>> 10) % 52; if (x > 110 && x < 460 && y > 20) continue; s += `<circle cx="${x}" cy="${y}" r="${1 + (h >>> 20) % 2}" fill="#fff" opacity="${0.25 + ((h >>> 4) % 50) / 100}"/>`; }
+  if (lv >= 10) s += `<circle cx="958" cy="30" r="16" fill="#fdf3c8"/><circle cx="951" cy="24" r="14" fill="#0b2a31"/>`;
+  s += `<rect x="${X0 - 12}" y="${T - 8}" width="${X1 - X0 + 24}" height="${488 - T + 8}" fill="#16343a"/><rect x="${X0 - 16}" y="${T - 12}" width="${X1 - X0 + 32}" height="8" rx="2" fill="#24484f"/>`;
+  const sign = lv >= 21 ? 'KLINIKUM TUSCHI' : 'KLINIKUM M2';
+  s += `<rect x="120" y="26" width="330" height="40" rx="5" fill="#0f2a30" stroke="#2c5359"/><text x="285" y="55" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="30" fill="#ffc94a" opacity="${bright.toFixed(2)}" letter-spacing="3"${C.reife > 0.05 ? ' filter="url(#gl)"' : ''}>${sign}</text><rect x="150" y="66" width="6" height="4" fill="#2c5359"/><rect x="414" y="66" width="6" height="4" fill="#2c5359"/>`;
+  s += `<rect x="560" y="40" width="90" height="30" fill="#1d3f45"/><rect x="574" y="48" width="18" height="12" fill="#0e2328"/><rect x="600" y="48" width="18" height="12" fill="#0e2328"/>`;
+  s += `<ellipse cx="826" cy="62" rx="58" ry="9" fill="#24484f"/><text x="826" y="67" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14" fill="#9fc7c2">H</text>`;
+  if (lv >= 19) s += `<g transform="translate(790 22)"><rect x="8" y="22" width="56" height="18" rx="9" fill="#e8eef0"/><rect x="58" y="27" width="44" height="5" fill="#e8eef0"/><rect x="96" y="20" width="5" height="14" fill="#d4213a"/><rect x="14" y="25" width="18" height="9" rx="3" fill="#7fb3d5"/><rect x="2" y="15" width="74" height="3" fill="#c9d4d6"/><rect x="34" y="17" width="4" height="6" fill="#c9d4d6"/><rect x="30" y="40" width="3" height="6" fill="#c9d4d6"/><rect x="52" y="40" width="3" height="6" fill="#c9d4d6"/><rect x="22" y="45" width="40" height="2" fill="#c9d4d6"/><path d="M40 29h6v-4h3v4h6v3h-6v4h-3v-4h-6z" fill="#d4213a"/></g>`;
+  s += `<rect x="0" y="488" width="1000" height="102" fill="#1a1712"/><rect x="0" y="486" width="1000" height="4" fill="#2f5d4a"/><rect x="${X0 - 12}" y="${502}" width="${X1 - X0 + 24}" height="${H + 4}" fill="#10262c"/>`;
+  for (const bx of [18, 44, 954, 978]) s += `<circle cx="${bx}" cy="476" r="12" fill="#1f4a3c"/><rect x="${bx - 2}" y="476" width="4" height="12" fill="#2d2418"/>`;
+  const FN = ['UG', 'EG', '1. OG', '2. OG', '3. OG', '4. OG', '5. OG', '6. OG'];
+  for (let i = 7; i >= 0; i--) {
+    const y = fy(i), rooms = FACH.filter(f => f.fl === i), reserve = i === 1 ? 156 : i === 7 ? 84 : 0;
+    const avail = X1 - X0 - reserve, gap = 6, minW = 76, wsum = rooms.reduce((a, f) => a + f.w, 0);
+    const free = avail - rooms.length * minW - (rooms.length - 1) * gap;
+    s += `<text x="${X0 - 18}" y="${y + 33}" text-anchor="end" font-family="Barlow,sans-serif" font-size="12" font-weight="700" fill="#7fa3a0">${FN[i]}</text>`;
+    let x = X0;
+    for (const f of rooms) {
+      const w = minW + free * f.w / wsum, fsx = C.fs[f.k], cols = Math.max(1, Math.floor((w - 12) / 16)), rows = 2, tot = cols * rows;
+      const lit = Math.round(fsx.pe * tot), gold = Math.round(fsx.b3 / fsx.n * tot);
+      const order = [...Array(tot).keys()].sort((a, b) => hash(f.k + a) - hash(f.k + b)), rank = new Map(order.map((v, j) => [v, j]));
+      const lbl = f.s.length * 7.2 > w - 12 ? f.s.slice(0, Math.max(3, Math.floor((w - 16) / 7.2))) + '.' : f.s;
+      s += `<g class="room" data-act="station" data-f="${f.k}" tabindex="0" role="button" aria-label="${esc(f.st)}: ${pc(fsx.p)} der Sterne"><title>${esc(f.st)} · ${pc(fsx.p)}</title><rect class="rw" x="${x.toFixed(1)}" y="${y + 4}" width="${w.toFixed(1)}" height="${H - 8}" rx="3" fill="${i === 0 ? '#14303a' : '#1d3f45'}" stroke="#0d272c"/>`;
+      s += `<text x="${(x + 7).toFixed(1)}" y="${y + 19}" font-family="Barlow,sans-serif" font-size="12.5" font-weight="700" fill="#d7ecea">${esc(lbl)}</text>`;
+      if (fsx.cov === 1) s += `<path d="M${(x + w - 16).toFixed(1)} ${y + 8}v13M${(x + w - 16).toFixed(1)} ${y + 8}l10 3.5-10 3.5" stroke="#ffc94a" stroke-width="2" fill="#ffc94a"/>`;
+      let win = '', glow = '';
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const idx = r * cols + k, j = rank.get(idx), on = j < lit, g = j < gold; const wx = x + 7 + k * 16, wy = y + 26 + r * 14; const el = `<rect x="${wx.toFixed(1)}" y="${wy}" width="10" height="9" rx="1.5" fill="${on ? (g ? '#fff4d1' : '#ffc94a') : '#0e2328'}"/>`; if (on) glow += el; else win += el; }
+      s += win + (glow ? `<g filter="url(#gl)">${glow}</g>` : '') + '</g>';
+      x += w + gap;
+    }
+    if (i === 7) s += `<rect x="${X1 - 78}" y="${y + 4}" width="78" height="${H - 8}" rx="3" fill="#24484f"/><text x="${X1 - 72}" y="${y + 19}" font-family="Barlow,sans-serif" font-size="12" font-weight="700" fill="#a9c4c1">Direktion</text><rect x="${X1 - 66}" y="${y + 26}" width="54" height="22" rx="2" fill="${lv >= 20 ? '#ffc94a' : '#0e2328'}"${lv >= 20 ? ' filter="url(#gl)"' : ''}/>`;
+    if (i === 1) {
+      const nx = X1 - 150, on = lv >= 12;
+      s += `<rect x="${nx}" y="${y + 4}" width="150" height="${H - 4}" fill="#e9eef0"/><rect x="${nx + 8}" y="${y + 9}" width="134" height="17" rx="3" fill="${on ? '#d4213a' : '#6b3a40'}"${on ? ' filter="url(#gl)"' : ''}/><text x="${nx + 75}" y="${y + 22}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14" fill="#fff" letter-spacing="1.5">NOTAUFNAHME</text><rect x="${nx + 20}" y="${y + 30}" width="44" height="${H - 30}" fill="#9fc7c2" opacity=".55"/><rect x="${nx + 41}" y="${y + 30}" width="2" height="${H - 30}" fill="#e9eef0"/>`;
+      if (lv >= 7) s += `<g transform="translate(${nx + 70} ${y + 26})"><rect x="0" y="6" width="70" height="26" rx="4" fill="#fff"/><rect x="48" y="0" width="22" height="18" rx="3" fill="#fff"/><rect x="52" y="4" width="14" height="9" rx="2" fill="#7fb3d5"/><rect x="0" y="20" width="70" height="4" fill="#d4213a"/><path d="M14 9h5v4h4v5h-4v4h-5v-4h-4v-5h4z" fill="#d4213a"/><rect x="52" y="-3" width="10" height="3" rx="1" fill="#3d7bff"/><circle cx="14" cy="33" r="5" fill="#222"/><circle cx="56" cy="33" r="5" fill="#222"/></g>`;
+    }
+  }
+  return s + '</svg>';
+}
+function photo(lv) {
+  const stc = STAGES[stageOf(lv)];
+  return `<svg viewBox="0 0 86 104" width="86" height="104" aria-hidden="true"><rect width="86" height="104" fill="#dfe9e7"/><path d="M8 104c2-22 14-32 35-32s33 10 35 32z" fill="#fbfbf8" stroke="#cfd8d6"/><path d="M33 74l10 14 10-14" fill="${stc}"/><path d="M43 88v16" stroke="#cfd8d6"/><circle cx="43" cy="44" r="19" fill="#e9c6a5"/><path d="M24 41c0-14 9-21 19-21s19 7 19 21c-4-7-11-10-19-10s-15 3-19 10z" fill="#5b3a28"/>${lv >= 1 ? '<path d="M30 74c-2 10 2 18 10 19M56 74c2 9-1 15-6 18" fill="none" stroke="#333" stroke-width="2"/><circle cx="50" cy="92" r="3.5" fill="#888"/>' : ''}${lv >= 9 ? '<rect x="60" y="80" width="12" height="8" rx="1.5" fill="#333"/><rect x="62" y="82" width="8" height="3" fill="#7fe3d0"/>' : ''}</svg>`;
+}
+
+/* ---------- Darstellung ---------- */
+function refresh() {
+  const C = calc(); S.C = C;
+  if (S.loaded) { if (persist(C)) return; celebrate(C); }
+  renderHeader(C); renderView(C);
+  if (S.open) renderOpen(C);
+}
+function persist(C) {
+  const td = C.td, m = 'quests/' + month(td), doc = D(m) || {}, upd = {};
+  if (!doc[td] || !Array.isArray(doc[td].q)) upd[td] = { q: genQuests(td, C) };
+  else doc[td].q.forEach(q => { const k = td + ':' + q.id; if (q.k !== 'frei' && !C.qman[k] && qEval(q, td, C)) upd[k] = { auto: 1 }; });
+  const ad = D('ach/main') || {}, neu = C.achs.filter(a => a.on && !(ad[a.id] && !ad[a.id].del));
+  if (neu.length) { const d = Object.assign({}, ad); neu.forEach(a => { d[a.id] = { d: td, t: now() }; }); d.t = now(); S.docs['ach/main'] = d; S.dirty.add('ach/main'); clearTimeout(S.tm['ach/main']); S.tm['ach/main'] = setTimeout(() => flush('ach/main'), 800); }
+  if (!Object.keys(upd).length) return false;
+  const d = Object.assign({}, doc); for (const [k, v] of Object.entries(upd)) d[k] = Object.assign({}, v, { t: now() }); d.t = now(); S.docs[m] = d; touch(m); return true;
+}
+function celebrate(C) {
+  const on = new Set(C.achs.filter(a => a.on).map(a => a.id));
+  if (!S.prev) { S.prev = { lv: C.lv, on, xp: C.xp }; return; }
+  if (C.lv > S.prev.lv) levelUp(C.lv);
+  for (const a of C.achs) if (a.on && !S.prev.on.has(a.id)) toast('+' + de(a.xp), 'Erfolg freigeschaltet: <b style="color:#fff;font:inherit">' + esc(a.name) + '</b>');
+  S.prev = { lv: C.lv, on, xp: C.xp };
+}
+function renderHeader(C) {
+  const views = ['heute', 'stationen', 'dienstplan', 'karriere', 'logbuch'];
+  $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + S.view ? 'page' : 'false'));
+  views.forEach(v => { const el = $('#v-' + v); if (el) el.hidden = v !== S.view; });
+}
+function renderView(C) {
+  const ae = document.activeElement, sec = $('#v-' + S.view);
+  if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.id !== 'tq' && sec && sec.contains(ae)) return;
+  if (S.view === 'heute') renderHeute(C);
+  else if (S.view === 'stationen') renderStationen(C);
+  else if (S.view === 'dienstplan') renderPlan(C);
+  else if (S.view === 'karriere') renderKarriere(C);
+  else renderLog(C);
+}
+function lvInfo(C) {
+  const L = LEVELS[C.lv], N = LEVELS[C.lv + 1], need = N ? N[0] - C.xp : 0, frac = N ? (C.xp - L[0]) / (N[0] - L[0]) : 1;
+  return { L, N, need, frac };
+}
+function renderHeute(C) {
+  const c = C.c, td = C.td, li = lvInfo(C), stg = stageOf(C.lv), stc = STAGES[stg], dark = ['Assistenzzeit', 'Facharzt', 'Oberarzt', 'Chefarzt'].includes(stg);
+  $('#badge').innerHTML = `<div class="hole"></div><div class="band" style="--stc:${stc};--stk:${dark ? '#fff' : '#123'}"><span>KLINIKUM M2 · DIENSTAUSWEIS</span><span>${esc(stg)}</span></div>
+    <div class="bbody"><div class="photo">${photo(C.lv)}</div><div><div class="bname">${esc(c.name)}</div><div class="btitle">${esc(li.L[1])}</div><div class="bstage">Stufe ${C.lv + 1} von ${LEVELS.length}</div></div><div class="blvl">${pad(C.lv + 1)}<small>Level</small></div></div>
+    <div class="xpbar"><i style="width:${(li.frac * 100).toFixed(1)}%"></i></div>
+    <div class="xpt">${de(C.xp)} XP${li.N ? ' · noch ' + de(li.need) + ' bis ' + esc(li.N[1]) : ' · höchste Stufe erreicht'}</div>
+    <div class="bstats"><div><b>${pc(C.reife)}</b>Prüfungsreife</div><div><b>${de(C.streak)}</b>${C.streak === 1 ? 'Tag Serie' : 'Tage Serie'}</div><div><b>${de(C.stars)}</b>Sterne</div></div>`;
+  $('#building').innerHTML = building(C);
+  const toExam = dd(td, EXAM), toStart = dd(td, c.start), toRace = dd(td, MARATHON);
+  $('#countdown').innerHTML = [toExam >= 0 ? `<div class="cd1"><b>${de(toExam)}</b><span>${toExam === 1 ? 'Tag' : 'Tage'} bis zum M2</span></div>` : '',
+    toStart > 0 ? `<div class="cd1"><b>${de(toStart)}</b><span>Tage bis zur Lernphase (${fD(c.start)})</span></div>` : C.pl.active ? `<div class="cd1"><b>${C.pl.doneN}/${C.pl.lt}</b><span>Lerntage geschafft</span></div>` : '',
+    toRace >= 0 ? `<div class="cd1"><b>${de(toRace)}</b><span>Tage bis zum Berlin-Marathon</span></div>` : ''].join('');
+  /* Tagesaufgaben */
+  const defs = ((D('quests/' + month(td)) || {})[td] || {}).q || genQuests(td, C), qd = C.qday[td] || { st: defs.map(q => qDone(q, td, C)), req: defs.map(() => true) };
+  const lr = (C.rbd[td] || 0) >= 18;
+  $('#quests').innerHTML = `<div class="row2"><h2>Tagesaufgaben</h2><span class="muted">${WDL[wday(td)]}, ${fD(td)}</span></div>` + defs.map((q, i) => {
+    const done = qd.st[i], auto = qEval(q, td, C), opt = i === 2 && lr, [t, sub] = qText(q, C, done);
+    const form = { anki: 'f-ak', kreuz: 'f-kz', kreuz70: 'f-kz', mt: 'f-mt', read: 'f-topic' }[q.k];
+    const btn = done ? (auto ? '' : `<button class="btn sm ghost" data-act="q-toggle" data-q="${q.id}">Rückgängig</button>`)
+      : q.k === 'lt' ? (C.pl.doneN < C.pl.lt ? `<button class="btn sm pri" data-act="lt-done">Erledigt</button>` : '')
+      : q.k === 'visite' ? `<button class="btn sm" data-act="f-vi">Starten</button>`
+      : q.k === 'fresh' ? `<button class="btn sm" data-act="refresh" data-id="${esc(q.tp)}">Aufgefrischt</button>`
+      : (q.k === 'star' || q.k === 'deep') && q.tp ? `<button class="btn sm" data-act="topic" data-id="${esc(q.tp)}">Öffnen</button>`
+      : form ? `<button class="btn sm" data-act="${form}">Eintragen</button>`
+      : `<button class="btn sm ghost" data-act="q-toggle" data-q="${q.id}">Abhaken</button>`;
+    return `<div class="quest${done ? ' done' : ''}${opt ? ' opt' : ''}"><div class="qi">${done ? '✓' : i + 1}</div><div><div class="qt">${esc(t)}</div><small>${esc(sub)}</small></div>${btn}</div>`; }).join('')
+    + `<div class="qfoot"><span>Pro Aufgabe <b>20 XP</b>, alle zusammen <b>+30</b></span><span>Serie: <b>${plural(C.streak, 'Tag', 'Tage')}</b> (Rekord ${de(C.best)})</span>${lr ? '<span>Langer Lauf heute: Aufgabe 3 ist Bonus</span>' : ''}</div>`;
+  /* Plan */
+  const pl = C.pl;
+  if (pl.before) {
+    const wk = monday(td), got = starsBetween(C, wk, addD(wk, 6));
+    $('#plancard').innerHTML = `<h2>Saison 1 · Stationsdienst</h2><p class="note" style="margin-top:0">Bis zum Start der 125-Tage-Lernphase am ${fD(c.start)} sammelst du nebenbei Sterne.</p><div class="kv"><span>Wochenziel</span><b>${got} von ${c.wk} neuen Sternen</b></div><div class="bar1"><i style="width:${Math.min(100, got / c.wk * 100)}%"></i></div><div class="kv" style="margin-top:8px"><span>Themen mit Stern</span><b>${de(C.topicsAny)} von ${de(TOP.size)}</b></div><a href="#dienstplan" class="btn sm" style="margin-top:8px">Zum Dienstplan</a>`;
+  } else if (pl.active) {
+    $('#plancard').innerHTML = `<h2>Lernphase · Tag ${dd(c.start, td) + 1} von 125</h2><div class="kv"><span>Lerntage</span><b>${pl.doneN} von ${pl.lt}</b></div><div class="bar1"><i style="width:${pl.doneN / pl.lt * 100}%"></i></div><div class="kv" style="margin-top:8px"><span>Puffertage übrig</span><b class="${pl.left < 0 ? 'wrn' : ''}">${pl.left} von ${pl.buf}</b></div>${wday(td) === pl.rest ? '<p class="note">Heute ist Dienstfrei.</p>' : `<button class="btn pri sm" data-act="lt-done" style="margin-top:8px"${pl.doneN >= pl.lt ? ' disabled' : ''}>Lerntag ${Math.min(pl.doneN + 1, pl.lt)} erledigt</button>`}`;
+  } else $('#plancard').innerHTML = `<h2>Lernphase vorbei</h2><p class="note">${pl.doneN} von ${pl.lt} Lerntagen geschafft. Viel Erfolg im Examen!</p>`;
+  /* Nächste Beförderung */
+  const near = C.achs.filter(a => !a.on && !a.secret && a.goal > 0).map(a => Object.assign({ r: a.cur / a.goal }, a)).sort((a, b) => b.r - a.r)[0];
+  $('#nextcard').innerHTML = `<h2>Nächste Beförderung</h2>${li.N ? `<div class="big" style="color:var(--red)">${esc(li.N[1])}</div><p class="note" style="margin:6px 0">${esc(li.N[3])}</p><div class="bar1"><i style="width:${(li.frac * 100).toFixed(1)}%;background:var(--red)"></i></div><div class="kv"><span>noch</span><b>${de(li.need)} XP</b></div>` : '<p>Du hast alle Stufen erreicht.</p>'}${near ? `<div class="kv" style="margin-top:6px;border-top:1px solid var(--line);padding-top:8px"><span>Fast geschafft: <b>${esc(near.name)}</b></span><b>${de(near.cur)}/${de(near.goal)}</b></div>` : ''}`;
+  /* Laufen */
+  const wk = monday(td); let km = 0, ex = 0; for (let i = 0; i < 7; i++) { const d = addD(wk, i); km += C.rbd[d] || 0; ex += (C.act[d] && C.act[d].xp) || 0; }
+  const hasRun = Object.keys(C.rbd).length > 0, plannedLong = LONGRUNS[td];
+  $('#laufcard').innerHTML = `<h2>Lernen & Laufen</h2>${hasRun ? `<div class="kv"><span>Diese Woche gelaufen</span><b>${km.toFixed(1).replace('.', ',')} km</b></div>` : '<p class="note" style="margin-top:0">Deine Läufe aus der Marathon Quest erscheinen hier, sobald sie synchronisiert sind.</p>'}<div class="kv"><span>Diese Woche gelernt</span><b>${de(ex)} XP</b></div>${C.rbd[td] ? `<div class="kv"><span>Heute gelaufen</span><b>${String(C.rbd[td]).replace('.', ',')} km</b></div>` : ''}${plannedLong ? `<p class="note">Heute im Marathonplan: ${plannedLong >= 42 ? 'Berlin-Marathon' : 'langer Lauf über ' + plannedLong + ' km'}.</p>` : ''}<p class="note">Berlin-Marathon am 26.9., 16 Tage vor dem M2. Ab 18 km am Tag wird die dritte Tagesaufgabe zum Bonus.</p>`;
+  /* Nachholbedarf */
+  const need = FACH.map(f => ({ f, x: f.w * (1 - C.fs[f.k].pe) })).sort((a, b) => b.x - a.x).slice(0, 6);
+  const fresh = !C.stars;
+  $('#needcard').innerHTML = (fresh ? `<h2>So funktioniert deine Klinik</h2><p class="note" style="margin-top:0">Jede Station ist ein Fach. Für jedes Thema gibt es drei Sterne: <b>Gelesen</b> (AMBOSS-Kapitel oder Meditrick), <b>Gemerkt</b> (die Anki-Karten sitzen) und <b>Gekreuzt</b> (Fragen dazu mit mindestens 70 % oder Visite bestanden). Jeder Stern macht Fenster in deiner Klinik hell und bringt XP für die nächste Beförderung. Die Prüfungsreife gewichtet die Fächer nach ihrem Anteil im M2.</p>` : '') + `<div class="row2"><h2>Stationen mit dem größten Nachholbedarf</h2><a href="#stationen">Alle Stationen</a></div>` + need.map(({ f }) => { const x = C.fs[f.k]; return `<button class="need" data-act="station" data-f="${f.k}"><span><b>${esc(f.st)}</b><small>${esc(f.n)} · ${String(f.w).replace('.', ',')} % der Fragen</small></span><span class="sb" style="margin:0">${sbar(x)}</span><b style="text-align:right">${pc(x.p)}</b></button>`; }).join('');
+}
+const sbar = x => `<i class="c" style="width:${x.b3 / x.n / 3 * 100}%"></i><i class="b" style="width:${x.b2 / x.n / 3 * 100}%"></i><i class="a" style="width:${x.b1 / x.n / 3 * 100}%"></i>`;
+function starsBetween(C, a, b) { let n = 0; for (const t of Object.values(C.tops)) for (const d of t.a) if (d && d >= a && d <= b) n++; return n; }
+function topicRow(t, C, showFach) {
+  const x = C.tops[t.id], age = x.last ? dd(x.last, C.td) : null, pool = poolItems().some(p => p.id === t.id), req = ((D('visite/req') || {})[t.id] || {});
+  const vlabel = S.sample || pool ? 'Visite' : (req.t && !req.del ? 'Angefordert' : 'Visite anfordern');
+  return `<div class="trow" data-id="${esc(t.id)}"><div class="tn">${t.hy ? '<span class="hy">HY</span>' : ''}${esc(t.n)}${t.tags.filter(g => g !== 'onko').map(g => `<span class="tg">${TAGN[g]}</span>`).join('')}<small${x.faded ? ' class="fd"' : ''}>${showFach ? esc(FK[t.f].s) + ' · ' : ''}${x.last ? (x.faded ? 'verblasst, ' : '') + 'zuletzt ' + (age === 0 ? 'heute' : age === 1 ? 'gestern' : 'vor ' + de(age) + ' Tagen') : 'noch offen'}</small></div>
+  <div class="tst">${[1, 2, 4].map((b, i) => `<button class="sbt b${b}" data-act="star" data-id="${esc(t.id)}" data-b="${b}" aria-pressed="${!!(x.m & b)}" title="${BITN[i]}">${STAR}<span>${BITN[i]}</span></button>`).join('')}${x.faded ? `<button class="sbt" data-act="refresh" data-id="${esc(t.id)}" title="Aufgefrischt">↻<span>Auffrischen</span></button>` : ''}<button class="sbt vi" data-act="visite" data-id="${esc(t.id)}">${vlabel}</button></div></div>`;
+}
+function filtTopics(list, C) {
+  const f = S.filt;
+  return list.filter(t => { const x = C.tops[t.id]; return f === 'hy' ? t.hy : f === 'offen' ? x.m < 7 : f === 'leer' ? !x.m : f === 'fade' ? x.faded : true; });
+}
+const FILT = [['alle', 'Alle'], ['hy', 'High-Yield'], ['leer', 'Ohne Stern'], ['offen', 'Nicht fertig'], ['fade', 'Verblasst']];
+const filtChips = () => FILT.map(([k, n]) => `<button class="fchip" data-act="filt" data-v="${k}" aria-pressed="${S.filt === k}">${n}</button>`).join('');
+function renderStationen(C) {
+  $('#stsum').textContent = `${de(C.stars)} von ${de(TOP.size * 3)} Sternen · ${de(TOP.size)} Themen in ${FACH.length} Stationen`;
+  $('#tfilt').innerHTML = filtChips();
+  const q = S.q.trim().toLowerCase();
+  if (q.length >= 2) {
+    const hits = filtTopics([...TOP.values()].filter(t => t.n.toLowerCase().includes(q) || FK[t.f].n.toLowerCase().includes(q)), C).slice(0, 60);
+    $('#tres').innerHTML = `<div class="card" style="margin-top:14px"><h2>${hits.length ? plural(hits.length, 'Treffer', 'Treffer') : 'Keine Treffer'}</h2>${hits.map(t => topicRow(t, C, true)).join('')}</div>`;
+  } else $('#tres').innerHTML = '';
+  let h = '';
+  for (let i = 7; i >= 0; i--) {
+    const fl = FACH.filter(f => f.fl === i);
+    h += `<div class="fl"><div class="flh"><h2>${esc(FLOORS[i])}</h2></div><div class="fgrid">` + fl.map(f => { const x = C.fs[f.k], an = C.anki && C.anki.fach && C.anki.fach[f.k]; return `<button class="fc" data-act="station" data-f="${f.k}"><h3>${esc(f.st)}</h3><div class="st">${esc(f.n)} · ${String(f.w).replace('.', ',')} %</div><div class="sb">${sbar(x)}</div><div class="fcm"><span>${x.any}/${x.n} Themen · ${x.s} Sterne</span><b>${pc(x.p)}</b></div>${an && an.c ? `<div class="fcm"><span>Anki: ${de(an.c)} Karten</span><span>${pc(an.m / an.c)} reif</span></div>` : ''}${x.fd ? `<div class="fcm"><span class="fd">${x.fd} verblasst</span></div>` : ''}</button>`; }).join('') + '</div></div>';
+  }
+  $('#floors').innerHTML = h;
+}
+function renderPlan(C) {
+  const c = C.c, pl = C.pl, td = C.td;
+  const first = monday(pl.start), last = addD(EXAM, 2), doneBy = {};
+  pl.done.forEach(o => (doneBy[o.d] = doneBy[o.d] || []).push(o.n));
+  const fut = pl.work.filter(d => d >= td && !doneBy[d]); const proj = {}; fut.forEach((d, i) => { const k = pl.doneN + 1 + i; proj[d] = k <= pl.lt ? k : 0; });
+  let cal = WD.slice(1).concat(WD[0]).map(w => `<div class="h">${w}</div>`).join('');
+  for (let d = first; d <= addD(monday(last), 6); d = addD(d, 1)) {
+    const dn = pd(d).getDate(), lab = `<span class="dn">${dn === 1 || d === pl.start ? fDs(d) : dn}</span>`;
+    if (d < pl.start || d > last) { cal += `<div class="cd2 out"></div>`; continue; }
+    if (d >= EXAM) { cal += `<div class="cd2 exam">${lab}<b>M2 · Tag ${dd(EXAM, d) + 1}</b></div>`; continue; }
+    const today_ = d === td ? ' today' : '';
+    if (d === MARATHON) { cal += `<div class="cd2 race${today_}">${lab}<b>Berlin-Marathon</b>42,2 km</div>`; continue; }
+    if (wday(d) === pl.rest) { cal += `<div class="cd2 rest${today_}">${lab}<b>Dienstfrei</b>${LONGRUNS[d] ? 'Lauf ' + String(LONGRUNS[d]).replace('.', ',') + ' km' : ''}</div>`; continue; }
+    if (doneBy[d]) { const ns = doneBy[d]; cal += `<div class="cd2 done${today_}">${lab}<b>LT ${ns[0]}${ns.length > 1 ? '–' + ns[ns.length - 1] : ''}</b>erledigt</div>`; continue; }
+    if (d < td) { cal += `<div class="cd2 buf">${lab}<b>Puffer</b>genutzt</div>`; continue; }
+    cal += proj[d] ? `<div class="cd2${today_}">${lab}<b>LT ${proj[d]}</b>${d === td ? 'heute' : ''}</div>` : `<div class="cd2 res${today_}">${lab}<b>Reserve</b>Wiederholung</div>`;
+  }
+  const wkGoal = c.wk, weeks = []; for (let w = monday(TRACK_START); w <= monday(td) && w < pl.start; w = addD(w, 7)) weeks.push([w, starsBetween(C, w, addD(w, 6))]);
+  const mx = Math.max(wkGoal, ...weeks.map(x => x[1]));
+  const status = pl.before ? `startet ${tageStr(dd(td, pl.start))}` : pl.active ? (pl.left >= pl.buf ? 'voll im Plan' : pl.left >= 0 ? `${pl.used} Puffertag${pl.used === 1 ? '' : 'e'} genutzt` : `${-pl.left} Tage im Rückstand`) : 'abgeschlossen';
+  $('#planview').innerHTML = `<div class="row2"><h1 style="font-size:40px">Dienstplan · 125 Tage</h1><span class="muted">${fD(pl.start)} bis ${fD(pl.end)} · Lernphase ${status}</span></div>
+  <div class="pstat" style="margin-top:14px"><div><b>${pl.doneN}/${pl.lt}</b><span>Lerntage geschafft</span></div><div><b class="${pl.left < 0 ? 'wrn' : ''}">${pl.left}</b><span>von ${pl.buf} Puffertagen übrig</span></div><div><b>${pl.days.length - pl.work.length}</b><span>Dienstfrei-Tage (${WDL[pl.rest]})</span></div><div><b>${de(dd(td, EXAM))}</b><span>Tage bis zum M2</span></div></div>
+  <div class="card sec"><div class="row2"><h2>Kalender</h2>${pl.active && wday(td) !== pl.rest ? `<button class="btn pri sm" data-act="lt-done"${pl.doneN >= pl.lt ? ' disabled' : ''}>Lerntag ${Math.min(pl.doneN + 1, pl.lt)} erledigt</button>` : ''}</div>
+  <p class="note" style="margin:0">100 Lerntage im Takt deines AMBOSS-Lernplans, jede Woche ein freier Tag und ${pl.buf} Tage Puffer. Jeder Arbeitstag ohne Lerntag verbraucht einen Puffertag. Sonntags stehen deine langen Läufe aus der Marathon Quest.</p>
+  <div class="cal">${cal}</div>${pl.doneN ? `<button class="btn sm ghost" data-act="lt-undo" style="margin-top:10px">Lerntag ${pl.doneN} zurücknehmen</button>` : ''}</div>
+  <div class="g2 sec"><div class="card"><h2>Saison 1 · Stationsdienst</h2><p class="note" style="margin-top:0">Vor der Lernphase: jede Woche ${wkGoal} neue Sterne. Gelb ist das Ziel, Petrol dein Ergebnis.</p><div class="wk">${weeks.slice(-20).map(([w, n]) => `<i title="Woche ab ${fD(w)}: ${n} Sterne" style="height:${Math.max(2, n / mx * 100)}%"></i>`).join('')}<span class="gl" style="bottom:${wkGoal / mx * 100}%">Ziel ${wkGoal}</span></div><div class="kv"><span>Sterne seit ${fD(TRACK_START)}</span><b>${de(C.stars)}</b></div></div>
+  <div class="card"><h2>Plan anpassen</h2><div class="frow"><div class="field"><label for="p-start">Start der Lernphase</label><input class="inp" type="date" id="p-start" value="${esc(c.start)}"></div><div class="field"><label for="p-rest">Freier Tag</label><select class="inp" id="p-rest">${WDL.map((w, i) => `<option value="${i}"${+c.rest === i ? ' selected' : ''}>${w}</option>`).join('')}</select></div></div>
+  <div class="frow" style="margin-top:8px"><div class="field"><label for="p-lt">Anzahl Lerntage</label><input class="inp" type="number" id="p-lt" min="20" max="125" value="${esc(c.lt)}"></div><div class="field"><label for="p-wk">Wochenziel Sterne (Saison 1)</label><input class="inp" type="number" id="p-wk" min="1" max="60" value="${esc(c.wk)}"></div></div>
+  <button class="btn pri" data-act="plan-save" style="margin-top:12px">Speichern</button><p class="note">Standard: Start ${fD(DEF.start)}, also genau 125 Tage vor dem M2, sonntags frei wie deine langen Läufe.</p></div></div>`;
+}
+function renderKarriere(C) {
+  const li = lvInfo(C), mxB = Math.max(1, ...Object.values(C.xpB));
+  const cats = [...new Set(C.achs.map(a => a.cat))];
+  const onN = C.achs.filter(a => a.on).length;
+  $('#careerview').innerHTML = `<div class="row2"><h1 style="font-size:40px">Karriere</h1><span class="muted">${de(C.xp)} XP · ${esc(li.L[1])}</span></div>
+  <div class="g2 sec"><div class="card"><h2>Woher deine XP kommen</h2><div class="xpb">${Object.entries(C.xpB).map(([k, v]) => `<div><span>${k}</span><span class="bar1"><i style="width:${v / mxB * 100}%"></i></span><em>${de(v)}</em></div>`).join('')}</div>
+  <p class="note">Sterne: Gelesen 15, Gemerkt 25, Gekreuzt 40 XP, bei High-Yield mal 1,5. Kapitel 10, Meditrick 8, Kreuzfrage 1 (+25 ab 70 %), 5 Anki-Karten 1, Visite 50, Lerntag 60, Tagesaufgabe 20.</p></div>
+  <div class="card"><h2>Karriereleiter</h2><div class="lad">${LEVELS.map((L, i) => `<div class="lv${i === C.lv ? ' cur' : i > C.lv ? ' lock' : ''}"><div class="n">${i + 1}</div><div><b><span class="dot" style="background:${STAGES[L[2]]}"></span>${esc(L[1])}</b><small>${esc(L[3])}</small></div><span class="muted nw">${de(L[0])} XP</span></div>`).join('')}</div></div></div>
+  <div class="card sec"><div class="row2"><h2>Side Quests</h2><span class="muted">${C.sides.filter(s => s.on).length} von ${C.sides.length} geschafft</span></div>${C.sides.map(s => `<div class="sq${s.on ? ' done' : ''}"><div><b>${esc(s.name)}</b><small>${esc(s.desc)}</small><div class="bar1" style="margin-top:6px;max-width:420px"><i style="width:${s.cur / s.goal * 100}%"></i></div><small>${de(s.cur)} von ${de(s.goal)}</small></div><div style="text-align:right"><div class="xp">+${de(s.xp)} XP</div>${s.manual && !s.on ? `<button class="btn sm" data-act="side-inc" data-id="${s.id}">+1</button>` : ''}${s.manual && s.cur > 0 ? `<button class="btn sm ghost" data-act="side-dec" data-id="${s.id}" aria-label="Eins zurück">−1</button>` : ''}</div></div>`).join('')}</div>
+  <div class="sec"><div class="row2"><h2>Erfolge</h2><span class="muted">${onN} von ${C.achs.length} freigeschaltet</span></div>${cats.map(cat => { const list = C.achs.filter(a => a.cat === cat); return `<h3 style="margin:18px 0 8px">${esc(cat)} <span class="muted" style="font:500 14px Barlow,sans-serif">${list.filter(a => a.on).length}/${list.length}</span></h3><div class="ach">${list.map(a => { const hide = a.secret && !a.on, ad = (D('ach/main') || {})[a.id]; return `<div class="a1${a.on ? ' on' : ''}${a.on && cat === 'Stationen' && C.fs[a.id.slice(3)] && C.fs[a.id.slice(3)].full === C.fs[a.id.slice(3)].n ? ' gold' : ''}"><div class="ic">${a.on ? '★' : hide ? '?' : Math.floor(a.cur / a.goal * 100) + '%'}</div><div><b>${hide ? 'Geheimer Erfolg' : esc(a.name)}</b><small>${hide ? 'Wird sichtbar, sobald du ihn schaffst.' : esc(a.desc)}${a.on && ad && ad.d ? ' · seit ' + fD(ad.d) : ''} · ${de(a.xp)} XP</small>${!a.on && !hide ? `<div class="pb"><i style="width:${a.cur / a.goal * 100}%"></i></div>` : ''}</div></div>`; }).join('')}</div>`; }).join('')}</div>`;
+}
+function renderLog(C) {
+  const td = C.td, c = C.c, start = addD(monday(td), -7 * 25);
+  let hm = ''; for (let d = start; d <= addD(monday(td), 6); d = addD(d, 1)) { const x = C.act[d], v = x ? x.xp : 0, l = d > td ? '' : v >= 300 ? 'l4' : v >= 150 ? 'l3' : v >= 60 ? 'l2' : v > 0 ? 'l1' : ''; hm += `<i class="${l}" title="${fD(d)}: ${de(v)} XP"></i>`; }
+  const days = Object.values(C.act).filter(x => x.any).length, an = C.anki, meta = D('sync/meta') || {};
+  const fRows = an && an.fach ? FACH.filter(f => an.fach[f.k] && an.fach[f.k].c).map(f => { const a = an.fach[f.k]; return `<div class="kv"><span>${esc(f.s)}</span><span>${de(a.c)} Karten · <b>${pc(a.m / a.c)}</b> reif</span></div>`; }).join('') : '';
+  $('#logview').innerHTML = `<div class="row2"><h1 style="font-size:40px">Logbuch</h1><span class="muted">${plural(days, 'aktiver Tag', 'aktive Tage')} seit ${fD(TRACK_START)}</span></div>
+  <div class="card sec"><h2>Deine Dienste der letzten 26 Wochen</h2><div class="hm">${hm}</div><p class="note">Je dunkler, desto mehr XP an dem Tag.</p>
+  <div class="pstat"><div><b>${de(C.st.kzTot)}</b><span>Fragen gekreuzt</span></div><div><b>${de(C.st.ankiTot)}</b><span>Anki-Wiederholungen</span></div><div><b>${de(C.st.mtTot)}</b><span>Meditricks</span></div><div><b>${de(C.st.vis)}</b><span>Visiten</span></div></div></div>
+  <div class="g2 sec"><div class="card"><h2>Letzte Einträge</h2>${C.logs.length ? C.logs.slice(0, 40).map(e => `<div class="lg"><span class="dl">${fDs(e.d)}</span><span>${esc(KIND[e.k] || e.k)}${e.k === 'kz' ? `: ${de(e.n)} Fragen, ${e.p} %` : e.k === 'vi' ? `: ${esc(TOP.has(e.tp) ? TOP.get(e.tp).n : '')}, ${e.r}/${e.n}` : `: ${de(e.n)}`}${e.f && FK[e.f] ? ' · ' + esc(FK[e.f].s) : ''}</span><button class="btn sm ghost" data-act="log-del" data-id="${esc(e.id)}" data-p="${esc(e.path)}" aria-label="Eintrag löschen">Löschen</button></div>`).join('') : '<p class="note">Noch keine Einträge. Sterne setzt du direkt bei den Themen, alles andere über „Schnell eintragen“.</p>'}</div>
+  <div class="card"><h2>Anki</h2>${an ? `<div class="kv"><span>Letzter Upload</span><b>${new Date(an.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</b></div><div class="kv"><span>Karten (ohne ausgesetzte)</span><b>${de(an.tot.c)}</b></div><div class="kv"><span>Davon reif (Intervall ab 21 Tagen)</span><b>${pc(an.tot.m / Math.max(1, an.tot.c))}</b></div><div class="kv"><span>Heute fällig beim Upload</span><b>${de(an.due || 0)}</b></div><div class="kv"><span>Nicht zugeordnet</span><b>${de(an.un || 0)} Karten</b></div><h3 style="margin:12px 0 4px">Nach Station</h3>${fRows || '<p class="note">Noch keine Karten einer Station zugeordnet.</p>'}` : `<p class="note" style="margin-top:0">Noch keine Anki-Daten. Installiere das Add-on „M2 Klinik-Karriere Sync“, das du von Claude bekommen hast: In Anki am Mac <b>Extras → Erweiterungen → Aus Datei installieren …</b>, Datei auswählen, Anki neu starten. Danach schickt Anki nach jeder Synchronisierung deine Statistik hierher. Lernst du am Handy, öffne Anki am Mac ab und zu kurz, damit es synchronisiert.</p>`}</div></div>
+  <div class="g2 sec"><div class="card"><h2>Synchronisierung</h2><div class="kv"><span>Speicher</span><b>${esc(storeOk())}</b></div><div class="kv"><span>Letzter Abgleich mit Claude</span><b>${meta.at ? new Date(meta.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : 'noch keiner'}</b></div>${meta.text ? `<p class="note">${esc(meta.text)}</p>` : ''}<p class="note">Jeden Abend gleicht Claude die Claude-Version und deine Website ab, holt die Anki-Werte dazu und bereitet neue Visiten vor. Dein Mac muss dafür an und die Claude-App offen sein.</p></div>
+  <div class="card"><h2>Einstellungen</h2><div class="frow"><div class="field"><label for="s-name">Name auf dem Ausweis</label><input class="inp" id="s-name" value="${esc(c.name)}" maxlength="24"></div><div class="field"><label for="s-fade">Sterne verblassen nach (Tagen)</label><input class="inp" type="number" id="s-fade" min="14" max="365" value="${esc(c.fade)}"></div></div>
+  <label style="display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px"><input type="checkbox" id="s-m2"${c.m2 ? ' checked' : ''} style="width:22px;height:22px"> M2 bestanden</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri" data-act="set-save">Speichern</button><button class="btn" data-act="backup">Sicherung kopieren</button></div>
+  <p class="note">Gewichtung der Fächer: Innere (rund 20 %), Pharmakologie (rund 10 %), Neurologie, Pädiatrie und Chirurgie (je 5 bis 7 %) nach AMBOSS, die übrigen Fächer geschätzt. Verblasste Sterne zählen zu 75 % zur Prüfungsreife, bis du das Thema auffrischst.</p></div></div>`;
+}
+
+/* ---------- Dialoge ---------- */
+function openModal(kind, arg) { S.open = { kind, arg }; $('#panel').dataset.k = ''; $('#panel').innerHTML = ''; $('#modal').hidden = false; renderOpen(S.C); setTimeout(() => { const el = $('#panel [autofocus]') || $('#panel .mhead button'); if (el) el.focus(); }, 30); }
+function closeModal() { S.open = null; S.vq = null; $('#modal').hidden = true; $('#panel').innerHTML = ''; $('#panel').dataset.k = ''; }
+const closeBtn = '<button class="btn sm ghost" data-act="close">Schließen</button>';
+const fachOpts = (sel, none) => `<option value="">${none}</option>` + FACH.map(f => `<option value="${f.k}"${sel === f.k ? ' selected' : ''}>${esc(f.s)} · ${esc(f.n)}</option>`).join('');
+function renderOpen(C) {
+  if (!S.open || !C) return;
+  const { kind, arg } = S.open, p = $('#panel');
+  if ((kind === 'form' || kind === 'lvup') && p.dataset.k === kind + ':' + arg) return;
+  p.dataset.k = kind + ':' + arg;
+  const sc = $('#modal').scrollTop, foc = document.activeElement, fid = foc && foc.dataset ? [foc.dataset.act, foc.dataset.id, foc.dataset.b].join('|') : '';
+  if (kind === 'station') {
+    const f = FK[arg], x = C.fs[f.k], an = C.anki && C.anki.fach && C.anki.fach[f.k];
+    p.innerHTML = `<div class="mhead"><div><h2 id="mh">${esc(f.st)}</h2><div class="muted">${esc(f.n)} · ${String(f.w).replace('.', ',')} % der M2-Fragen</div></div>${closeBtn}</div>
+    <div class="sb">${sbar(x)}</div><div class="fcm"><span>${x.b1} gelesen · ${x.b2} gemerkt · ${x.b3} gekreuzt · ${x.any}/${x.n} Themen</span><b>${pc(x.p)}</b></div>${an && an.c ? `<div class="fcm"><span>Anki: ${de(an.c)} Karten, ${de(an.r7 || 0)} Wiederholungen in 7 Tagen</span><span>${pc(an.m / an.c)} reif</span></div>` : ''}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px">${filtChips()}</div>${filtTopics(f.t, C).map(t => topicRow(t, C)).join('') || '<p class="note">Keine Themen in diesem Filter.</p>'}
+    <p class="note">Abzeichen „${esc(f.b)}“: jedes Thema mit mindestens einem Stern (${x.any}/${x.n}). Mit allen drei Sternen überall wird es golden.</p>`;
+  } else if (kind === 'search') {
+    const q = (S.sq || '').trim().toLowerCase(), hits = q.length >= 2 ? [...TOP.values()].filter(t => t.n.toLowerCase().includes(q)).slice(0, 40) : [];
+    if (!$('#sq', p)) p.innerHTML = `<div class="mhead"><h2 id="mh">${arg === 'visite' ? 'Visite zu welchem Thema?' : 'Thema abhaken'}</h2>${closeBtn}</div><input class="inp" id="sq" type="search" placeholder="Thema suchen, z. B. Sepsis" autocomplete="off" autofocus><div id="sqres"></div>`;
+    $('#sqres', p).innerHTML = q.length < 2 ? (arg === 'visite' && poolItems().length ? `<h3 style="margin:14px 0 4px">Vorbereitete Visiten</h3>` + poolItems().map(it => `<button class="opt" data-act="visite" data-id="${esc(it.id)}">${esc(TOP.get(it.id).n)} <span class="muted">· ${esc(FK[TOP.get(it.id).f].s)}</span></button>`).join('') : '<p class="note">Mindestens zwei Buchstaben eingeben.</p>') : hits.length ? (arg === 'visite' ? hits.map(t => `<button class="opt" data-act="visite" data-id="${esc(t.id)}">${esc(t.n)} <span class="muted">· ${esc(FK[t.f].s)}</span></button>`).join('') : hits.map(t => topicRow(t, C, true)).join('')) : '<p class="note">Kein Thema gefunden.</p>';
+    return;
+  } else if (kind === 'form') {
+    const F = { kap: ['AMBOSS-Kapitel gelesen', 'Anzahl Kapitel', 1], mt: ['Meditricks angeschaut', 'Anzahl Meditricks', 1], kz: ['Kreuzsession', 'Fragen', 20], ak: ['Anki-Wiederholungen', 'Wiederholungen', 100] }[arg];
+    p.innerHTML = `<div class="mhead"><h2 id="mh">${F[0]}</h2>${closeBtn}</div><form id="lf"><div class="frow"><div class="field"><label for="lf-n">${F[1]}</label><input class="inp" type="number" id="lf-n" min="1" max="2000" value="${F[2]}" required autofocus></div>${arg === 'kz' ? '<div class="field"><label for="lf-r">davon richtig</label><input class="inp" type="number" id="lf-r" min="0" max="2000" value="15" required></div>' : ''}${arg !== 'ak' ? `<div class="field"><label for="lf-f">Fach (optional)</label><select class="inp" id="lf-f">${fachOpts('', arg === 'kz' ? 'Gemischt' : 'Kein bestimmtes')}</select></div>` : ''}<div class="field"><label for="lf-d">Datum</label><input class="inp" type="date" id="lf-d" value="${C.td}" max="${C.td}"></div></div>${arg === 'ak' && C.anki ? '<p class="note">Das Anki-Add-on überträgt deine Wiederholungen automatisch. Manuelle Einträge zählen nur an Tagen ohne Add-on-Daten.</p>' : ''}${arg === 'kap' ? '<p class="note">Tipp: Ist das Kapitel ein Thema deiner Liste, setz lieber dort den Stern „Gelesen“, das zählt mehr.</p>' : ''}<button class="btn pri" type="submit" style="margin-top:12px">Eintragen</button></form>`;
+  } else if (kind === 'visite') renderVisite(C);
+  else if (kind === 'lvup') {
+    const L = LEVELS[arg];
+    p.innerHTML = `<div class="lvup"><div class="muted">Beförderung</div><div class="big">${arg + 1}</div><h2 id="mh">${esc(L[1])}</h2><p>${esc(L[3])}</p><button class="btn pri" data-act="close" autofocus>Weiter</button></div>`;
+  }
+  $('#modal').scrollTop = sc;
+  if (fid) { const [a, id, b] = fid.split('|'); const el = $$('#panel [data-act]').find(e => e.dataset.act === a && (e.dataset.id || '') === id && (e.dataset.b || '') === b); if (el) el.focus({ preventScroll: true }); }
+}
+
+/* ---------- Oberarzt-Visite ---------- */
+async function startVisite(id) {
+  const t = TOP.get(id); if (!t) return;
+  const pool = poolItems().find(x => x.id === id);
+  if (pool) return beginVisite(id, pool.q, pool.at);
+  if (S.sample) {
+    S.vq = { id, loading: true }; openModal('visite');
+    try { const qs = await genVisite(t); if (!S.vq || S.vq.id !== id) return; beginVisite(id, qs, 0); }
+    catch (e) { if (S.vq && S.vq.id === id) { S.vq = { id, err: e && e.code === 'not_granted' ? 'Claude darf auf dieser Seite gerade keine Fragen stellen.' : 'Die Fragen konnten nicht erstellt werden. Versuch es gleich noch einmal.' }; renderOpen(S.C); } }
+    return;
+  }
+  const req = (D('visite/req') || {})[id];
+  if (req && req.t && !req.del) { setKey('visite/req', id, { del: 1 }); toast('', 'Visite zu „' + esc(t.n) + '“ abbestellt'); }
+  else { setKey('visite/req', id, {}); toast('', 'Visite angefordert: Claude bereitet beim nächsten Abgleich 5 Fragen zu „' + esc(t.n) + '“ vor.'); }
+}
+async function genVisite(t) {
+  const f = FK[t.f];
+  const prompt = `Du bist Oberarzt an einer deutschen Uniklinik und prüfst einen Medizinstudenten kurz vor dem 2. Staatsexamen (M2) auf Visite.
+Thema: "${t.n}" (Fach: ${f.n}).
+Erstelle genau 5 Multiple-Choice-Fragen im Stil des IMPP: jeweils eine kurze klinische Fallvignette mit einer konkreten Frage, genau 5 Antwortmöglichkeiten, genau eine davon richtig, plausible Distraktoren, medizinisch korrekt nach aktuellem deutschem Standard. Steigere die Schwierigkeit von Frage 1 bis 5. Gib zu jeder Frage eine Erklärung in 1 bis 2 Sätzen.
+Antworte ausschließlich mit JSON in genau dieser Form, ohne Text davor oder danach:
+{"fragen":[{"f":"Fallvignette und Frage","o":["Antwort","Antwort","Antwort","Antwort","Antwort"],"r":0,"e":"Erklärung"}]}
+"r" ist der Index (0 bis 4) der richtigen Antwort. Schreibe die Antworten ohne vorangestellte Buchstaben.`;
+  let out = null;
+  if (typeof S.sample.json === 'function') { try { out = await S.sample.json(prompt, { modelTier: 'default' }); } catch (e) { if (e && e.code === 'not_granted') throw e; out = null; } }
+  if (!out) { const r = await S.sample(prompt, { modelTier: 'default' }); const m = String(r && r.text || '').match(/\{[\s\S]*\}/); out = m ? JSON.parse(m[0]) : null; }
+  const qs = (out && out.fragen || []).filter(q => q && typeof q.f === 'string' && Array.isArray(q.o) && q.o.length >= 4 && Number.isInteger(q.r) && q.r >= 0 && q.r < q.o.length).slice(0, 5);
+  if (qs.length < 3) throw new Error('format');
+  return qs;
+}
+function beginVisite(id, qs, at) {
+  const shuffled = qs.map(q => { const idx = q.o.map((_, i) => i).sort((a, b) => hash(q.f + a + at) - hash(q.f + b + at)); return { f: q.f, o: idx.map(i => q.o[i]), r: idx.indexOf(q.r), e: q.e || '' }; });
+  S.vq = { id, qs: shuffled, i: 0, pick: null, right: 0, at, done: false };
+  if (!S.open || S.open.kind !== 'visite') openModal('visite'); else renderOpen(S.C);
+}
+function renderVisite(C) {
+  const v = S.vq, p = $('#panel'); if (!v) { closeModal(); return; }
+  const t = TOP.get(v.id), head = `<div class="mhead"><div><h2 id="mh">Oberarzt-Visite</h2><div class="muted">${esc(t.n)} · ${esc(FK[t.f].s)}</div></div>${closeBtn}</div>`;
+  if (v.loading) { p.innerHTML = head + '<p>Der Oberarzt überlegt sich fünf Fragen für dich …</p>'; return; }
+  if (v.err) { p.innerHTML = head + `<p>${esc(v.err)}</p><button class="btn" data-act="visite" data-id="${esc(v.id)}">Nochmal versuchen</button>`; return; }
+  if (v.done) { const pass = v.right >= 4; p.innerHTML = head + `<div class="lvup"><div class="big">${v.right}/${v.qs.length}</div><h2>${pass ? 'Bestanden' : 'Noch nicht ganz'}</h2><p>${pass ? 'Der dritte Stern „Gekreuzt“ ist gesetzt. +50 XP' : 'Lies das Kapitel nochmal und versuch es später wieder. +15 XP fürs Mitmachen'}</p><button class="btn pri" data-act="close" autofocus>Zurück zur Station</button></div>`; return; }
+  const q = v.qs[v.i];
+  p.innerHTML = head + `<p class="muted" style="margin:0">Frage ${v.i + 1} von ${v.qs.length}</p><p style="font-size:17px;font-weight:600">${esc(q.f)}</p>` + q.o.map((o, i) => `<button class="opt${v.pick === null ? '' : i === q.r ? ' right' : i === v.pick ? ' wrong' : ''}" data-act="vpick" data-i="${i}"${v.pick !== null ? ' disabled' : ''}><b>${'ABCDE'[i]}</b> · ${esc(o)}</button>`).join('') + (v.pick !== null ? `<p class="note" style="color:var(--ink)">${v.pick === q.r ? 'Richtig. ' : 'Leider falsch. '}${esc(q.e)}</p><button class="btn pri" data-act="vnext" autofocus>${v.i + 1 < v.qs.length ? 'Nächste Frage' : 'Auswertung'}</button>` : '');
+}
+function finishVisite() {
+  const v = S.vq; if (!v) return; v.done = true;
+  const t = TOP.get(v.id), pass = v.right >= 4;
+  addLog({ k: 'vi', tp: v.id, f: t.f, r: v.right, n: v.qs.length, pool: v.at || 0 }, true);
+  if (pass) { const x = S.C.tops[v.id]; if (!(x.m & 4)) setStar(v.id, 4, true, true); }
+  if (v.at) { const req = (D('visite/req') || {})[v.id]; if (req && !req.del) setKey('visite/req', v.id, { del: 1 }); }
+  renderOpen(S.C);
+}
+
+/* ---------- Aktionen ---------- */
+function setStar(id, b, on, quiet) {
+  const t = TOP.get(id), p = 'topics/' + t.f, doc = D(p) || {}, e = doc[t.sl] && !doc[t.sl].del ? doc[t.sl] : { m: 0, a: [] };
+  const a = [0, 1, 2].map(i => (e.a || [])[i] || null), i = b === 1 ? 0 : b === 2 ? 1 : 2, m = on ? (e.m | b) : (e.m & ~b);
+  a[i] = on ? today() : null;
+  setKey(p, t.sl, { m, a, r: e.r || null });
+  if (on && !quiet) toast('+' + Math.round(BITX[i] * (t.hy ? 1.5 : 1)), `${BITN[i]}: ${esc(t.n)}`);
+}
+function addLog(o, quiet) {
+  const d = o.d || today(), id = uid(); setKey('log/' + month(d), id, Object.assign({ d }, o));
+  if (quiet) return;
+  const n = +o.n || 0, xp = o.k === 'kap' ? 10 * n : o.k === 'mt' ? 8 * n : o.k === 'kz' ? n + (n >= 20 ? (o.p >= 70 ? 25 : o.p >= 60 ? 10 : 0) : 0) : o.k === 'ak' ? Math.floor(n / 5) : 0;
+  toast(xp ? '+' + de(xp) : '', esc(KIND[o.k]) + ' eingetragen');
+}
+function toast(big, html) {
+  const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = (big ? `<b>${esc(big)}</b>` : '') + `<span>${html}</span>`;
+  const box = $('#toasts'); box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), 3800);
+}
+function levelUp(lv) { if (!S.open) openModal('lvup', lv); else toast('Level ' + (lv + 1), 'Beförderung: <b style="color:#fff;font:inherit">' + esc(LEVELS[lv][1]) + '</b>'); }
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) { if (e.target.id === 'modal') closeModal(); return; }
+  const a = el.dataset.act, id = el.dataset.id, C = S.C;
+  if (a === 'close') closeModal();
+  else if (a === 'station') openModal('station', el.dataset.f);
+  else if (a === 'star') { const b = +el.dataset.b, on = !(C.tops[id].m & b); setStar(id, b, on); }
+  else if (a === 'refresh') { const t = TOP.get(id), p = 'topics/' + t.f, e0 = (D(p) || {})[t.sl] || { m: 0, a: [] }; setKey(p, t.sl, Object.assign({}, e0, { r: today() })); toast('', 'Aufgefrischt: ' + esc(t.n)); }
+  else if (a === 'topic') openModal('station', TOP.get(id).f);
+  else if (a === 'visite') startVisite(id);
+  else if (a === 'vpick') { const v = S.vq; if (!v || v.pick !== null) return; v.pick = +el.dataset.i; if (v.pick === v.qs[v.i].r) v.right++; renderOpen(C); }
+  else if (a === 'vnext') { const v = S.vq; if (!v) return; if (v.i + 1 < v.qs.length) { v.i++; v.pick = null; renderOpen(C); } else finishVisite(); }
+  else if (a === 'filt') { S.filt = el.dataset.v; if (S.open) renderOpen(C); if (S.view === 'stationen') renderStationen(C); }
+  else if (a === 'f-topic') { S.sq = ''; openModal('search', 'topic'); }
+  else if (a === 'f-vi') { S.sq = ''; openModal('search', 'visite'); }
+  else if (a.startsWith('f-')) openModal('form', a.slice(2));
+  else if (a === 'q-toggle') { const td = today(), k = td + ':' + el.dataset.q, ex = (D('quests/' + month(td)) || {})[k]; setKey('quests/' + month(td), k, ex && !ex.del ? { del: 1 } : {}); }
+  else if (a === 'lt-done') { const n = C.pl.doneN + 1; if (n > C.pl.lt) return; setKey('plan/main', 'lt' + n, { d: today() }); toast('+60', `Lerntag ${n} geschafft`); }
+  else if (a === 'lt-undo') { const n = C.pl.doneN; if (n) setKey('plan/main', 'lt' + n, { del: 1 }); }
+  else if (a === 'plan-save') { const st = $('#p-start').value, lt = Math.max(20, Math.min(125, +$('#p-lt').value || 100)); if (!/^\d{4}-\d{2}-\d{2}$/.test(st) || st >= EXAM) return toast('', 'Bitte ein Startdatum vor dem M2 wählen'); setCfg({ start: st, rest: +$('#p-rest').value, lt, wk: Math.max(1, Math.min(60, +$('#p-wk').value || 6)) }); toast('', 'Plan gespeichert'); }
+  else if (a === 'set-save') { setCfg({ name: $('#s-name').value.trim().slice(0, 24) || 'Marcel', fade: Math.max(14, Math.min(365, +$('#s-fade').value || 60)), m2: $('#s-m2').checked }); toast('', 'Gespeichert'); }
+  else if (a === 'backup') { try { await navigator.clipboard.writeText(JSON.stringify({ v: 1, at: new Date().toISOString(), docs: S.docs })); toast('', 'Sicherung in die Zwischenablage kopiert'); } catch (err) { toast('', 'Kopieren hat nicht geklappt'); } }
+  else if (a === 'log-del') { const p = el.dataset.p, e0 = (D(p) || {})[id]; if (e0) setKey(p, id, Object.assign({}, e0, { del: 1 })); }
+  else if (a === 'side-inc' || a === 'side-dec') { const cur = ((D('side/main') || {})[id] || {}).c || 0; setKey('side/main', id, { c: Math.max(0, cur + (a === 'side-inc' ? 1 : -1)) }); }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'lf') return; e.preventDefault();
+  const k = S.open && S.open.arg, n = Math.max(1, Math.min(2000, Math.round(+$('#lf-n').value || 0))), d = $('#lf-d').value || today(), f = $('#lf-f') ? $('#lf-f').value : '';
+  if (d > today()) return;
+  if (k === 'kz') { const r = Math.max(0, Math.min(n, Math.round(+$('#lf-r').value || 0))); addLog({ k, n, r, p: Math.round(r / n * 100), f, d }); }
+  else addLog({ k, n, f, d });
+  closeModal();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'tq') { S.q = e.target.value; renderStationen(S.C); }
+  if (e.target.id === 'sq') { S.sq = e.target.value; renderOpen(S.C); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('room')) { e.preventDefault(); openModal('station', e.target.dataset.f); }
+});
+function route() { const h = (location.hash || '#heute').slice(1); S.view = ['heute', 'stationen', 'dienstplan', 'karriere', 'logbuch'].includes(h) ? h : 'heute'; if (S.C) { renderHeader(S.C); renderView(S.C); } window.scrollTo(0, 0); }
+window.addEventListener('hashchange', route);
+
+/* ---------- Sync-Knopf (nur in Claude) ---------- */
+function showSync() {
+  const b = $('#syncbtn'); if (!b) return;
+  b.hidden = !S.canSync;
+  const run = (D('sync/meta') || {}).run, loc = S.sync; let busy = false, msg = '';
+  if (loc && run && run.at === loc.at) { if (run.state === 'running') { busy = true; msg = 'Sync läuft auf deinem Mac …'; } else if (run.state === 'done') msg = 'Abgleich fertig'; else if (run.state === 'offline') msg = 'Die Claude-App auf dem Mac war nicht erreichbar'; }
+  else if (loc && loc.state === 'fired' && now() - loc.at < 600e3) { busy = true; msg = 'Sync gestartet, wartet auf deinen Mac …'; }
+  else if (loc && loc.state === 'error') msg = loc.msg;
+  b.disabled = busy; b.querySelector('span').textContent = busy ? 'Sync läuft' : 'Jetzt synchronisieren'; b.querySelector('svg').classList.toggle('spin', busy);
+  if (msg) setStore(msg);
+}
+$('#syncbtn').addEventListener('click', async () => {
+  if (!S.mcp) return; const at = now(); S.sync = { at, state: 'fired' }; showSync();
+  try {
+    if (!S.trig) { const r = await S.mcp.callTool(CCR, 'list_triggers', { limit: 100 }, { cache: false }); const pl = r && r.payload; const list = (pl && (pl.data || pl.triggers)) || (Array.isArray(pl) ? pl : []); const tr = list.find(x => x && x.name === TRIGNAME); if (!tr) throw new Error('Der geplante Abgleich wurde nicht gefunden'); S.trig = tr.id; }
+    const text = `Ausgelöst über den Sync-Knopf der Klinik-Karriere, Kennung ${at}. Zusätzlich: Schreibe ganz am Anfang in der Claude-Datenbank sync/meta das Feld run = {"at": ${at}, "state": "running"} (db_get für die Version, db_write op "merge" mit ifVersion, fehlt das Dokument: op "set" mit t und run). Ist der eingebaute Browser nicht erreichbar, setze run = {"at": ${at}, "state": "offline"}. Ganz am Ende run = {"at": ${at}, "state": "done"}. Bei diesem manuellen Sync keine PushNotification senden.`;
+    await S.mcp.callTool(CCR, 'fire_trigger', { trigger_id: S.trig, text }, { cache: false });
+  } catch (err) { S.sync = { at, state: 'error', msg: 'Sync konnte nicht starten: ' + String((err && err.message) || err).slice(0, 100) }; }
+  showSync();
+});
+setInterval(showSync, 15000);
+
+/* ---------- Schnittstelle für den Abgleich durch Claude (im eingebauten Browser) ---------- */
+window.kqStatus = () => ({ mode: S.mode, link: !!KEY, loaded: S.loaded, docs: Object.keys(S.docs).length, dirty: [...S.dirty] });
+window.kqLauf = () => { const m = runsByDay(), td = today(), runs = Object.entries(m).filter(([d]) => dd(d, td) <= 60).map(([d, km]) => ({ d, km })).sort((a, b) => a.d < b.d ? -1 : 1); return { runs }; };
+window.kqDump = () => clean(S.docs);
+window.kqMerge = async (incoming, since) => {
+  if (S.mode !== 'supa') return { error: 'nur auf der GitHub-Seite' };
+  if (!(await sbLoad())) return { error: 'Datenbank nicht erreichbar' };
+  const rows = [], forClaude = {}, inc = incoming || {};
+  for (const p of new Set([...Object.keys(inc), ...Object.keys(S.docs)])) {
+    if (!/^(cfg|topics|log|quests|plan|side|ach|visite|sync)\/[A-Za-z0-9_-]+$/.test(p)) continue;
+    const a = S.docs[p], b = inc[p], m = mergeDoc(p, a, b);
+    if (JSON.stringify(m) !== JSON.stringify(a)) { S.docs[p] = m; rows.push({ path: 'kq/' + p, data: clean(m) }); }
+    if (JSON.stringify(m) !== JSON.stringify(b) && (b !== undefined || !since || ((m && (m.t || m.at)) || 0) > since)) forClaude[p] = m;
+  }
+  for (let i = 0; i < rows.length; i += 20) await rpc('mq_put', { p_rows: rows.slice(i, i + 20) });
+  S.sig = ''; await sbLoad();
+  return { wroteWebsite: rows.length, forClaude };
+};
+window.kqPut = async docs => {
+  if (S.mode !== 'supa') return { error: 'nur auf der GitHub-Seite' };
+  const rows = Object.entries(docs || {}).filter(([p]) => /^(sync|visite)\/[A-Za-z0-9_-]+$/.test(p)).map(([p, d]) => ({ path: 'kq/' + p, data: d }));
+  if (rows.length) await rpc('mq_put', { p_rows: rows });
+  S.sig = ''; await sbLoad(); return { written: rows.length };
+};
+window.kqSummary = () => {
+  const C = S.C; if (!C) return null; const td = C.td, ad = D('ach/main') || {};
+  const req = Object.entries(D('visite/req') || {}).filter(([k, e]) => k !== 't' && e && e.t && !e.del && TOP.has(k)).map(([k]) => ({ id: k, thema: TOP.get(k).n, fach: FK[TOP.get(k).f].n }));
+  const tipp = FACH.map(f => ({ f, x: f.w * (1 - C.fs[f.k].pe) })).sort((a, b) => b.x - a.x).slice(0, 8).map(({ f }) => f.t.find(t => { const m = C.tops[t.id].m; return (m & 1) && !(m & 4); })).filter(Boolean).slice(0, 3).map(t => ({ id: t.id, thema: t.n, fach: FK[t.f].n }));
+  return { level: C.lv + 1, titel: LEVELS[C.lv][1], xp: C.xp, naechste: LEVELS[C.lv + 1] ? { titel: LEVELS[C.lv + 1][1], fehlen: LEVELS[C.lv + 1][0] - C.xp } : null, pruefungsreife: Math.round(C.reife * 100), sterne: C.stars, serie: C.streak,
+    heute: (C.qday[td] || { dn: 0 }).dn, lerntage: C.pl.doneN, puffer: C.pl.left, erfolgeLetzte7Tage: Object.entries(ad).filter(([k, e]) => k !== 't' && e && e.d && dd(e.d, td) <= 7).map(([k]) => (C.achs.find(a => a.id === k) || {}).name).filter(Boolean),
+    woche: (() => { let x = 0, s = 0, kz = 0; for (let i = 0; i < 7; i++) { const d = addD(td, -i), a = C.act[d]; if (a) { x += a.xp; s += a.st; kz += a.kz; } } return { xp: x, sterne: s, fragen: kz }; })(),
+    schwaechsteStationen: FACH.map(f => ({ f, x: f.w * (1 - C.fs[f.k].pe) })).sort((a, b) => b.x - a.x).slice(0, 3).map(({ f }) => f.st + ' (' + pc(C.fs[f.k].p) + ')'),
+    visiteAnfragen: req, visiteTipps: tipp };
+};
+
+/* ---------- Start ---------- */
+route();
+S.C = calc(); refresh();
+const cl = window.claude;
+if (SUPA && !KEY) privateScreen('Diese Seite ist privat. Öffne sie über deinen persönlichen Link.');
+else if (SUPA) { S.mode = 'supa'; sbLoad(); setInterval(() => { if (!document.hidden) sbLoad(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) sbLoad(); }); }
+else if (cl && typeof cl.use === 'function') {
+  setStore('Speicher wird verbunden …');
+  const loc = loadLocal();
+  cl.use('db').then(db => {
+    if (!db) { S.mode = 'local'; S.docs = loc || {}; S.loaded = true; setStore(storeOk()); refresh(); return; }
+    S.db = db; S.mode = 'db'; setStore(storeOk());
+    const timer = setTimeout(() => { if (!S.loaded) setStore('Daten noch nicht erreichbar, bitte später neu laden'); }, 10000);
+    for (const c of COLS) db.collection(c).onSnapshot(snap => {
+      const remote = {}; snap.docs.forEach(d => { remote[c + '/' + d.id] = clean(d.data()); });
+      ingest(remote, c + '/');
+      if (!(snap.metadata && snap.metadata.fromCache)) S.colsSeen.add(c);
+      if (!S.loaded && S.colsSeen.size === COLS.length) { S.loaded = true; clearTimeout(timer); S.prev = null; setStore(storeOk()); }
+      refresh(); showSync();
+    }, err => { const code = err && err.code; setStore(code === 'quota_exceeded' ? 'Speicher voll' : 'Speicherfehler: ' + String((err && err.message) || code).slice(0, 60)); });
+  }).catch(() => { S.mode = 'local'; S.docs = loc || {}; S.loaded = true; setStore(storeOk()); refresh(); });
+  cl.use('mcp').then(m => { S.mcp = m; if (!m) return; m.listTools(CCR).then(r => { const s = (r.servers || []).find(x => x.server === CCR); S.canSync = !!(s && (s.tools || []).some(x => x.name === 'fire_trigger')); showSync(); }).catch(() => { }); }).catch(() => { });
+  cl.use('sample').then(sm => { S.sample = sm || null; if (S.C) refresh(); }).catch(() => { });
+} else { S.mode = 'local'; S.docs = loadLocal() || {}; S.loaded = true; setStore(storeOk()); refresh(); }
+})();
+</script>
+</body>
+</html>
