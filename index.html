@@ -50,7 +50,7 @@ a{color:var(--teal)}button,input,select{font:inherit;color:inherit}
     <button class="sbtn" id="syncbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>Jetzt synchronisieren</span></button>
   </div>
   <nav class="wrap tabs" aria-label="Bereiche">
-    <a href="#heute">Heute</a><a href="#stationen">Stationen</a><a href="#dienstplan">Dienstplan</a><a href="#karriere">Karriere</a><a href="#logbuch">Logbuch</a>
+    <a href="#heute">Heute</a><a href="#stationen">Stationen</a><a href="#themen">Themen</a><a href="#meditricks">Meditricks</a><a href="#dienstplan">Dienstplan</a><a href="#karriere">Karriere</a><a href="#logbuch">Logbuch</a>
   </nav>
 </header>
 
@@ -115,7 +115,7 @@ a{color:var(--teal)}button,input,select{font:inherit;color:inherit}
     <div class="card" id="quick"><div class="row2"><h2>Schnell eintragen</h2></div><div class="quick">
       <button class="qb" data-act="f-topic"><b>Thema abhaken</b><span>Sterne setzen</span></button>
       <button class="qb" data-act="f-kap"><b>AMBOSS-Kapitel</b><span>gelesen</span></button>
-      <button class="qb" data-act="f-mt"><b>Meditricks</b><span>angeschaut</span></button>
+      <button class="qb" data-act="f-mt"><b>Meditricks</b><span>abhaken & bewerten</span></button>
       <button class="qb" data-act="f-kz"><b>Kreuzsession</b><span>Fragen + Quote</span></button>
       <button class="qb" data-act="f-ak"><b>Anki</b><span>Wiederholungen</span></button>
       <button class="qb" data-act="f-vi"><b>Oberarzt-Visite</b><span>5 Fallfragen</span></button>
@@ -160,6 +160,73 @@ a{color:var(--teal)}button,input,select{font:inherit;color:inherit}
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end" id="tfilt"></div></div>
     <div id="tres"></div>
     <div id="floors"></div>
+  </div>
+</section>
+
+<style>
+.tsel{flex:1 1 220px;max-width:340px}@media(max-width:640px){.tsel{max-width:none}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.fchip.dash{background:transparent;border-style:dashed}.cnt{font-weight:500;opacity:.75;margin-left:2px}.csep{flex-basis:100%;height:0}.cdiv{width:1px;align-self:stretch;background:var(--line);margin:4px 4px}
+.tgh{border-top:1px solid var(--line)}.tgh:first-child{border-top:0}
+.tgb,.mgt{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) 120px 52px;gap:10px;align-items:center;min-height:56px;padding:10px 0;background:none;border:0;cursor:pointer;text-align:left;color:inherit}
+.mgt{grid-template-columns:20px minmax(0,1fr) 140px;flex:1 1 320px;width:auto}
+.car{font-size:15px;color:var(--mute);text-align:center}
+.tgn b{font:700 21px/1.1 "Barlow Condensed",sans-serif;display:block}.tgn small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.tgb .sb,.mgt .sb{margin:0}.tgp{text-align:right}
+#thlist.grp .trow{padding-left:30px}#thlist>.trow,#mtlist>.mrow{content-visibility:auto;contain-intrinsic-size:auto 58px}
+@media(max-width:640px){.tgb{grid-template-columns:20px minmax(0,1fr) 46px}.tgb .sb{display:none}.mgt{grid-template-columns:20px minmax(0,1fr)}.mgt .sb{grid-column:2}#thlist.grp .trow{padding-left:0}}
+.sb .g{background:var(--ok)}.sb .m{background:var(--gold)}.sb .w{background:var(--red)}.sb .o{background:light-dark(#a9bcb9,#4a6462)}
+.mgs{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;border-top:1px solid var(--line)}.mgs:first-child{border-top:0}
+.mgc{margin:16px 0 2px;font-size:21px}.mgc .muted{font:500 15px Barlow,sans-serif}
+.mgu{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 0 2px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mgu .btn{text-transform:none;letter-spacing:0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.mck{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.mck input{width:22px;height:22px;flex:none;margin:0 0 0 2px;accent-color:var(--teal);cursor:pointer}
+.mn{display:block}.mt1{font-weight:600;font-size:15px}.mn small{display:block;color:var(--mute);font-size:12px}
+.mb{display:inline-block;font:700 11px Barlow,sans-serif;border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--mute)}
+.mb.k{background:light-dark(#e3f3f0,#173a37);color:var(--teal);border-color:transparent}
+.mrow.on{grid-template-columns:22px minmax(0,1fr) auto;padding:6px 0}
+.mdot{width:14px;height:14px;border-radius:50%;background:light-dark(#a9bcb9,#4a6462);justify-self:center}
+.mrow.r1 .mdot{background:var(--ok)}.mrow.r2 .mdot{background:var(--gold)}.mrow.r3 .mdot{background:var(--red)}
+.mss{font-weight:700}.mrow.r1 .mss{color:var(--ok)}.mrow.r2 .mss{color:var(--warn)}.mrow.r3 .mss{color:var(--red)}
+.mrt{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.rbt{min-height:40px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:700;color:var(--mute)}
+.rbt.r1[aria-pressed=true]{background:var(--ok);color:light-dark(#fff,#04240f);border-color:transparent}.rbt.r2[aria-pressed=true]{background:var(--gold);color:#3a2700;border-color:transparent}.rbt.r3[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#2b0007);border-color:transparent}
+.rbt.rx{min-width:40px;padding:0;font-size:13px}
+.mlk{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px;text-decoration:none;font-weight:800;font-size:17px;color:var(--teal)}.mlk:hover{background:var(--soft)}
+@media(max-width:640px){.mrow.on{grid-template-columns:22px minmax(0,1fr)}.mrow.on .mrt{grid-column:2}}
+.mtbar{position:sticky;bottom:12px;z-index:15;margin-top:12px;background:var(--deep);color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mtbar .btn{color:#0e2a2f;background:#e8efed;border-color:transparent}.mtbar .btn.pri{background:var(--gold);color:#2b1d00}.mtbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.mtbar .rb1{box-shadow:inset 4px 0 0 #4cc38a}.mtbar .rb2{box-shadow:inset 4px 0 0 #ffc94a}.mtbar .rb3{box-shadow:inset 4px 0 0 #ff5a69}
+.mbn{font:700 18px "Barlow Condensed",sans-serif;margin-right:4px}.mbl{font-size:13px;color:#a9c4c1}
+.lmob{display:none}
+@media(max-width:640px){.mtbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px}.mtbar .mbn{grid-row:1;grid-column:1/4;align-self:center}.mtbar .mbx{grid-row:1;grid-column:4}.mtbar .mbx span,.mtbar .mbl,.ldsk{display:none}.lmob{display:inline}.mtbar .btn{padding:0 2px;font-size:12.5px;min-height:44px}}
+.tbtn{margin-left:8px;min-height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;cursor:pointer;padding:0 10px}
+.fchip.st-wdh[aria-pressed=true]{background:var(--red)}.fchip.st-gut[aria-pressed=true]{background:var(--ok)}.fchip.st-mit[aria-pressed=true]{background:var(--gold);color:#2b1d00}
+</style>
+<section id="v-themen" hidden>
+  <div class="wrap sec">
+    <div class="row2"><h1 style="font-size:40px">Themen</h1><span class="muted" id="thsum"></span></div>
+    <div class="tools"><div style="flex:3 1 260px"><label class="muted" for="thq" style="font-size:13px">Thema suchen</label><input class="inp" id="thq" type="search" placeholder="z. B. Sepsis, Lithium, CTG" autocomplete="off"></div>
+      <div class="tsel"><label class="muted" for="thg" style="font-size:13px">Ordnung</label><select class="inp" id="thg"><option value="fach">Nach Fach, A bis Z</option><option value="gew">Nach Fach, größter M2-Anteil zuerst</option><option value="az">Alle Themen A bis Z</option><option value="alt">Am längsten nicht angefasst zuerst</option></select></div></div>
+    <div class="chips" id="thfilt"></div>
+    <div class="card" style="margin-top:12px"><div class="muted" id="thcount" style="font-size:13px"></div><div id="thlist"></div></div>
+    <p class="note">Gelesen heißt AMBOSS-Kapitel oder Meditrick, Gemerkt heißt die Anki-Karten sitzen, Gekreuzt heißt Fragen mit mindestens 70 % oder Visite bestanden. Die Liste bleibt beim Abhaken stehen und sortiert sich erst neu, wenn du Filter oder Ordnung wechselst.</p>
+  </div>
+</section>
+
+<section id="v-meditricks" hidden>
+  <div class="wrap sec">
+    <div class="row2"><h1 style="font-size:40px">Meditricks</h1><span class="muted" id="mtsum"></span></div>
+    <div class="pstat" id="mtstat" style="margin-top:14px"></div>
+    <div class="sb" id="mtprog" title="Anteil am ganzen Katalog: gut, mittel, wiederholen, noch offen"></div>
+    <div class="tools"><div style="flex:3 1 260px"><label class="muted" for="mtq" style="font-size:13px">Meditrick suchen</label><input class="inp" id="mtq" type="search" placeholder="z. B. Herzinsuffizienz, Malaria, Lithium" autocomplete="off"></div>
+      <div class="tsel"><label class="muted" for="mtf" style="font-size:13px">Fach</label><select class="inp" id="mtf"><option value="">Alle Fächer</option></select></div></div>
+    <div class="chips" id="mtchips"></div>
+    <div class="card" style="margin-top:12px" id="mtlist"></div>
+    <div class="mtbar" id="mtbar" hidden></div>
+    <p class="note">So geht’s: Im Katalog Meditricks ankreuzen, unten „Zur Liste hinzufügen“ tippen und nach dem Ansehen als gut, mittel oder wiederholen bewerten. Abhaken bringt 8 XP, jedes spätere Wiederholen 5 XP, und wird aus „wiederholen“ ein „gut“, gibt es 5 XP extra. „Kompakt“ heißt: Meditricks führt das Merkbild als kompaktes Kernwissen. „Vorklinik“ steht nur im M1-Lernplan. Der Pfeil öffnet den Meditrick auf meditricks.de.</p>
   </div>
 </section>
 
@@ -337,6 +404,10 @@ const LEVELS = [
 /* ---------- Langläufe aus der Marathon Quest (Sommer 2027) ---------- */
 const LONGRUNS = { '2027-06-13': 24, '2027-06-20': 26, '2027-06-27': 28, '2027-07-04': 20, '2027-07-11': 28, '2027-07-18': 29, '2027-07-25': 30, '2027-08-01': 20, '2027-08-08': 32, '2027-08-15': 28, '2027-08-22': 30, '2027-08-29': 20, '2027-09-05': 33, '2027-09-12': 24, '2027-09-19': 16, '2027-09-26': 42.2 };
 const EXAM = '2027-10-12', MARATHON = '2027-09-26', TRACK_START = '2026-12-01';
+
+/* Meditricks-Katalog Klinik, Stand Dezember 2026 (meditricks.de, Fächerseiten). #Fach =Kategorie ~Unterkategorie, dann slug|Titel|Fakten|Minuten|Labels (2 = M2-Lernplan, 1 = M1, k = Kompakt) */
+const MT_STAND = "Dezember 2026";
+const MT_TXT = "#Innere Medizin\n=Endokrinologie und Stoffwechsel\n~Diabetes mellitus\ndiabetes-diagnostik-therapiekonzepte|Diabetes: Diagnostik & Therapiekonzepte|40|42|2\ndiabetes-pathophysiologie-klinik|Diabetes: Pathophysiologie & Klinik|35|38|2\ndiabetes-typ-1|Diabetes: Typ 1|33|29|2\ndiabetes-typ-2-t2d|Diabetes: Typ 2 (T2D)|36|30|2\ndiabetes-typ-3-mody|Diabetes: Typ 3 MODY|20|19|2k\ndiabetes-typ-4-schwangerschaft|Diabetes: Typ 4 Schwangerschaft|39|21|2\nhyperglykaemische-notfaelle-1|Hyperglykämische Notfälle 1: Patho & Klinik|37|33|2\nhyperglykaemische-notfaelle-2-diagnostik-therapie|Hyperglykämische Notfälle 2: Diagnostik & Therapie|34|25|2\nneue-oad|Neue orale Antidiabetika|40|19|2\n~Dyslipidämien\nfetttransport-dyslipidaemien-1|Fetttransport & Dyslipidämien 1|37|31|2\nfetttransport-dyslipidaemien-2|Fetttransport & Dyslipidämien 2|36|21|2\n~Endokrinologie der Sexualhormone\nhormonelle-verhuetung-notfallverhuetung|Hormonelle Verhütung 3: Notfallverhütung|23|8|k\nmenstruationszyklus-erste-zyklushaelfte|Menstruationszyklus: erste Zyklushälfte|50|21|2\nmenstruationszyklus-zweite-zyklushaelfte|Menstruationszyklus: zweite Zyklushälfte|55|20|2\npcos|PCOS|30|12|2k\n~Hypophyse\nakromegalie|Akromegalie|20|6|2k\nhypophysenvorderlappeninsuffizienz|Hypophysenvorderlappeninsuffizienz|16|5|2k\n~Knochen- und Mineralstoffwechsel\nhypokalzaemie-calcium-substitution|Hypokalzämie und Calcium-Substitution|42|19|2\nosteoporose-1|Osteoporose 1: Pathophysiologie & Klinik|58|39|2\nosteoporose-2|Osteoporose 2: Diagnose & Therapie|52|30|2\n~Nebenniere\nconn-syndrom|Conn-Syndrom – Primärer Hyperaldosteronismus|45|30|2\nnebennierenrindeninsuffizienz|Nebennierenrindeninsuffizienz (NNRI)|27|17|2\nphaeochromozytom|Phäochromozytom|40|14|2\n~Nebenschilddrüse\nhyperparathyreoidismus|Hyperparathyreoidismus|43|15|2\nnebenschilddruesen|Nebenschilddrüsen|35|13|1k\n~Schilddrüse\nhashimoto-thyreoiditis|Hashimoto-Thyreoiditis|44|18|2\nhyperthyreose-ursachen-diagnostik|Hyperthyreose 1: Ursachen & Diagnostik|25|11|2k\nhyperthyreose-therapie|Hyperthyreose 2: Therapie|20|7|2k\nhypothyreose-schilddruesenunterfunktion|Hypothyreose (Schilddrüsenunterfunktion)|24|19|2k\nschilddruesen-ca|Schilddrüsen-CA|36|17|2\nschilddruesenhormone-biosynthese|Schilddrüsenhormone 1: Biosynthese|43|15|1\nschilddruesenhormone-regulation-wirkung|Schilddrüsenhormone 2: Regulation & Wirkung|40|14|1\nthyreoiditis-de-quervain|Thyreoiditis de Quervain|31|13|2k\nthyreostatika|Thyreostatika|41|19|2\n~Weitere Stoffwechselerkrankungen\nhaemochromatose|Hämochromatose|32|15|2k\nporphyrien|Porphyrien|58|17|2\n=Gastroenterologie\n~Darm\ncolitis|Colitis ulcerosa 1: Klinik|30|9|2k\ncolitis2|Colitis ulcerosa 2: Diagnostik|23|8|2k\ncolitis-ulcerosa-therapie|Colitis ulcerosa 3: Therapie|20|11|2k\ndivertikulose-divertikulitis|Divertikulose & Divertikulitis|29|10|2k\ncrohn|Morbus Crohn|14|7|2k\ncrohn2|Morbus Crohn: Klinik und Diagnostik|18|8|2k\ncrohn3|Morbus Crohn: Therapie|8|4|2k\nzoeliakie|Zöliakie|31|11|2k\n~Darm: Infektiöse Erkrankungen\namoebiasis|Amöbiasis|41|12|2\ncampylobacter|Campylobacter enteritis|40|9|2k\ncholera|Cholera|24|9|2k\ncdad|Clostridium difficile – CDAD|42|12|2\necoli|E. coli|29|10|2k\nehec|E. coli: EHEC und HUS|27|10|2k\ngiardiasis|Giardiasis|32|8|2k\nwhipple|Morbus Whipple|40|11|2\nnorovirus|Norovirus|33|10|2k\nsalmonellose|Salmonellose|28|9|2k\nshigellose|Shigellose|41|7|2k\ntyphus|Typhus|40|10|2\nyersiniose|Yersiniose|32|12|2k\n~Darm: Kolon-CA\nkolonkarzinom-1|Kolon-Ca 1: Risikofaktoren und Patho|40|29|2\nkolonkarzinom-2|Kolon-Ca 2: Familiärer Darmkrebs|27|20|2\nkolon-ca-3-pathophysiologie-klinik|Kolon-Ca 3: Pathophysiologie & Klinik|42|18|2\nkolon-ca-4-screening-diagnostik|Kolon-Ca 4: Screening & Diagnostik|32|15|2\nkolon-ca-5-therapie|Kolon-Ca 5: Therapie|40|19|2\n~Galle\ncholelithiasis-1-cholezystolithiasis|Cholelithiasis 1: Cholezystolithiasis|39|13|2\ncholelithiasis-2-cholezystitis|Cholelithiasis 2: Cholezystitis|46|15|2\ncholelithiasis-3-choledocholithiasis|Cholelithiasis 3: Choledocholithiasis|35|12|2k\ncholelithiasis-4-cholangitis|Cholelithiasis 4: Cholangitis|34|12|2k\ngalle|Galle|28|23|1\nikterus-2|Ikterus: Diagnose & Therapie|21|12|2k\nikterus-1|Ikterus: Ursachen & Symptome|40|25|2\npbc|PBC – Primäre biliäre Cholangitis|34|13|2\npsc|PSC – Primär sklerosierende Cholangitis|30|14|2k\n~Leber\nechinokokkose|Echinokokkose|27|10|2k\nhaemochromatose\nhav|Hepatitis A|42|12|2\nhbv|Hepatitis B: Erreger & Klinik|51|14|2\nhbv2|Hepatitis B: Diagnostik|42|11|2\nhbv3|Hepatitis B: Therapie|35|19|2\nhepatitis_c|Hepatitis C: Erreger & Klinik|40|12|2\nhepatitis-c-diagnostik|Hepatitis C: Diagnostik|17|3|2k\nhepatitis-c-therapie|Hepatitis C: Therapie|16|5|2k\nhepatitiden-pathohistologie|Hepatitiden Pathohistologie|24|9|2k\nleberzirrhose-1|Leberzirrhose – Ätiologie & Klinik|37|18|2\nleberzirrhose-2|Leberzirrhose – Diagnostik & Therapie|31|18|2\nportale-hypertonie|Portale Hypertonie|31|17|2\n~Magen\nhelicobacter-pylori|Helicobacter pylori|35|12|2k\nmagen|Magen|38|14|1k\nmagenkarzinom-1-pathologie|Magenkarzinom 1: Ätiologie & Pathologie|29|11|2k\nmagenkarzinom-2-klinik-diagnose-therapie|Magenkarzinom 2: Klinik, Diagnose & Therapie|33|11|2k\nppi|Protonenpumpenhemmer|35|16|2\n~Milz\nmilz-bedeutung-fuer-die-immunabwehr|Milz: Bedeutung für die Immunabwehr|35|24|1\n~Pankreas\nakute-pankreatitis|Akute Pankreatitis|45|22|2\nchronische-pankreatitis|Chronische Pankreatitis|41|19|2\npankreas-ca|Pankreas-Ca|32|17|2\n=Hämatologie\n~Anämien\nanaemien|Anämien Grundlagen|39|25|2\nb12-mangel-1-ursachen-therapie|B12-Mangel 1: Ursachen & Therapie|19|7|k\nb12-mangel-2-symptome-diagnostik|B12-Mangel 2: Symptome & Diagnostik|30|10|k\neisenmangelanaemie|Eisenmangelanämie|48|27|2\nhaemolytische-anaemie|Hämolytische Anämie|46|24|2\nkleines-blutbild|Kleines Blutbild|27|20|2\nkugelzellanaemie|Kugelzellanämie|20|0|2k\nmegaloblastaere-anaemien|Megaloblastäre Anämien|44|19|2\npolycythaemia-vera|Polycythaemia vera|38|15|2\nsichelzellkrankheit|Sichelzellkrankheit (SCD)|28|15|2\nthalassaemien|Thalassämien|21|6|2k\n~Gerinnungsstörungen\nhaemophilie|Hämophilie|26|12|2k\n~Leukämien\nall|ALL – Akute lymphatische Leukämie|45|25|2\naml|AML – Akute Myeloische Leukämie|40|26|2\ncll|CLL – Chronische Lymphatische Leukämie|41|25|2\ncml|CML – Chronisch myeloische Leukämie|39|18|2\n~Lymphome\namyloidose|Amyloidose|35|14|2\ncll\nmorbus-hodgkin|Morbus Hodgkin|39|21|2\nmultiples-myelom|Multiples Myelom|34|19|2\nnhl|Non-Hodgkin-Lymphome|37|15|2\n=Kardiologie und Angiologie\n~Angiologie\narteriolosklerose|Arteriolosklerose|36|19|2\natherosklerose-1|Atherosklerose 1: Pathologie und Risikofaktoren|49|29|2\natherosklerose-ascvd|Atherosklerose 2: ASCVD|51|30|2\natherosklerose-risikoklassen|Atherosklerose 3: Risikoklassen & Lebensstilveränderungen|50|29|2\natherosklerose-lipidsenkung|Atherosklerose 4: Lipidsenkung (Arzt-Wissen)|39|27|2\npavk|pAVK|38|27|2\nraynaud-syndrom|Raynaud-Syndrom|40|11|2\ntiefe-beinvenenthrombose-tbvt|Tiefe Beinvenenthrombose (TBVT)|41|16|2\n~EKG\nekg-12-kanal-ekg|EKG: 12-Kanal-EKG|35|26|2\nekg-blockbilder-rechtsschenkelblock|EKG: Blockbilder, Rechtsschenkelblock|21|7|2k\nekg-1|EKG: Grundlagen|33|25|2\nekg-linksschenkelblock-bifaszikulaere-blockbilder|EKG: Linksschenkelblock und Bifaszikuläre Blockbilder|29|12|2k\nmyokardinfarkt-infarkt-ekg|Myokardinfarkt 4: Lesen eines Infarkt-EKG|30|15|2k\n~Entzündliche Herzerkrankungen\nendokarditis|Endokarditis|48|20|2\nrheumatisches-fieber|Rheumatisches Fieber|29|10|2k\n~Herzinsuffizienz\nherzinsuffizienz-pathophysiologie|Herzinsuffizienz 1: Pathophysiologie|29|12|2k\nherzinsuffizienz-ursachen|Herzinsuffizienz 2: Ursachen|31|15|2k\nherzinsuffizienz-klinik|Herzinsuffizienz 3: Klinik|43|12|2\nherzinsuffizienz-diagnostik|Herzinsuffizienz 4: Diagnostik|29|12|2k\nherzinsuffizienz-therapie|Herzinsuffizienz 5: Therapie|29|9|2k\n~Herzrhythmusstörungen\navnrt|AVNRT|27|15|2k\navrt|AVRT|24|11|2k\nekg-blockbilder-rechtsschenkelblock\nekg-linksschenkelblock-bifaszikulaere-blockbilder\nvorhofflimmern-physiologie|Vorhofflimmern 1: Physiologie & Ätiologie|33|18|2\nvorhofflimmern-2-klinik-klassifikation|Vorhofflimmern 2: Klinik & Klassifikation|20|8|2k\nvorhofflimmern-3-diagnostik-differentialdiagnosen|Vorhofflimmern 3: Diagnostik & Differentialdiagnosen|29|14|2k\nvorhofflimmern-therapie|Vorhofflimmern 4: Therapie|31|12|2k\n~Myokardinfarkt\nmyokardinfarkt-1-definition-pathophysiologie|Myokardinfarkt 1: Definition & Pathophysiologie|30|11|2k\nmyokardinfarkt-2-symptome|Myokardinfarkt 2: Symptome|33|8|2k\nmyokardinfarkt-3-diagnostik|Myokardinfarkt 3: Diagnostik (exkl. EKG)|21|9|2k\nmyokardinfarkt-infarkt-ekg\nmyokardinfarkt-5-praeklinische-versorgung|Myokardinfarkt 5: Präklinische Versorgung|27|13|2k\nmyokardinfarkt-6-klinische-versorgung-stemi|Myokardinfarkt 6: Klinische Versorgung STEMI|22|12|2k\nmyokardinfarkt-7-klinische-versorgung-nstemi|Myokardinfarkt 7: Klinische Versorgung NSTEMI|24|14|2k\n=Nephrologie\n~Glomerulopathien\namyloidose\nnephritisches-syndrom|Nephritisches Syndrom|30|18|2\nnephrotisches-syndrom|Nephrotisches Syndrom|32|18|2\nrpgn|RPGN|26|15|2k\n~Hypertonie\narterielle-hypertonie-ursachen-der-primaeren-hypertonie|AHT 1: Ursachen der primären Hypertonie|30|13|2k\naht-2-ursachen-der-sekundaeren-hypertonie|AHT 2: Ursachen der sekundären Hypertonie|30|14|2k\naht-3-nierenarterienstenose|AHT 3: Nierenarterienstenose|28|0|2k\naht-4-symptome-komplikationen|AHT 4: Symptome & Komplikationen|32|14|2k\naht-hypertensive-entgleisung-hypertensiver-notfall|AHT 5: Hypertensive Entgleisung & hypertensiver Notfall|38|17|2\naht-diagnostik|AHT 6: Diagnostik|30|13|2k\naht-zielwerte-lebensstilanpassung|AHT 7: Zielwerte & Lebensstilanpassung|23|9|2k\naht-medikamentoese-therapie|AHT 8: Medikamentöse Therapie|27|10|2k\naht-therapie-abhaengig-von-grundleiden|AHT 9: Therapie abhängig von Grundleiden|24|11|2k\n~Nierenfunktionsstörungen\nakute-nierenfunktionseinschraenkung-aetiologie|Akute Nierenfunktionseinschränkung: Ätiologie|24|16|2\nakute-nierenfunktionseinschraenkung-definition-kdigo-komplikationen|Akute Nierenfunktionseinschränkung: Definition, KDIGO & Komplikationen|20|8|2k\nakute-nierenfunktionseinschraenkung-diagnostik|Akute Nierenfunktionseinschränkung: Diagnostik|18|7|2\nakute-nierenfunktionseinschraenkung-therapie|Akute Nierenfunktionseinschränkung: Therapie|20|12|2\n~Tubulointerstitielle Erkrankungen\npkd|Polyzystische Nierenerkrankungen PKD|31|13|2k\n~Tumore der Niere\nnierenzellkarzinom|Nierenzellkarzinom|43|14|2\n~Wasser- und Elektrolytstörungen\nconn-syndrom\nelektrolytstoerung-natrium|Elektrolytstörung: Natrium|37|32|2\nhypokalzaemie-calcium-substitution\nsiadh|SIADH|19|0|2k\n=Onkologie\n~Tumore der Halsregion\nlarynxkarzinom|Larynxkarzinom|22|15|2k\nschilddruesen-ca\n~Tumore der Haut\nbasalzellkarzinom|Basalzellkarzinom|25|9|2\nmalignes-melanom-1-risikofaktoren-klinik|Malignes Melanom 1: Risikofaktoren & Klinik|42|23|2\nmalignes-melanom-2-diagnostik|Malignes Melanom 2: Diagnostik|38|18|2\nmalignes-melanom-3-therapie|Malignes Melanom 3: Therapie|27|13|2k\n~Tumore der Knochen\nknochentumoren|Bösartige Knochentumoren|35|15|2\n~Tumore der Lunge\nlungen-ca-1|Lungen-CA 1: Allgemeines, Risikofaktoren & UICC-Stadien|40|27|2\nlungen-ca-2|Lungen-CA 2: Klinik|44|25|2\nlungen-ca-3|Lungen-CA 3: Diagnostik & Therapie|51|38|2\n~Tumore des GIT\nkolonkarzinom-1\nkolonkarzinom-2\nkolon-ca-3-pathophysiologie-klinik\nkolon-ca-4-screening-diagnostik\nkolon-ca-5-therapie\nmagenkarzinom-1-pathologie\nmagenkarzinom-2-klinik-diagnose-therapie\npankreas-ca\n~Tumore des Nervensystems\nastrozytome|Astrozytome|43|24|2\nglioblastom|Glioblastom|32|14|2k\nmeningeome|Meningeome|29|11|2k\n~Tumore: gynäkologisch\nmamma-ca-1|Mamma-CA 1: Klinik & Diagnostik|31|11|2k\nmamma-ca-2|Mamma-CA 2: Pathologie & Therapie|32|13|2k\novarialkarzinom-1-risikofaktoren-symptome|Ovarialkarzinom 1: Risikofaktoren & Symptome|27|16|2\novarialkarzinom-2-diagnostik-tumorstadien|Ovarialkarzinom 2: Diagnostik & Tumorstadien|24|11|2k\novarialkarzinom-3-therapie|Ovarialkarzinom 3: Therapie|22|11|2k\n~Tumore: nephrologisch und urologisch\nhodentumore|Hodentumore|31|17|2\nnierenzellkarzinom\nphaeochromozytom\nurothelkarzinom|Urothelkarzinom|47|17|2\n=Pneumologie\n~Atemwegserkrankungen\nasthma-teil-1-erkrankung|Asthma 1: Erkrankung|48|17|2\nasthma-2-therapie|Asthma 2: Therapie|43|13|2\nasthma-3-exazerbation|Asthma 3: Exazerbation|48|17|2\natelektasen|Atelektasen|33|16|2\nbronchiektasen|Bronchiektasen|35|15|2k\ncopd-1-pathogenese|COPD 1: Pathogenese|27|19|2\ncopd-2-diagnostik|COPD 2: Diagnostik|31|19|2\ncopd-3-therapie|COPD 3: Therapie|33|16|2\ncopd-4-exazerbation|COPD 4: Exazerbation|38|19|2\nmukoviszidose|Mukoviszidose|42|21|2\npseudokrupp|Pseudokrupp|15|0|2k\nsilikose|Silikose|21|4|k\n~Erkrankungen des Lungenparenchyms\nexogen-allergische-alveolitis|Exogen Allergische Alveolitis (EAA)|40|17|2\nsarkoidose-1-grundlagen|Sarkoidose 1: Grundlagen|29|10|2k\nsarkoidose-2-akute-sarkoidose|Sarkoidose 2: Akute Sarkoidose|25|8|2k\nsarkoidose-3-chronische-sarkoidose|Sarkoidose 3: Chronische Sarkoidose|49|17|2\n~Infektionen (Lunge)\naspergillose|Aspergillose|47|12|2\ncovid-19|COVID-19|40|31|2\ninfluenza|Grippe: Influenza|37|14|2\nlegionellose|Legionellose|29|6|2k\npertussis|Pertussis – Keuchhusten|28|9|2k\npjp|Pneumocystis jirovecii Pneumonie (PCP)|35|16|2\npneumonie-1|Pneumonie 1|44|22|2\npneumonie-2|Pneumonie 2|43|25|2\npsittakose|Psittakose|21|5|2k\ntuberkulose|Tuberkulose|38|12|2\ntuberkulose2|Tuberkulose: Extrapulmonale TB|27|15|2k\ntuberkulose3|Tuberkulose: Therapie|19|12|2k\n~Lungengefäßerkrankungen\nlungenembolie|Lungenembolie|38|14|2\npulmonale-hypertonie|Pulmonale Hypertonie|44|22|2\n~Pleura und Mediastinum\npneumothorax|Pneumothorax|43|22|2\nspannungspneumothorax-thoraxdrainage|Spannungspneumothorax (+ Thoraxdrainage)|27|12|2k\n~Störungen der Atmungsregulation\nbga|Blutgasanalyse – BGA|37|32|2\nschlafapnoe|Schlafapnoe|40|20|2\n~Tumore der Lunge\nlungen-ca-1\nlungen-ca-2\nlungen-ca-3\n=Rheumatologie\n~Arthritiden und Differenzialdiagnosen\nbechterew|Axiale Spondylarthritis (M. Bechterew)|35|10|2k\ngicht-colchicin-allopurinol|Gicht: Colchicin & Allopurinol|42|20|2\npsoriasis-arthritis|Psoriasis-Arthritis|42|17|2\nra|Rheumatoide Arthritis|43|13|2\nra2|Rheumatoide Arthritis: Sonderformen|35|10|2k\nra3|Rheumatoide Arthritis: Therapie|32|13|2k\nriesenzellarteriitis|Riesenzellarteriitis|25|17|2k\n~Kollagenosen\nantiphospholipid-syndrom|Antiphospholipid-Syndrom|36|20|2\nlupus-1-pathophysiologie|Lupus 1: Pathophysiologie|20|10|2k\nlupus-2-acr-eular-kriterien|Lupus 2: ACR/EULAR-Kriterien|33|14|2k\nlupus-3-diagnostik-therapie|Lupus 3: Diagnostik & Therapie|23|10|2k\npoly-dermatomyositis|Poly- & Dermatomyositis|32|15|2\nsjoegren-syndrom|Sjögren-Syndrom|44|14|2\nsklerodermie|Sklerodermie|38|21|2\n~Vaskulitiden\npolyangiitis-mit-granulomatose|Granulomatose mit Polyangiitis|34|13|2\nkryoglobuline-kaelte-waermeagglutinine|Kryoglobuline, Kälte- & Wärmeagglutinine|45|25|2\nmorbus-behcet|Morbus Behçet|22|6|2k\npanarteriitis-nodosa-pan|Panarteriitis nodosa – PAN|31|11|2k\npmr|Polymyalgia rheumatica – PMR|24|9|2k\npurpura|Purpura Schönlein Henoch|26|10|2k\ntakayasu-arteriitis|Takayasu-Arteriitis|26|10|2k\n#Pharmakologie\n=Anästhesie & Notfallmedizin\n~Allgemeinanästhetika\netomidat|Etomidat|19|8|k\ninhalationsanaesthetika-uebersicht|Inhalationsanästhetika 1: Übersicht|33|13|2k\ninhalationsanaesthetika-substanzen|Inhalationsanästhetika 2: Substanzen|32|9|2k\nketamin|Ketamin|46|16|2\npropofol|Propofol|31|10|2k\n~Kreislaufregulatoren\natropin|Atropin|34|17|2\nadrenalin-noradrenalin|Katecholamine: Adrenalin & Noradrenalin|48|23|2\ndobutamin|Katecholamine: Dobutamin|31|12|2k\n~Lokalanästhesie\nlokalanaesthetika|Lokalanästhetika|32|17|2\n~Muskelrelaxanzien\ndantrolen|Dantrolen|23|9|2k\ndepolarisierende-muskelrelaxantien|Depolarisierende Muskelrelaxantien|27|13|2k\nnicht-depolarisierende-muskelrelaxantien|Nicht-depolarisierende Muskelrelaxantien|30|15|2\n=Antiinfektiva\n~Antimykotika & Antiparasitika\nantimykotika|Antimykotika|28|15|2k\nchloroquin|Chloroquin|33|14|2k\nwurmmittel|Wurmmittel – Übersicht|33|11|2k\n~Antituberkulotika\nethambutol|Ethambutol|11|2|2k\nisoniazid|Isoniazid|9|2|2k\npyrazinamid|Pyrazinamid|11|2|2k\nrifampicin|Rifampicin|14|3|2k\ntuberkulose3\n~Antivirale Therapie\nhbv3\nhepatitis-c-therapie\n~Beta-Laktam-Antibiotika\nbeta-laktam-antibiotika|Beta-Laktamantibiotika|39|20|2\nbreitspektrum-penicilline|Breitspektrum-Penicilline|36|23|2\ncarbapeneme-monobactame|Carbapeneme & Monobactame|43|17|2\ncephalosporine|Cephalosporine|43|21|2\nschmalspektrum-penicilline|Schmalspektrum-Penicilline|33|19|2\n~DNA- & RNA-Synthese-Hemmer\ncotrimoxazol|Cotrimoxazol|27|16|2\nfluorchinolone|Fluorchinolone|49|22|2\nmetronidazol|Metronidazol|26|16|2\nnitrofurantoin|Nitrofurantoin|20|12|2k\nrifampicin\n~Proteinbiosynthese-Hemmer\naminoglykoside|Aminoglykoside|32|21|2\nchloramphenicol|Chloramphenicol|21|5|2k\nclindamycin|Clindamycin|21|13|2k\nlinezolid|Linezolid|25|14|2k\nmakrolide|Makrolide|32|19|2\ntetrazykline|Tetrazykline|26|12|2k\n~Zellmembran- & sonstige Angriffspunkte\ndaptomycin|Daptomycin|25|9|2k\nfosfomycin|Fosfomycin|20|13|2k\nglykopeptide|Glykopeptide|27|14|2k\npolymyxine|Polymyxine|15|7|2k\ntigecyclin|Tigecyclin|27|9|2k\n=Drogen & Toxikologie\n~Klinische Pharmasyndrome\nanticholinerges-syndrom|Anticholinerges Syndrom|39|19|2\nmns|Malignes Neuroleptisches Syndrom – MNS|31|9|2k\nserotonin-syndrom|Serotonin-Syndrom|27|14|2k\n~Sedativa, Hypnotika, Depressiva\nalkohol|Alkohol|41|14|2\nalkoholabhaengigkeit-diagnostik-und-folgeerkrankungen|Alkoholabhängigkeit: Diagnostik und Folgeerkrankungen|32|14|2k\nbenzodiazepine-1|Benzodiazepine 1|26|11|2k\nbenzodiazepine-2|Benzodiazepine 2|40|13|2\ncannabis-thc-cbd|Cannabis: THC & CBD|44|19|2\nheroin|Heroin|26|11|2k\nopisode6|Opioide 6: Intox, Entzug, Antagonisten|52|19|2\nopisode7|Opioide 7: Suchttherapie – Methadon und Levomethadon|31|12|2k\nz-substanzen|Z-Substanzen|35|13|2k\n~Stimulanzien, Halluzinogene\namphetamine-speed-crystal-meth|Amphetamine: Speed & Crystal Meth|41|16|2\nketamin\nkoffein-kaffee|Koffein & Kaffee|53|21|2\nkokain-crack|Kokain (und Crack)|22|9|2k\nlsd|LSD|24|11|2k\nmdma-ecstasy-gruppe|MDMA (Ecstasy-Gruppe)|25|12|2k\nnikotin-rauchen|Nikotin und Rauchen|52|29|2\n=Endokrinologie, Stoffwechsel, Knochen\n~Diabetestherapie\ninsulin-1|Insulin: Hormon, Freisetzung, Rezeptor & Effekte|37|19|2\ninsulin-klinische-aspekte-und-interaktion|Insulin: Klinische Aspekte und Interaktion|37|18|2\ninsulin-pk-ind-nw|Insulin: Pharmakologie, Indikation & Nebenwirkungen|25|14|2k\ninsulin-praeparate|Insulin: Präparate|30|13|2k\nmetformin|Metformin|37|19|2\nneue-oad\nsulfonylharnstoffe|Sulfonylharnstoffe|35|21|2\n~Hormonelle Verhütung\nhormonelle-verhuetung-kombipraeparate|Hormonelle Verhütung 1: Kombipräparate|77|32|\nhormonelle-verhuetung-gestagen-monopraeparate|Hormonelle Verhütung 2: Gestagen-Monopräparate|27|8|2k\nhormonelle-verhuetung-notfallverhuetung\n~Knochen & Mineralhaushalt\nbisphosphonate|Bisphosphonate|37|18|2\nhypokalzaemie-calcium-substitution\nmagnesium|Magnesium|14|8|1k\n~Lipidsenker\nezetimib|Ezetimib|17|3|2k\nfibrate|Fibrate|20|0|2k\nstatine|Statine|32|14|2k\n~Schilddrüse\nhyperthyreose-therapie\nhypothyreose-schilddruesenunterfunktion\nlevothyroxin|Levothyroxin|45|20|2\n~Urologie/Andrologie\nalpha-blocker-und-5-alpha-reduktasehemmer|Alpha-Blocker und 5-alpha-Reduktasehemmer|28|10|2k\n=Gastroenterologie & Antiemetika\n~Antiemese & Motilität\nmetoclopramid-domperidon|Metoclopramid & Domperidon|48|17|2\nsetrone|Setrone|19|7|2k\n~Säurehemmung\nh2-blocker|H2-Blocker|30|9|2k\nppi\n=Herzkreislauf\n~Antiarrhythmika\namiodaron|Amiodaron|28|8|2k\nbeta-blocker|Beta-Blocker|39|23|2\ncalcium-antagonisten|Calcium-Antagonisten|36|16|2\ndigitalis|Digitalis|44|11|2\nflecainid|Flecainid|23|8|2k\nlokalanaesthetika\n~Antihypertensiva\nace-hemmer-sartane|ACE-Hemmer & Sartane|35|17|2\nbeta-blocker\ncalcium-antagonisten\nclonidin|Clonidin|27|15|2k\nkaliumsparende-diuretika|Kaliumsparende Diuretika|38|16|2\nthiazide|Thiazide|42|17|2\nurapidil|Urapidil|19|10|2k\n~Antithrombotische Therapie\nass|ASS – Acetylsalicylsäure|37|12|2\nchads-va-score|CHA2DS2-VA-Score|26|11|2k\nclopidogrel|Clopidogrel|33|15|2k\ncumarine|Cumarine|37|26|2\ndoaks|DOAKs|36|18|2\nheparine|Heparine|60|28|2\n~Diuretika\nkaliumsparende-diuretika\nschleifendiuretika|Schleifendiuretika|32|18|2\nthiazide\n~Elektrolyte\nelektrolytstoerung-natrium\nhypokalzaemie-calcium-substitution\nmagnesium\n~Ischämie & Herzinsuffizienz\nace-hemmer-sartane\nherzinsuffizienz-therapie\nnitrate|Nitrate|35|15|2k\nstatine\n~Spezielle Kreislaufregulatoren\nphosphodiesterase-5-hemmer|Phosphodiesterase-5-Hemmer|22|11|2k\n=Immuntherapie, Onkologie & Hämatologie\n~DNA-aktive Zytostatika\ncisplatin|Cisplatin|33|12|2k\ncyclophosphamid|Cyclophosphamid|36|12|2\ndoxorubicin|Doxorubicin|29|12|k\n~Grundlagen Zytostatika\ntherapieprinzipien|Tumorbio 6: Therapieprinzipien|25|22|2\n~Hormonelle Tumortherapie\naromatasehemmer|Aromatasehemmer|26|10|2k\ntamoxifen|SERM: Tamoxifen|30|15|2\n~Immunmodulation & Biologika\nasparaginase|Asparaginase|18|7|\nazathioprin|Azathioprin|34|10|2k\nciclosporin|Ciclosporin|27|14|2k\nmtor-inhibitoren|mTOR-Inhibitoren|29|8|2k\nrituximab|Rituximab|39|15|2\ntnf-alpha-hemmer|TNF-Alpha-Hemmer|30|11|2k\n~Mitose/Topoisomerase-Hemmer\netoposid|Etoposid|30|10|2k\ntaxane|Taxane|32|12|2k\nvinca-alkaloide|Vinca-Alkaloide|24|10|2k\n~Zytostatika: Antimetabolite\n5-fluorouracil|Fluorouracil (5-FU)|23|5|2k\nmtx|Methotrexat MTX|40|12|2k\n=Pneumo- & Allergologie\n~Antiinflammatorisch / Allergie\nglucocorticoide|Glucocorticoide|39|13|2\nh1-blocker|H1-Blocker|29|11|2k\n~Bronchodilatatoren\nbeta-2-sympathomimetika|Beta-2-Sympathomimetika|42|15|2\nipra-tiotropiumbromid|Ipra- & Tiotropiumbromid|27|9|2k\ntheophyllin|Theophyllin|43|15|2\n~Sekretolytika\nacetylcystein|N-Acetylcystein|19|7|2k\n~Therapie-Schemata\nasthma-2-therapie\ncopd-3-therapie\n=Psycho- & Neurologie\n~Antidepressiva\namitriptylin-tza|Amitriptylin (TZA)|32|13|2k\njohanniskraut|Johanniskraut|26|12|2k\nmao-hemmer|MAO-Hemmer|40|16|2\nmirtazapin|Mirtazapin|38|10|2k\nvenlafaxin|SSNRI: Venlafaxin + Duloxetin|37|10|2\nssri|SSRI|38|11|2\n~Antikonvulsiva\nepilepsie-therapie|Epilepsie Therapie|57|14|2\nklassische-antikonvulsiva|Klassische Antikonvulsiva|38|14|2\nneue-antikonvulsiva-1|Neue Antikonvulsiva 1|37|12|2\nneue-antikonvulsiva-2|Neue Antikonvulsiva 2|33|11|2k\n~Antipsychotika & Stimmungsstabilisierer\natypika1|Atypische Antipsychotika 1|26|15|2\natypika2|Atypische Antipsychotika 2|45|14|2\nklassische-antipsychotika-1|Klassische Antipsychotika 1|25|11|2k\nklassische-antipsychotika-2|Klassische Antipsychotika 2 – Nebenwirkungen & Kontraindikationen|31|10|2k\nlithium|Lithium|31|10|2k\n~Anxiolytika & Sedativa\nbenzodiazepine-1\nbenzodiazepine-2\nbuspiron|Buspiron|37|10|2\nz-substanzen\n~Demenztherapie\nantidementiva|Antidementiva|50|16|2\n~Migräne\nmigraene|Migräne|45|21|2\n~Neurologische Immuntherapien\nms2|Multiple Sklerose: Therapie|29|15|2\n~Parkinson\ndopaminagonisten|Dopaminagonisten|30|9|2k\nl-dopa|L-Dopa|34|16|2\n~Stimulanzien\nmethylphenidat|Methylphenidat|35|12|2\n=Schmerz, Entzündung, Rheuma\n~Co-Analgetika\namitriptylin-tza\nbenzodiazepine-1\nbenzodiazepine-2\nh1-blocker\nklassische-antikonvulsiva\nklassische-antipsychotika-1\nklassische-antipsychotika-2\n~Gichttherapie\ngicht-colchicin-allopurinol\n~Immunmodulation & Rheuma-Therapie\nazathioprin\nchloroquin\nciclosporin\nfolsaeurezyklus|Folsäurezyklus|11|3|2k\nglucocorticoide\nleflunomid|Leflunomid|26|10|2k\nmesalazin|Mesalazin|31|14|2k\nmtx\nmtor-inhibitoren\nra3\ntnf-alpha-hemmer\n~Nicht-Opioid-Analgetika\nass\nmetamizol|Metamizol|26|9|2k\nnsar-indikationen|NSAR 1: Indikationen|36|12|2\nnsar-wm-nw|NSAR 2: Wirkmechanismus & Nebenwirkungen|38|12|2\nparacetamol|Paracetamol|32|10|2k\n~Opioide\nopisode1|Opioide 1: WM NW KI|46|21|2\nopisode2|Opioide 2: Klinische Aspekte|25|13|2k\nopisode2b|Opioide 2b: Partialagonist Buprenorphin|17|8|2k\nopisode3|Opioide 3: Schwache Agonisten|24|12|2k\nopisode4|Opioide 4: Starke Agonisten|49|17|2\nopisode5|Opioide 5: Narkotika|39|16|2\nopisode6\nopisode7\nopisode8|Opioide 8: Loperamid|41|10|2\n#Infektiologie\n=Arthropoden\n~Ektoparasitosen\nfloehe|Flöhe|26|7|k\npedikulose|Pedikulose|35|10|2k\nskabies-kraetze|Skabies (Krätze)|26|8|2k\n=Bakterien\n~Atemwegsinfektionen\ndiphterie|Diphtherie|32|10|2k\nepiglottitis|Epiglottitis|36|11|2\nlegionellose\npertussis\npneumonie-1\npneumonie-2\nscharlach|Scharlach: S. pyogenes|28|9|2k\n~Gastrointestinale Infektionen\ncampylobacter\ncholera\ncdad\necoli\nehec\nhelicobacter-pylori\nwhipple\nsalmonellose\nshigellose\ntyphus\nyersiniose\n~Haut- & Weichteilinfektionen\nimpetigo|Borkenflechte – Impetigo contagiosa|17|5|2k\nerythrasma|Erythrasma: Corynebacterium minutissimum|24|6|2k\n~Sexuell übertragbare / Urogenitale Infektionen\ngardnerella|Gardnerella vaginalis|32|9|2k\ngonoblennorrhoe|Gonoblennorrhoe – Gonokokkenkonjunktivitis|17|5|2k\ngonoblenorrhoe-koelsch|Gonokokkenkonjunktivitis – op Kölsch|17|2|k\ngonorrhoe|Gonorrhoe – Tripper|29|9|2k\nsyphilis|Syphilis|38|14|2k\nsyphilis-connata|Syphilis connata|15|4|2k\nsyphilis3|Syphilis: Diagnostik und Therapie|16|6|2k\nsyphilis2|Syphilis: Klinik|10|8|2k\ntrachom|Trachom (Chlamydien)|19|6|2k\nurogenitale-chlamydieninfektion|Urogenitale Chlamydieninfektion|23|7|2k\n~Systemische / Zoonotische Infektionen\nborreliose|Borreliose|56|15|2\nborreliose2|Borreliose: Diagnostik, Therapie|24|11|2k\nbrucellose|Brucellose|26|6|2k\nleptospirose|Leptospirose|26|7|2k\nlisteriose|Listeriose|31|6|2k\nmilzbrand|Milzbrand: Bacillus anthracis|33|10|2k\nq-fieber-coxiella-burnetti|Q-Fieber: Coxiella burnetti|26|7|2k\nyersiniose\n~Tuberkulose\nethambutol\nisoniazid\npyrazinamid\nrifampicin\ntuberkulose\ntuberkulose2\ntuberkulose3\n=Mikrobiologie\n~Bakterien\nbakterien-1-grundlagen|Bakterien 1: Grundlagen|28|26|1\nbakterien-2-systematik-virulenzfaktoren|Bakterien 2: Systematik & Virulenzfaktoren|41|36|1\nbakterien-3-vermehrung-und-genetik|Bakterien 3: Vermehrung und Genetik|31|23|1\n~Impfkalender\nstiko-impfkalender|STIKO Impfkalender|41|16|2\n~Pilze\npilze|Pilze|50|20|2\n~Viren\nviren-1-aufbau-und-systematik|Viren 1: Aufbau und Systematik|44|21|1\nviren-2-ausbreitung-und-vermehrung-im-wirt|Viren 2: Ausbreitung und Vermehrung im Wirt|46|20|1\nviren-3-verlaeufe-einer-viralen-infektion|Viren 3: Verläufe einer viralen Infektion|34|16|2\n=Notfälle\n~Notfälle\nendokarditis\nmeningitis-1|Meningitis 1: Pathophysiologie und Symptome|39|25|2\nmeningitis-2|Meningitis 2: Notfallmanagement|39|21|2\nmeningitis-3-erreger-therapie|Meningitis 3: Erreger & Therapie|39|22|2\nsepsis-1-pathophysiologie|Sepsis 1: Pathophysiologie|32|18|2\nsepsis-2-klinik|Sepsis 2: Klinik|39|19|2\n=Pilze (Mykosen)\n~Systemische & opportunistische Mykosen\naspergillose\npjp\n=Protozoen\n~Endoparasitosen\namoebiasis\nchagas|Chagas-Krankheit|47|12|2\ngiardiasis\nleishmaniose|Leishmaniose|43|11|2\nmalaria|Malaria|38|14|2\nmalaria3|Malaria: Therapie|36|14|2\nmalaria2|Malaria: Zyklus|30|10|2k\nschlafkrankheit|Schlafkrankheit|40|12|2\ntrichomoniasis|Trichomoniasis|23|7|2k\n=Viren\n~Arboviren & Tropenviren\nchikungunya-fieber|Chikungunya-Fieber|24|8|2k\ndengue|Dengue-Fieber|42|13|2\ngelbfieber|Gelbfieber|44|11|2\n~Atemwegsinfektionen\ninfluenza\npseudokrupp\n~Exanthematische Infektionen\ndreitagefieber|Dreitagefieber|28|12|2k\nmasern|Masern|40|17|2\nmumps|Mumps|37|11|2\nringelroeteln|Ringelröteln: Parvovirus B19|40|13|2\nroeteln|Röteln|44|10|2\nvarizellen|Varizellen – Windpocken|41|15|2k\n~Gastrointestinale Infektionen\nnorovirus\n~Herpesviren\ncmv|CMV: Humanes Cytomegalie Virus|27|11|2k\ndreitagefieber\nebv|EBV Infektiöse Mononukleose|36|9|2k\nzoster|Herpes zoster|39|13|2\nhsv|HSV 1 und 2|39|10|2\nhsv-enzephalitis|HSV Enzephalitis|35|19|2\nvarizellen\n~HIV/AIDS\nhiv-grundlagen-und-akute-infektion|HIV 1: Grundlagen und Akute Infektion|27|10|2k\nhiv-chronische-infektion-und-cdc-stadien|HIV 2: Chronische Infektion & CDC-Stadien|28|14|2k\nhiv-aids|HIV 3: AIDS|34|12|2k\nhiv-diagnostik-und-komplikationen|HIV 4: Diagnostik und Komplikationen|29|12|2k\nhiv-therapie|HIV 5: Therapie|29|10|2k\n~Neurologische Infektionen\nfsme|FSME|37|15|2\npolio|Polio|41|9|2k\ntollwut|Tollwut|35|12|2k\n~Sonstige Virusinfektionen\nhantavirus|Hantavirus|27|7|2k\n~Virushepatitiden\nhav\nhbv\nhbv2\nhbv3\nhepatitis_c\nhepatitis-c-diagnostik\nhepatitis-c-therapie\nhepatitiden-pathohistologie\n=Würmer (Helminthosen)\n~Bandwürmer (Cestoden)\nechinokokkose\n~Rundwürmer (Nematoden)\noxyuriasis|Oxyuriasis|18|10|2k\n~Saugwürmer (Trematoden)\nbilharziose|Bilharziose|48|16|2\n#Neurologie\n=Demenzen & neurokognitive Störungen\n~Primäre Demenzen\nantidementiva\n=Entzündliche Erkrankungen\n~Borreliose & Syphilis\nborreliose\nborreliose2\nsyphilis\nsyphilis-connata\nsyphilis3\nsyphilis2\n~Enzephalitiden\nfsme\nhsv-enzephalitis\nlisteriose\nmasern\nms|Multiple Sklerose|36|21|2\ntollwut\n~Meningitis\nmeningitis-1\nmeningitis-2\nmeningitis-3-erreger-therapie\n=Epilepsien & Anfallserkrankungen\n~Epilepsie\nepilepsie|Epilepsie|61|16|2\nepilepsie-therapie\nkindliche-epilepsien|Kindliche Epilepsien|52|16|2\n~Epilepsie Therapie\nepilepsie-therapie\nklassische-antikonvulsiva\nneue-antikonvulsiva-1\nneue-antikonvulsiva-2\n=Infektiöse & toxische Erkrankungen\n~Bakterielle & virale Infektionen\nclostridium-botulismum|Clostridium botulinum – Botulismus|32|9|2k\nfsme\nlisteriose\npolio\ntetanus|Tetanus|42|13|2\ntollwut\n=Neurodegenerative- & Bewegungsstörungen\n~Ataxien\nfriedreich-ataxie|Friedreich-Ataxie|22|3|2k\n~Chorea & Basalganglienerkrankungen\nchorea-huntington|Chorea Huntington|41|14|2\n~Motoneuronerkrankungen\nals|Amyotrophe Lateralsklerose|30|10|2k\n~Parkinson-Syndrome\ndopaminagonisten\nl-dopa\nmorbus-parkinson|Morbus Parkinson|33|13|2k\n~Sonstige Bewegungsstörungen\nrls|Restless-Legs-Syndrom (RLS)|49|12|2k\n=Neuromuskuläre Erkrankungen\n~Myopathien\nduchenne-becker|Muskeldystrophien Duchenne & Becker|37|15|2\nmyotone-dystrophie-typ-1|Myotone Dystrophie Typ 1 (Curschmann-Steinert)|33|14|2\nmyotone-dystrophie-typ-2|Myotone Dystrophie Typ 2 (PROMM)|29|11|2k\nmyotonia-congenita|Myotonia congenita – Typ Thomsen, Becker, Eulenburg|31|15|2k\npoly-dermatomyositis\n~Neuromuskuläre Endplatte\nclostridium-botulismum\nmotorische-endplatte|Motorische Endplatte|29|23|1\nmyasthenia-gravis|Myasthenia gravis|46|13|2\n~Periphere Nerven & Wurzeln\ngbs|Guillain-Barré-Syndrom|31|10|2k\nnervus-ischiadicus|N. ischiadicus|43|13|1\n~Spinale / radikuläre Syndrome\ndiskusprolaps|Bandscheibenvorfall (Diskusprolaps)|48|15|2\n=Neuroonkologie & Neurokutane Syndrome\n~Neurokutane Syndrome\nneurofibromatose|Neurofibromatose|36|13|2\n~ZNS-Tumoren\nastrozytome\nglioblastom\nmeningeome\n=Zerebrovaskuläre Erkr. & Bewusstseinsstörungen\n~Bewusstseinsstörungen\ngcs|Glasgow-Coma-Scale|51|12|2\nlocked-in-syndrom|Locked-in-Syndrom [Ext]|16|8|2k\n~Hirnblutungen\nhirnhaeute-epiduralhaematom-subduralhaematom|Hirnhäute, Epiduralhämatom & Subduralhämatom|34|23|1k\nsubarachnoidalblutung-sab-diagnostik-therapie|Subarachnoidalblutung (SAB): Diagnostik & Therapie|29|20|2\nsubarachnoidalblutung-pathophysiologie-symptome|Subarachnoidalblutung (SAB): Pathophysiologie & Symptome|36|20|2\n#Pädiatrie\n=Endokrinologie & Wachstum\n~Angeborene Stoffwechselstörungen\nhomocystinurie|Homocystinurie|17|4|k\nphenylketonurie-pku|Phenylketonurie (PKU)|13|4|k\n~Diabetes & metabolische Regulation\ndiabetes-typ-1\ndiabetes-typ-3-mody\n=Gastro- & Nephrologie\n~Gastroenterologie\nmorbus-hirschsprung|Morbus Hirschsprung|29|12|2k\n~Nieren- und Harnwegserkrankungen\nehec\nhus|Hämolytisch-urämisches Syndrom (HUS)|33|16|2\nnephritisches-syndrom\nnephrotisches-syndrom\npkd\n=Genetik & Fehlbildungssyndrome\n~Chromosomenanomalien\ntrisomie-21|Trisomie 21 – Down-Syndrom|30|16|2\n=Hämatologie & Onkologie\n~Hämoglobinopathien & Anämien\nkugelzellanaemie\nsichelzellkrankheit\nthalassaemien\n~Leukämien\nall\nall-old|R.I.P. Akute Lymphatische Leukämie (old)|10|6|k\n~Neurologische Tumore\nastrozytome\n~Solide Tumoren\nknochentumoren\nretinoblastom|Retinoblastom|20|4|2k\n=Kardiologie\n~Angeborene Herzfehler\nahf-1-systematik-angeborener-herzfehler|AHF 1: Systematik angeborener Herzfehler|58|31|2\nahf-10-rechtsherzobstruktion-ps-pa-ivs-ta-ebstein-anomalie|AHF 10: Rechtsherzobstruktion (PS, PA-IVS, TA, Ebstein-Anomalie)|42|16|2\nahf-2-gemeinsamkeiten|AHF 2: Gemeinsamkeiten|51|21|2\nahf-3-azyanotisch-1-asd-pfo-pda-und-papvd|AHF 3: Azyanotisch 1 (ASD, PFO, PDA und PAPVD)|58|24|2\nahf-4-azyanotisch-2-vsd-avsd-eisenmenger-reaktion|AHF 4: Azyanotisch 2 (VSD, AVSD + Eisenmenger-Reaktion)|42|15|2\nahf-5-azyanotisch-3-alcapa|AHF 5: Azyanotisch 3 (ALCAPA)|10|4|2k\nahf-6-zyanotisch-1-tof-dorv-pa-vsd|AHF 6: Zyanotisch 1 (TOF, DORV & PA-VSD)|39|14|2\nahf-7-zyanotisch-2-tga-tapvc-tac|AHF 7: Zyanotisch 2 (TGA, TAPVC, TAC)|37|15|2\nahf-8-linksherzobstruktion-1-ista|AHF 8: Linksherzobstruktion 1 (ISTA)|33|11|2k\nahf-9-linksherzobstruktion-2-as-hlhs|AHF 9: Linksherzobstruktion 2 (AS, HLHS)|22|9|2k\n=Neonatologie & Geburtshilfe\n~Angeborene Infektionen (STORCH)\ncmv\ncoxsackie|Coxsackie A & B|42|15|2\nhiv-grundlagen-und-akute-infektion\nhiv-chronische-infektion-und-cdc-stadien\nhiv-aids\nhiv-therapie\nlisteriose\nringelroeteln\nroeteln\nsyphilis-connata\ntoxoplasmose|Toxoplasmose|44|15|2\n~Anpassung und Früherkennung\napgar-score|APGAR-Score|30|11|2k\n=Neuropädiatrie\n~Anfallserkrankungen\nkindliche-epilepsien\n~Neurokutane Syndrome\nneurofibromatose\n~Neuromuskuläre Erkrankungen\nduchenne-becker\nspinale-muskelatrophie-5q-sma|Spinale Muskelatrophie (5q-SMA)|21|8|2k\n=Pädiatrische Hauterkrankungen\n~Hauterkrankungen\natopische-dermatitis|Atopische Dermatitis|33|10|2k\nimpetigo\n=Pneumologie & Infektiologie\n~Atemwegserkrankungen\nasthma-teil-1-erkrankung\nasthma-2-therapie\nasthma-3-exazerbation\nmukoviszidose\npseudokrupp\nscharlach\n~Ektoparasitosen\nfloehe\npedikulose\n~Endoparasitosen\noxyuriasis\n~Impfpräventable Infektionen\ndiphterie\nmasern\nmumps\npertussis\npolio\nroeteln\nstiko-impfkalender\ntetanus\nvarizellen\n~Virale / bakterielle Infektionserkr.\ncke|Coronavirus Kindern Erklärt|13|8|k\ncoxsackie\ndreitagefieber\nebv\npseudokrupp\nringelroeteln\n=Rheumatologie & Orthopädie\n~Entzündlich-rheumatische Erkrankungen\njuvenile-idiopathische-arthritis|Juvenile idiopathische Arthritis|39|14|2\nkawasaki|Kawasaki-Syndrom|19|9|2k\npsoriasis-arthritis\npurpura\nrheumatisches-fieber\nriesenzellarteriitis\n~Knochen- & Gelenkerkrankungen\nmorbus-perthes|Morbus Perthes|35|13|2\nosteogenesis-imperfecta|Osteogenesis imperfecta|18|4|2k\nosteonekrose-3-weitere-osteonekrosen|Osteonekrose 3: Weitere Osteonekrosen|13|0|2k\nosteonekrosen-1-grundlagen-erwachsenenalter|Osteonekrosen 1: Grundlagen & Erwachsenenalter|27|12|2k\nosteonekrosen-2-wachstumsalter|Osteonekrosen 2: Wachstumsalter|20|12|2k\n#Chirurgie\n=Chirurgie\n~Endokrine-Chirurgie\nschilddruesen-ca\n~Gefäßchirurgie\npavk\ntiefe-beinvenenthrombose-tbvt\n~Kinderchirurgie\nmorbus-hirschsprung\n~Orthopädie und Unfallchirurgie\narthrose-1-pathogenese|Arthrose 1: Pathogenese|25|10|2k\narthrose-2-symptome-diagnostik-therapie|Arthrose 2: Symptome, Diagnostik & Therapie|25|10|2k\narthrose-3-formen|Arthrose 3: Formen|21|9|2k\ndiskusprolaps\nknochentumoren\npaget|Morbus Paget|24|13|2\nmorbus-perthes\nosteonekrose-3-weitere-osteonekrosen\nosteonekrosen-1-grundlagen-erwachsenenalter\nosteonekrosen-2-wachstumsalter\nrotatorenmanschette|Rotatorenmanschette|34|17|1\nwirbelkoerperfrakturen|Wirbelkörperfrakturen|43|11|2\n~Thoraxchirurgie\npneumothorax\nspannungspneumothorax-thoraxdrainage\n~Viszeralchirurgie: Akute und chronische Entzündungen\nakute-pankreatitis\ncholelithiasis-1-cholezystolithiasis\ncholelithiasis-2-cholezystitis\ncholelithiasis-3-choledocholithiasis\ncholelithiasis-4-cholangitis\nchronische-pankreatitis\ndivertikulose-divertikulitis\nechinokokkose\nhernien-1-grundlagen|Hernien 1: Grundlagen|16|4|2k\nhernien-2-inguinalhernien-weitere-haeufige-hernien|Hernien 2: Inguinalhernien & weitere häufige Hernien|27|11|2\nhernien-3-seltene-hernien|Hernien 3: Seltene Hernien|4|2|2k\n~Viszeralchirurgie: Tumorchirurgie des Gastrointestinaltrakts\ncolitis\ncolitis2\nkolonkarzinom-1\nkolonkarzinom-2\nkolon-ca-3-pathophysiologie-klinik\nkolon-ca-4-screening-diagnostik\nkolon-ca-5-therapie\nmagenkarzinom-1-pathologie\nmagenkarzinom-2-klinik-diagnose-therapie\ncrohn2\ncrohn3\npankreas-ca\n#Gynäkologie\n=Gynäkologie\n~Grundlagen\ngonaden-xx-entwicklung|Gonaden-XX-Entwicklung|29|19|\nhaut-brustdruese|Haut 3: Brustdrüse|26|10|1k\nhormonelle-verhuetung-kombipraeparate\nhormonelle-verhuetung-notfallverhuetung\nmenstruationszyklus-erste-zyklushaelfte\nmenstruationszyklus-zweite-zyklushaelfte\n~Gutartige gynäkologische Erkr.\nendometriose-1-symptome|Endometriose 1: Symptome|30|12|2k\nendometriose-2-diagnostik-therapie|Endometriose 2: Diagnostik & Therapie|21|8|2k\novarialzysten-benigne-tumore|Ovarialzysten & benigne Tumore|20|0|2k\n~Infektionen\ngardnerella\ngonoblennorrhoe\ngonorrhoe\nhpv|HPV|47|17|2\nhsv\nparatrachom|Paratrachom|16|5|2k\ntrachom\ntrichomoniasis\nurogenitale-chlamydieninfektion\n~Maligne Tumore\ngestationsbedingte-trophoblastaere-erkrankungen|Gestationsbedingte trophoblastäre Erkrankungen|22|13|2\nmamma-ca-1\nmamma-ca-2\novarialkarzinom-1-risikofaktoren-symptome\novarialkarzinom-2-diagnostik-tumorstadien\novarialkarzinom-3-therapie\nvulvakarzinom|Vulvakarzinom|20|4|2\n~Schwangerschaft und geburtshilfliche Komplikationen\ndiabetes-typ-4-schwangerschaft\nhellp-syndrom|HELLP-Syndrom|20|5|2k\nhypertensive-schwangerschaftserkrankungen|Hypertensive Schwangerschaftserkrankungen|26|14|2\n~Zyklusstörungen und hormonelle Dysbalancen\nklimakterium|Klimakterium|22|9|2\npcos\n#Psychiatrie\n=Psychiatrie\n~ADHS & Stimulanzien\nadhs|ADHS|20|5|k\nmethylphenidat\n~Affektive Störungen\namitriptylin-tza\ndepression-1-aetiologie-und-klinik|Depression 1: Ätiologie und Klinik|53|28|2\ndepression-2-diagnostik-therapie|Depression 2: Diagnostik & Therapie|38|24|2\njohanniskraut\nketamin\nlithium\nmao-hemmer\nmirtazapin\nvenlafaxin\nssri\n~Angststörungen\nangststoerungen-1-allgemeine-klinik-aetiologie|Angststörungen 1: Allgemeine Klinik & Ätiologie|36|13|2\nangststoerungen-2-spezifische-klinik|Angststörungen 2: Spezifische Klinik|29|12|2k\nangststoerungen-3-diagnostik-therapie|Angststörungen 3: Diagnostik & Therapie|28|10|2k\nbenzodiazepine-1\nbenzodiazepine-2\nbuspiron\nz-substanzen\n~Essstörungen\nanorexie-1-grundlagen|Anorexie 1: Grundlagen|26|9|2k\nanorexie-2-pathophysiologie-klinik|Anorexie 2: Pathophysiologie & Klinik|31|8|2k\nanorexie-3-diagnostik-therapie|Anorexie 3: Diagnostik & Therapie|33|10|2k\n~Neurokognitive Störungen / Demenzen\nalzheimer-krankheit|Alzheimer-Krankheit|31|12|2k\nantidementiva\n~Notfälle & iatrogene Syndrome\nanticholinerges-syndrom\nmns\nserotonin-syndrom\nsuizidalitaet|Suizidalität|21|5|2k\n~Persönlichkeitsstörungen\nborderline-persoenlichkeitsstoerung|Borderline-Persönlichkeitsstörung|22|4|k\n~Psychotische Störungen\natypika1\natypika2\nborderline-persoenlichkeitsstoerung\nklassische-antipsychotika-1\nklassische-antipsychotika-2\nposttraumatische-belastungsstoerung-ptbs|Posttraumatische Belastungsstörung|22|13|2\npsychosen-uebersicht|Psychosen Übersicht|33|18|2\nschizophrenie|Schizophrenie|47|28|2\n~Suchtmedizin / Substanzbezogene Störungen\nalkohol\nalkoholabhaengigkeit-diagnostik-und-folgeerkrankungen\namphetamine-speed-crystal-meth\ncannabis-thc-cbd\nheroin\nlsd\nmdma-ecstasy-gruppe\nnikotin-rauchen\nsucht|Sucht|18|7|2k\n~Traumafolgestörungen\nakute-belastungsreaktion-anpassungsstoerung|Akute Belastungsreaktion & Anpassungsstörung|21|8|2k\nzwangsstoerung|Zwangsstörung|19|6|2\n#Dermatologie\n=Dermatologie\n~Allergien und atopische Dermatosen\nallergien|Allergien|38|25|2\nallergien-typ-i-iv|Allergien: Typ I-IV|39|19|2\nangiooedem|Angioödem|33|16|2\natopische-dermatitis\nepidermale-nekrolyse|Epidermale Nekrolyse|21|8|2\nurtikaria|Urtikaria|19|3|2k\n~Autoimmun- und bullöse Dermatosen\npemphigoid-erkrankungen|Bullöses Pemphigoid, Schleimhaut-Pemphigoid & Gestations-Pemphigoid|26|13|\ndermatitis-herpetiformis-duhring|Dermatitis herpetiformis Duhring|15|3|2k\nlichen-ruber-planus-lichen-sclerosus|Lichen ruber planus & Lichen sclerosus|20|7|2k\npemphigus-vulgaris|Pemphigus vulgaris|28|12|2k\nvitiligo|Vitiligo|13|2|2k\n~Chronisch-entzündliche Dermatosen\npsoriasis|Psoriasis vulgaris|33|18|2\nrosazea|Rosazea|20|4|2k\nstaphylococcal-scalded-skin-syndrome-ssss|Staphylococcal Scalded Skin Syndrome (SSSS)|20|4|2k\n~Grundlagen\nangiooedem\nhaut-hautdecke|Haut 1: Hautdecke|32|15|1\nhaut-hautanhangsgebilde|Haut 2: Hautanhangsgebilde|41|13|1\nhaut-brustdruese\nmechanorezeptoren-der-haut|Mechanorezeptoren der Haut|37|14|1\npityriasis-rosea|Pityriasis Rosea|11|2|k\nurtikaria\n~Infektionen: bakteriell\nimpetigo\nerythrasma\nstaphylococcal-scalded-skin-syndrome-ssss\n~Infektionen: Parasitär und Protozoen\npedikulose\nskabies-kraetze\n~Infektionen: viral\nzoster\nhpv\nhsv\nvarizellen\n~Kollagenosen und systemische Dermatosen\nerythema-nodosum|Erythema nodosum|20|5|2k\nlupus-1-pathophysiologie\nlupus-2-acr-eular-kriterien\nlupus-3-diagnostik-therapie\nporphyrien\nsklerodermie\n~Neoplastische und präkanzeröse Erkrankungen\naktinische-keratose|Aktinische Keratose|18|3|k\nbasalzellkarzinom\nmalignes-melanom-1-risikofaktoren-klinik\nmalignes-melanom-2-diagnostik\nmalignes-melanom-3-therapie\nplattenepithelkarzinom-der-haut-morbus-bowen|Plattenepithelkarzinom der Haut & Morbus Bowen|26|12|2k\n~Sexuell übertragbare Erkrankungen\ngonorrhoe\nsyphilis\nsyphilis3\nsyphilis2\ntrichomoniasis\nurogenitale-chlamydieninfektion\n#HNO\n=HNO\n~Äußeres Ohr & Gehörgang\ncerumen-obturans|Cerumen obturans|4|2|2k\nothaematom|Othämatom|5|2|2k\notitis-externa|Otitis Externa|32|15|2\nsegelohren|Segelohren|3|1|2k\n~Innenohr & Hörstörungen\ncochlea-implantat|Cochlea-Implantat|7|4|2k\nhoersturz|Hörsturz|5|2|2k\ninnenohr-1-anatomie-histologie|Innenohr 1: Anatomie & Histologie|37|12|1\ninnenohr-2-physiologie|Innenohr 2: Physiologie|38|20|1\ninnenohr-3-krankheiten-des-innenohrs|Innenohr 3: Krankheiten des Innenohrs|31|14|1k\ninnenohrschwerhoerigkeit|Innenohrschwerhörigkeit|5|2|2k\nmorbus-meniere|Morbus Menière|9|3|2k\nneuropathia-vestibularis|Neuropathia vestibularis|15|4|2k\ntinnitus|Tinnitus|5|2|2k\nvestibulaeres-system-1-anatomie-ueberblick|Vestibuläres System 1: Anatomie & Überblick|23|10|k\nzentrale-hoerbahn|Zentrale Hörbahn|26|12|1k\n~Mittelohr & Trommelfell\nmittelohr-1-paukenhoehle|Mittelohr 1: Paukenhöhle|30|11|1k\nmittelohr-2-mittelohr|Mittelohr 2: Mittelohr|22|10|1k\nmittelohr-3-otitis-media|Mittelohr 3: Otitis media|29|10|2\n~Nase & Nasennebenhöhlen\nallergien\nolfaktorius|HN 01 – N. olfactorius|19|10|1k\nnase-1-nasengaenge-verbindungen|Nase 1: Nasengänge & Verbindungen|32|15|1\nnase-2-nebenhoehlen-nebenhoehlen-op|Nase 2: Nebenhöhlen & Nebenhöhlen-OP|44|23|1\n~Neurologie\ntrigeminus|HN 05 – N. trigeminus|30|11|1k\ntrigeminus2|HN 05 – N. trigeminus: Äste + Verlauf|72|21|1\nfacialis|HN 07 – N. facialis|44|16|2\nvestibulocochlearis|HN 08 – N. vestibulocochlearis|24|9|1k\nglossopharyngeus|HN 09 – N. glossopharyngeus|36|16|1\nvagus|HN 10 – N. vagus|33|18|1\nkopfganglien|Kopfganglien|37|25|1\n~Pharynx & Larynx\nepiglottitis\ngaumenmuskulatur|Gaumenmuskulatur|28|10|1k\nglossopharyngeus\nvagus\nkehlkopf-larynx|Kehlkopf (Larynx)|46|20|\npharynx-der-schluckakt|Pharynx: Der Schluckakt|34|13|1k\n~Tumore im HNO-Gebiet\nlarynxkarzinom\npharynxkarzinom|Pharynxkarzinom|30|12|2k\n#Augenheilkunde\n=Augenheilkunde\n~Augenanhangsgebilde & Kornea\ngonoblennorrhoe\ngonoblenorrhoe-koelsch\nzoster\nparatrachom\nsjoegren-syndrom\ntrachom\n~Glaukom & Katarakt\nglaukom|Glaukom 1: Grundlagen|27|12|2k\nglaukom-therapie|Glaukom 2: Therapie|17|5|2k\nkatarakt|Katarakt|26|9|2k\n~Grundlagen\nopticus|HN 02 – N. opticus|29|12|1k\naugenmuskelnerven|HN 03, 04 & 06 – Augenmuskelnerven|40|18|1\nlinsengleichung|Linsengleichung|29|17|1\nvisuelles-system-1-hornhaut-lederhaut|Visuelles System 1: Hornhaut und Lederhaut|19|7|1k\nvisuelles-system-2-regenbogenhaut-ziliarkoerper-linse-glaskoerper|Visuelles System 2: Regenbogenhaut, Ziliarkörper, Linse und Glaskörper|30|14|1k\nvisuelles-system-3-netzhaut-und-aderhaut|Visuelles System 3: Netzhaut und Aderhaut|49|17|1\nvisuelles-system-4-netzhaut-schichten-und-signalverarbeitung|Visuelles System 4: Netzhaut – Schichten und Signalverarbeitung|54|31|1\n~Okuläre Tumoren\nretinoblastom\n~Retina, Uvea & okuläre Infektionen\namd-altersbedingte-makuladegeneration|AMD: Altersbedingte Makuladegeneration|29|11|2k\ntoxoplasmose\n#Urologie\n=Urologie\n~Sexuell übertragbare Erkrankungen\ngonorrhoe\nsyphilis3\nsyphilis2\ntrichomoniasis\nurogenitale-chlamydieninfektion\n~Steinleiden & Abflussstörungen\nurolithiasis|Urolithiasis|44|17|2\n~Urologische Onkologie\nhodentumore\nnierenzellkarzinom\nurothelkarzinom\n#Anästhesie\n=Anästhesie & Notfallmedizin\n~Grundlagen, Diagnostik, Scores\nbga\ngcs\ninhalationsanaesthetika-substanzen\n~Infektiologische Notfälle\nmeningitis-2\nsepsis-1-pathophysiologie\nsepsis-2-klinik\n~Kreislauf\nschock-1-pathophysiologie|Schock 1: Pathophysiologie & Komplikationen|35|14|2k\nschock-2-4-schockformen|Schock 2: 4 Schockformen|33|14|2k\nschock-3-klinik|Schock 3: Klinik|28|11|2k\nschock-4-diagnostik-erste-massnahmen|Schock 4: Diagnostik & erste Maßnahmen|27|10|2k\nschock-5-therapie|Schock 5: Therapie|30|13|2k\n~Myokardinfarkt\nmyokardinfarkt-1-definition-pathophysiologie\nmyokardinfarkt-2-symptome\nmyokardinfarkt-3-diagnostik\nmyokardinfarkt-infarkt-ekg\nmyokardinfarkt-5-praeklinische-versorgung\nmyokardinfarkt-6-klinische-versorgung-stemi\nmyokardinfarkt-7-klinische-versorgung-nstemi\n~Neurologische Notfälle\nsubarachnoidalblutung-sab-diagnostik-therapie\nsubarachnoidalblutung-pathophysiologie-symptome\n~Notfälle der Atemwege\nangiooedem\nards|ARDS|43|16|2\nasthma-3-exazerbation\ncopd-4-exazerbation\nepiglottitis\nlungenembolie\npneumothorax\nspannungspneumothorax-thoraxdrainage\n~Schmerztherapie\nschmerzen-1-was-ist-schmerz|Schmerzen 1: Was ist Schmerz?|41|19|2\nschmerzen-2-schmerzverarbeitung|Schmerzen 2: Schmerzverarbeitung|46|26|2\nschmerzen-3-schmerzen-lindern|Schmerzen 3: Schmerzen lindern|33|16|2\n~Stoffwechsel-Notfälle\nhyperglykaemische-notfaelle-1\nhyperglykaemische-notfaelle-2-diagnostik-therapie\n#Immunologie\n=Immun-Saga\n~Immun-Saga\nueberblick-ueber-das-immunsystem|Überblick Immunsystem|0|0|\nantimikrobielle-peptide-und-proteine|E01 AMPs: Antimikrobielle Proteine und Peptide|0|0|\nkomplementsystem|E02 Komplementsystem|0|0|\nmuster-erkennungs-rezeptoren|E03 Muster-Erkennungs-Rezeptoren|0|0|\nakute-phase-reaktion|E04 Akute-Phase-Reaktion|0|0|\nzytokine|E05 Zytokine|0|0|\nmhc|E06 MHC: Haupthistokompatibilitätskomplex|0|0|\nfieber|E07 Fieber|0|0|\nzellen-der-angeborenen-immunitaet|E08 Zellen der angeborenen Immunität|0|0|\ngranulozyten-und-mastzellen|E09 Granulozyten und Mastzellen|0|0|\nmakrophagen-und-dendritische-zellen|E10 Makrophagen und dendritische Zellen|0|0|\nnk-zellen-und-innate-lymphoide-zellen|E11 NK-Zellen und innate lymphoide Zellen (ILC)|0|0|\nantikoerper|E12 Antikörper|0|0|\ngenetik-der-antikoerpervielfalt|E13 Genetik der Antikörpervielfalt|0|0|\nt-zellen|E14 T-Zellen|0|0|\nb-zellen|E15 B-Zellen|0|0|\nt-zellreifung-im-thymus|E16 T-Zell-Reifung im Thymus|0|0|\nb-zell-reifung-im-knochenmark|E17 B-Zell-Reifung im Knochenmark|0|0|\nadaptive-immunantwort-in-den-lymphkknoten|E18 Adaptive Immunantwort in den Lymphknoten (Übersicht)|0|0|\naktivierung-von-t-zellen|E19 Aktivierung von T-Zellen|0|0|\naktivierung-von-b-zellen|E20 Aktivierung von B-Zellen|0|0|\naffinitaetsreifung-und-klassenwechsel|E21 Affinitätsreifung und Klassenwechsel|0|0|\nmilz-bedeutung-fuer-die-immunabwehr\nmukosales-immunsystem|E23 Das mukosale Immunsystem|0|0|\nimmuneffektormodul-typ-1|E24 Immuneffektormodul Typ 1|0|0|\nimmuneffektormodul-typ-2|E25 Immuneffektormodul Typ 2|0|0|\nimmuneffektormodul-typ-3|E26 Immuneffektormodul Typ 3|0|0|\ndas-immunologische-gedaechtnis|E27 Das immunologische Gedächtnis|0|0|\nallergien\nallergien-typ-i-iv\nblutgruppen|E30 Blutgruppen|0|0|\nabstossung-von-transplantaten|E31 Abstoßung von Transplantaten|0|0|\nautoimmunitaet|E32 Autoimmunität|0|0|\nsepsis-1-pathophysiologie\nsepsis-2-klinik\nimmunsystem-und-alter|E35 Immunsystem und Alter|0|0|\n";
 </script>
 <script>window.KQ_SUPA={"url": "https://nheggcqmsplotpflrcew.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oZWdnY3Ftc3Bsb3RwZmxyY2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1Nzk1MjcsImV4cCI6MjExMjE1NTUyN30.-J_PkMXIGnH6y77z3i2dlrM0Y8fljKPFk0nTdSFRURg"};</script>
 <script>(() => {
@@ -379,6 +450,28 @@ const BITN = ['Gelesen', 'Gemerkt', 'Gekreuzt'], BITX = [15, 25, 40];
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
 const KIND = { kap: 'AMBOSS-Kapitel', mt: 'Meditricks', kz: 'Kreuzsession', ak: 'Anki', vi: 'Oberarzt-Visite' };
 
+/* ---------- Meditricks-Katalog ---------- */
+const MT = (() => {
+  const items = new Map(), subj = [], groups = [];
+  let s0 = null, c0 = null, u0 = null;
+  for (const ln of MT_TXT.split('\n')) {
+    if (!ln) continue;
+    const ch = ln[0];
+    if (ch === '#') { s0 = { n: ln.slice(1), c: [], ids: [], i: subj.length }; subj.push(s0); c0 = u0 = null; continue; }
+    if (ch === '=') { c0 = { n: ln.slice(1), u: [] }; s0.c.push(c0); u0 = null; continue; }
+    if (ch === '~') { u0 = { n: ln.slice(1), ids: [], g: groups.length, s: s0.i }; groups.push(u0); c0.u.push(u0); continue; }
+    if (!u0) continue;
+    const p = ln.split('|'), id = p[0];
+    if (p.length >= 2 && !items.has(id)) items.set(id, { id, o: items.size, n: p[1], f: +p[2] || 0, m: +p[3] || 0, m2: (p[4] || '').includes('2'), m1: (p[4] || '').includes('1'), k: (p[4] || '').includes('k'), su: [], cat: c0.n, sub: u0.n, q: p[1].toLowerCase() });
+    const it = items.get(id); if (!it) continue;
+    if (!u0.ids.includes(id)) u0.ids.push(id);
+    if (!s0.ids.includes(id)) { s0.ids.push(id); it.su.push(s0.i); }
+    if (!it.q.includes(u0.n.toLowerCase())) it.q += ' ' + u0.n.toLowerCase();
+  }
+  return { items, subj, groups };
+})();
+const MTR = ['Offen', 'Gut', 'Mittel', 'Wiederholen'];
+
 /* ---------- Erfolge ---------- */
 const lvOf = xp => { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; return i; };
 const ACH = [
@@ -416,6 +509,11 @@ const ACH = [
   ['v10', 'Visite', 'Chefvisite', '10 Visiten bestanden', 200, s => [s.visPass, 10]],
   ['v5', 'Visite', 'Fehlerfrei', 'Eine Visite mit 5 von 5', 80, s => [s.visPerf, 1]],
   ['m42', 'Meditricks', 'Bildgedächtnis', '42 Meditricks angeschaut', 120, s => [s.mtTot, 42]],
+  ['mt100', 'Meditricks', 'Bildergalerie', '100 Meditricks abgehakt', 200, s => [s.mtTot, 100]],
+  ['mt300', 'Meditricks', 'Meditricks-Museum', '300 Meditricks abgehakt', 400, s => [s.mtTot, 300]],
+  ['mtgut', 'Meditricks', 'Fotografisches Gedächtnis', '50 Meditricks stehen auf „gut“', 200, s => [s.mtGut, 50]],
+  ['mtup', 'Meditricks', 'Zweiter Blick', '10 Meditricks von „wiederholen“ auf „gut“ gebracht', 150, s => [s.mtUp, 10]],
+  ['mtfach', 'Meditricks', 'Fach durchgezogen', 'Alle Meditricks eines Fachs mit mindestens 30 Merkbildern abgehakt', 300, s => [s.mtFach, 1]],
   ['kap100', 'AMBOSS', 'Bücherwurm', '100 AMBOSS-Kapitel eingetragen', 150, s => [s.kapTot, 100]],
   ['lt1', 'Dienstplan', 'Dienstantritt', 'Lerntag 1 geschafft', 50, s => [s.lt, 1]],
   ['lt25', 'Dienstplan', 'Erstes Viertel', 'Lerntag 25 geschafft', 150, s => [s.lt, 25]],
@@ -451,7 +549,8 @@ const SIDE = [
   ['klein', 'Querschnitts-Aufräumer', 'In allen kleinen Fächern (bis 2 % der Fragen) die Hälfte der Themen mit Stern.', 300, s => { const ks = FACH.filter(f => f.w <= 2); return [ks.filter(f => s.fs[f.k].cov >= 0.5).length, ks.length]; }],
   ['kinder', 'Kinderarzt-Hospitation', 'Pädiatrie: die Hälfte der Themen mit zwei Sternen.', 200, s => [s.fs.paed.two, Math.ceil(FK.paed.t.length / 2)]],
   ['pharma7', 'Pharma-Woche', 'An 7 Tagen hintereinander einen neuen Stern in der Klinikapotheke.', 200, s => [s.pharmaRun, 7]],
-  ['mt42', 'Meditricks-Marathon', '42 Meditricks eintragen. 42,195 gehen auch.', 250, s => [s.mtTot, 42]],
+  ['mt42', 'Meditricks-Marathon', '42 Meditricks abhaken. 42,195 gehen auch.', 250, s => [s.mtTot, 42]],
+  ['mtrund', 'Wiederholungsrunde', 'An einem Tag 5 Meditricks, die schon auf deiner Liste stehen, noch einmal ansehen und neu bewerten.', 150, s => [s.mtRepDay, 5]],
   ['probe', 'Probeexamen', 'An einem Tag mindestens 106 Fragen kreuzen, so viel wie ein Examenstag.', 300, s => [s.kzDayMax, 106]],
   ['frueh150', 'Frühstarter', 'Vor Beginn der Lernphase 150 Themen mit mindestens einem Stern.', 300, s => [s.preAny, 150]],
   ['ruhe', 'Ruhetag-Held', 'In der Lernphase 4 Dienstfrei-Tage hintereinander wirklich frei halten.', 150, s => [s.restRun, 4]],
@@ -475,7 +574,10 @@ function privateScreen(msg) {
   $('.tabs').hidden = true; setStore('Privat');
 }
 const COLS = ['cfg', 'topics', 'log', 'quests', 'plan', 'side', 'ach', 'visite', 'sync'];
-const S = { mode: 'init', docs: {}, dirty: new Set(), tm: {}, runs: [], health: {}, loaded: false, sig: '', view: 'heute', filt: 'alle', q: '', open: null, mcp: null, canSync: false, sample: null, prev: null, C: null, colsSeen: new Set(), vq: null, trig: null, sync: null };
+const VIEWS = ['heute', 'stationen', 'themen', 'meditricks', 'dienstplan', 'karriere', 'logbuch'];
+const S = { mode: 'init', docs: {}, dirty: new Set(), tm: {}, runs: [], health: {}, loaded: false, sig: '', view: 'heute', filt: 'alle', q: '', open: null, mcp: null, canSync: false, sample: null, prev: null, C: null, colsSeen: new Set(), vq: null, trig: null, sync: null,
+  thq: '', thf: 'alle', thg: 'fach', thClosed: new Set(), thIds: null, thKey: '',
+  mtq: '', mtf: '', mtv: 'kat', mtS: 'alle', mtKey: '', mtIds: null, mtFl: {}, mtOpen: new Set(), mtSel: new Set(), mtGrp: new Map(), mtUndo: null };
 const D = p => S.docs[p];
 const DEF = { name: 'Marcel', start: '2027-06-09', rest: 0, lt: 100, wk: 6, fade: 60, m2: false };
 const cfg = () => Object.assign({}, DEF, D('cfg/main') || {});
@@ -491,6 +593,7 @@ function setStore(t) { const el = $('#store'); if (el) el.textContent = t; }
 const storeOk = () => S.mode === 'supa' ? 'Gespeichert in deiner Datenbank' : S.mode === 'db' ? 'Gespeichert in deinem Claude-Konto' : 'Nur in diesem Browser gespeichert';
 function touch(p) { S.dirty.add(p); clearTimeout(S.tm[p]); S.tm[p] = setTimeout(() => flush(p), 500); refresh(); }
 function setKey(p, k, v) { const d = Object.assign({}, D(p) || {}); d[k] = Object.assign({}, v, { t: now() }); d.t = now(); S.docs[p] = d; touch(p); }
+function setMany(p, obj) { const ks = Object.keys(obj); if (!ks.length) return; const d = Object.assign({}, D(p) || {}), t = now(); ks.forEach(k => { d[k] = Object.assign({}, obj[k], { t }); }); d.t = t; S.docs[p] = d; touch(p); }
 function setCfg(patch) { S.docs['cfg/main'] = Object.assign({}, D('cfg/main') || {}, patch, { t: now() }); touch('cfg/main'); }
 async function flush(p) {
   const data = S.docs[p]; if (!data) return;
@@ -527,7 +630,7 @@ async function sbLoad() {
   const sig = JSON.stringify([docs, runs.length, Object.keys(health).length]);
   S.runs = runs; S.health = health;
   if (sig !== S.sig) { S.sig = sig; ingest(docs, ''); }
-  setStore(storeOk()); if (!S.loaded) { S.loaded = true; S.prev = null; } refresh(); return true;
+  setStore(storeOk()); if (!S.loaded) { S.loaded = true; S.prev = null; S.thIds = null; S.mtIds = null; } refresh(); return true;
 }
 
 /* ---------- Rechnen ---------- */
@@ -579,6 +682,19 @@ function calc() {
     xpLogs += v; x.xp += v;
     if (e.t) { const h = new Date(e.t).getHours(); if (h >= 23 || h < 4) night = 1; if (h >= 4 && h < 7) early = 1; }
   }
+  /* Meditricks-Liste: h = Verlauf der Bewertungen [Datum, 1 gut | 2 mittel | 3 wiederholen] */
+  const mtDoc = D('side/mt') || {}, mts = {}, mtRep = {}, mt = { st: mts, list: 0, off: 0, gut: 0, mit: 0, wdh: 0, done: 0 };
+  let mtUp = 0, xpMt = 0;
+  for (const [id, e] of Object.entries(mtDoc)) {
+    if (id === 't' || !e || e.del || !MT.items.has(id)) continue;
+    const h = (Array.isArray(e.h) ? e.h : []).filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0]) && x[1] >= 1 && x[1] <= 3);
+    const r = h.length ? h[h.length - 1][1] : 0;
+    mts[id] = { r, a: e.a || null, h, last: h.length ? h[h.length - 1][0] : null };
+    mt.list++; mt[['off', 'gut', 'mit', 'wdh'][r]]++; if (h.length) mt.done++;
+    h.forEach(([d, rr], i) => { const x = A(d); x.mt++; let v = i ? 5 : 8; if (i) { mtRep[d] = (mtRep[d] || 0) + 1; if (rr === 1 && h[i - 1][1] === 3) { v += 5; mtUp++; } } xpMt += v; x.xp += v; });
+  }
+  mtTot += mt.done;
+  const mtFach = MT.subj.filter(s => s.ids.length >= 30 && s.ids.every(id => mts[id] && mts[id].h.length)).length;
   let xpAnki = 0, ankiTot = 0;
   for (const d of new Set([...Object.keys(rev), ...Object.keys(act)])) {
     if (d < TRACK_START) continue; const x = A(d); x.ak = rev[d] != null ? rev[d] : x.akm; ankiTot += x.ak; const v = Math.floor(x.ak / 5); xpAnki += v; x.xp += v;
@@ -591,7 +707,7 @@ function calc() {
   for (const p of Object.keys(S.docs)) if (p.startsWith('quests/')) for (const [k, e] of Object.entries(S.docs[p])) { if (k === 't' || !e) continue; if (k.includes(':')) { if (!e.del) qman[k] = 1; } else if (Array.isArray(e.q)) qdefs[k] = e.q; }
   for (const k of Object.keys(qman)) { const [d0, qid] = k.split(':'), df = (qdefs[d0] || []).find(q => q.id === qid); if (!df || df.k !== 'frei') A(d0).qm++; }
   const rbd = runsByDay();
-  const C = { c, td, act, tops, fs, faded, stars, topics3, topicsAny, hy3, reife, logs, anki, pl, qman, qdefs, rbd };
+  const C = { c, td, act, tops, fs, faded, stars, topics3, topicsAny, hy3, reife, logs, anki, pl, qman, qdefs, rbd, mt };
   let xpQ = 0; const qday = {};
   for (const [d, defs] of Object.entries(qdefs)) {
     const st = defs.map(q => qDone(q, d, C)), req = defs.map((q, i) => !(i === 2 && (rbd[d] || 0) >= 18));
@@ -624,11 +740,12 @@ function calc() {
   const st = { stars, topics3, topicsAny, hy3, reife, fs, tops, zebra, preAny, best, streak, perfRun, pharmaRun, restRun, comeback, weekend, night, early, doubleShift, longLearn,
     fachAny: FACH.filter(f => fs[f.k].any).length, fachGold: FACH.filter(f => fs[f.k].full === fs[f.k].n).length,
     ankiTot, ankiZero: anki && anki.due === 0 ? 1 : 0, kzTot, kzDayMax, kzWeekMax, k60, k90, vis, visPass, visPerf, mtTot, kapTot,
-    lt: pl.doneN, lt50clean, finisher: (rbd[MARATHON] || 0) >= 40 ? 1 : 0, m2: c.m2 ? 1 : 0, man };
+    lt: pl.doneN, lt50clean, finisher: (rbd[MARATHON] || 0) >= 40 ? 1 : 0, m2: c.m2 ? 1 : 0, man,
+    mtGut: mt.gut, mtUp, mtFach, mtRepDay: Math.max(0, ...Object.values(mtRep)) };
   const achs = ACH.map(([id, cat, name, desc, xp, fn, secret]) => { const [cur, goal] = fn(st); return { id, cat, name, desc, xp, secret: !!secret, cur: Math.min(cur, goal), goal, on: cur >= goal }; });
   const sides = SIDE.map(([id, name, desc, xp, fn, manual]) => { const [cur, goal] = fn(st); return { id, name, desc, xp, manual: !!manual, cur: Math.min(cur, goal), goal, on: cur >= goal }; });
   const xpAch = achs.filter(a => a.on).reduce((s, a) => s + a.xp, 0), xpSide = sides.filter(a => a.on).reduce((s, a) => s + a.xp, 0), xpPlan = pl.doneN * 60;
-  const xpB = { Sterne: xpStars, Lerneinträge: xpLogs, Anki: xpAnki, Tagesaufgaben: xpQ, Lerntage: xpPlan, Erfolge: xpAch, 'Side Quests': xpSide };
+  const xpB = { Sterne: xpStars, Lerneinträge: xpLogs, Meditricks: xpMt, Anki: xpAnki, Tagesaufgaben: xpQ, Lerntage: xpPlan, Erfolge: xpAch, 'Side Quests': xpSide };
   const xp = Object.values(xpB).reduce((a, b) => a + b, 0), lv = lvOf(xp);
   Object.assign(C, { st, achs, sides, xpB, xp, lv, streak, best });
   return C;
@@ -660,6 +777,7 @@ function qEval(q, d, C) {
   }
 }
 function poolItems() { const p = D('visite/pool'); const used = new Set((S.C ? S.C.logs : []).filter(e => e.k === 'vi' && e.pool).map(e => e.tp + '@' + e.pool)); return p && p.items ? Object.entries(p.items).filter(([id, x]) => x && Array.isArray(x.q) && TOP.has(id) && !used.has(id + '@' + x.at)).map(([id, x]) => ({ id, q: x.q, at: x.at, src: x.src })) : []; }
+function poolSet() { if (S._psC !== S.C || !S._ps) { S._psC = S.C; S._ps = new Set(poolItems().map(x => x.id)); } return S._ps; }
 const visiteAvail = () => !!S.sample || poolItems().length > 0;
 function genQuests(d, C) {
   const c = C.c, seed = hash(d);
@@ -683,7 +801,7 @@ function qText(q, C, done) {
     case 'anki': return ['Anki: ' + de(q.n) + ' Wiederholungen', C.anki ? 'Kommt automatisch über das Anki-Add-on' : 'Unter „Anki“ eintragen'];
     case 'kreuz': return [de(q.n) + ' Fragen kreuzen', 'Als Kreuzsession eintragen'];
     case 'kreuz70': return ['Kreuzsession mit mindestens 70 %', 'ab ' + q.n + ' Fragen'];
-    case 'mt': return ['Einen Meditrick ansehen', 'Danach unter „Meditricks“ eintragen'];
+    case 'mt': { const sg = mtSuggest(C); return ['Einen Meditrick ansehen', sg ? 'Vorschlag: ' + sg : 'Auf deiner Meditricks-Liste abhaken und bewerten']; }
     case 'visite': return ['Eine Oberarzt-Visite machen', '5 Fallfragen, ab 4 richtigen gibt es den dritten Stern'];
     case 'lt': return [done ? 'Lerntag ' + next + ' geschafft' : next <= C.pl.lt ? 'Lerntag ' + next + ' abschließen' : 'Wiederholungstag', done ? 'Stark. Morgen geht es weiter.' : 'Im Dienstplan abhaken'];
     case 'frei': return ['Dienstfrei: heute wirklich frei machen', 'Erholung gehört zum Plan. Abhaken, wenn du den Tag genossen hast.'];
@@ -765,15 +883,17 @@ function celebrate(C) {
   S.prev = { lv: C.lv, on, xp: C.xp };
 }
 function renderHeader(C) {
-  const views = ['heute', 'stationen', 'dienstplan', 'karriere', 'logbuch'];
+  const views = VIEWS;
   $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + S.view ? 'page' : 'false'));
   views.forEach(v => { const el = $('#v-' + v); if (el) el.hidden = v !== S.view; });
 }
 function renderView(C) {
   const ae = document.activeElement, sec = $('#v-' + S.view);
-  if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.id !== 'tq' && sec && sec.contains(ae)) return;
+  if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.type !== 'checkbox' && !ae.closest('.tools') && sec && sec.contains(ae)) return;
   if (S.view === 'heute') renderHeute(C);
   else if (S.view === 'stationen') renderStationen(C);
+  else if (S.view === 'themen') renderThemen(C);
+  else if (S.view === 'meditricks') renderMeditricks(C);
   else if (S.view === 'dienstplan') renderPlan(C);
   else if (S.view === 'karriere') renderKarriere(C);
   else renderLog(C);
@@ -805,7 +925,7 @@ function renderHeute(C) {
       : q.k === 'visite' ? `<button class="btn sm" data-act="f-vi">Starten</button>`
       : q.k === 'fresh' ? `<button class="btn sm" data-act="refresh" data-id="${esc(q.tp)}">Aufgefrischt</button>`
       : (q.k === 'star' || q.k === 'deep') && q.tp ? `<button class="btn sm" data-act="topic" data-id="${esc(q.tp)}">Öffnen</button>`
-      : form ? `<button class="btn sm" data-act="${form}">Eintragen</button>`
+      : form ? `<button class="btn sm" data-act="${form}"${q.k === 'mt' ? ' data-v="q"' : ''}>${q.k === 'mt' ? 'Öffnen' : 'Eintragen'}</button>`
       : `<button class="btn sm ghost" data-act="q-toggle" data-q="${q.id}">Abhaken</button>`;
     return `<div class="quest${done ? ' done' : ''}${opt ? ' opt' : ''}"><div class="qi">${done ? '✓' : i + 1}</div><div><div class="qt">${esc(t)}</div><small>${esc(sub)}</small></div>${btn}</div>`; }).join('')
     + `<div class="qfoot"><span>Pro Aufgabe <b>20 XP</b>, alle zusammen <b>+30</b></span><span>Serie: <b>${plural(C.streak, 'Tag', 'Tage')}</b> (Rekord ${de(C.best)})</span>${lr ? '<span>Langer Lauf heute: Aufgabe 3 ist Bonus</span>' : ''}</div>`;
@@ -832,7 +952,7 @@ function renderHeute(C) {
 const sbar = x => `<i class="c" style="width:${x.b3 / x.n / 3 * 100}%"></i><i class="b" style="width:${x.b2 / x.n / 3 * 100}%"></i><i class="a" style="width:${x.b1 / x.n / 3 * 100}%"></i>`;
 function starsBetween(C, a, b) { let n = 0; for (const t of Object.values(C.tops)) for (const d of t.a) if (d && d >= a && d <= b) n++; return n; }
 function topicRow(t, C, showFach) {
-  const x = C.tops[t.id], age = x.last ? dd(x.last, C.td) : null, pool = poolItems().some(p => p.id === t.id), req = ((D('visite/req') || {})[t.id] || {});
+  const x = C.tops[t.id], age = x.last ? dd(x.last, C.td) : null, pool = poolSet().has(t.id), req = ((D('visite/req') || {})[t.id] || {});
   const vlabel = S.sample || pool ? 'Visite' : (req.t && !req.del ? 'Angefordert' : 'Visite anfordern');
   return `<div class="trow" data-id="${esc(t.id)}"><div class="tn">${t.hy ? '<span class="hy">HY</span>' : ''}${esc(t.n)}${t.tags.filter(g => g !== 'onko').map(g => `<span class="tg">${TAGN[g]}</span>`).join('')}<small${x.faded ? ' class="fd"' : ''}>${showFach ? esc(FK[t.f].s) + ' · ' : ''}${x.last ? (x.faded ? 'verblasst, ' : '') + 'zuletzt ' + (age === 0 ? 'heute' : age === 1 ? 'gestern' : 'vor ' + de(age) + ' Tagen') : 'noch offen'}</small></div>
   <div class="tst">${[1, 2, 4].map((b, i) => `<button class="sbt b${b}" data-act="star" data-id="${esc(t.id)}" data-b="${b}" aria-pressed="${!!(x.m & b)}" title="${BITN[i]}">${STAR}<span>${BITN[i]}</span></button>`).join('')}${x.faded ? `<button class="sbt" data-act="refresh" data-id="${esc(t.id)}" title="Aufgefrischt">↻<span>Auffrischen</span></button>` : ''}<button class="sbt vi" data-act="visite" data-id="${esc(t.id)}">${vlabel}</button></div></div>`;
@@ -858,6 +978,171 @@ function renderStationen(C) {
   }
   $('#floors').innerHTML = h;
 }
+/* Lange Listen aktualisieren, ohne sie neu aufzubauen: nur geänderte Zeilen werden ersetzt, der Fokus bleibt erhalten */
+const fkey = el => ['act', 'id', 'b', 'r', 'f', 's', 'g', 'v', 'mt'].map(k => (el.dataset && el.dataset[k]) || '').join('|');
+function patch(box, parts) {
+  const keys = parts.map(x => x[0]), html = parts.map(x => x[1]), a = document.activeElement;
+  const fk = a && a !== document.body && box.contains(a) ? fkey(a) : null;
+  const same = box._k && box._k.length === keys.length && box.children.length === keys.length && keys.every((k, i) => k === box._k[i]);
+  if (same) { for (let i = 0; i < html.length; i++) if (html[i] !== box._h[i]) box.children[i].outerHTML = html[i]; }
+  else box.innerHTML = html.join('');
+  box._k = keys; box._h = html;
+  if (fk && !box.contains(document.activeElement)) { const el = $$('[data-act],[data-mt]', box).find(e => fkey(e) === fk); if (el) el.focus({ preventScroll: true }); }
+}
+
+/* ---------- Themen: alle Themen als eine Liste ---------- */
+const THF = [['alle', 'Alle'], ['hy', 'High-Yield'], ['leer', 'Ohne Stern'], ['offen', 'Nicht fertig'], ['voll', 'Drei Sterne'], ['fade', 'Verblasst']];
+const FACH_AZ = FACH.slice().sort((a, b) => a.n.localeCompare(b.n, 'de'));
+const FACH_W = FACH.slice().sort((a, b) => b.w - a.w || a.n.localeCompare(b.n, 'de'));
+function thMatch(t, C, q) {
+  const x = C.tops[t.id], f = S.thf;
+  if ((f === 'hy' && !t.hy) || (f === 'leer' && x.m) || (f === 'offen' && x.m === 7) || (f === 'voll' && x.m !== 7) || (f === 'fade' && !x.faded)) return false;
+  return q.length < 2 || t.n.toLowerCase().includes(q) || FK[t.f].n.toLowerCase().includes(q) || FK[t.f].st.toLowerCase().includes(q) || t.tags.some(g => TAGN[g].toLowerCase().includes(q));
+}
+function renderThemen(C) {
+  const q = S.thq.trim().toLowerCase(), key = [S.thf, q, S.thg].join('|');
+  /* Auswahl und Reihenfolge bleiben stehen, bis Filter, Suche oder Ordnung wechseln: ein Stern lässt keine Zeile wegspringen */
+  if (S.thKey !== key || !S.thIds) {
+    const arr = [...TOP.values()].filter(t => thMatch(t, C, q));
+    if (S.thg === 'az') arr.sort((a, b) => a.n.localeCompare(b.n, 'de'));
+    if (S.thg === 'alt') arr.sort((a, b) => { const la = C.tops[a.id].last || '9999', lb = C.tops[b.id].last || '9999'; return la < lb ? -1 : la > lb ? 1 : a.n.localeCompare(b.n, 'de'); });
+    S.thKey = key; S.thIds = arr.map(t => t.id); S.thSet = new Set(S.thIds);
+  }
+  const grouped = S.thg === 'fach' || S.thg === 'gew', open = q.length >= 2;
+  $('#thsum').textContent = `${de(TOP.size)} Themen in ${FACH.length} Fächern · ${de(C.topicsAny)} mit Stern · ${de(C.topics3)} mit allen drei Sternen`;
+  patch($('#thfilt'), THF.map(([k, n]) => ['f' + k, `<button class="fchip" data-act="thfilt" data-v="${k}" aria-pressed="${S.thf === k}">${n}</button>`])
+    .concat(grouped && !open ? [['all', `<button class="fchip dash" data-act="thall" data-v="${S.thClosed.size ? 'auf' : 'zu'}">${S.thClosed.size ? 'Alle Fächer aufklappen' : 'Alle Fächer zuklappen'}</button>`]] : []));
+  const parts = [];
+  if (grouped) {
+    for (const f of S.thg === 'fach' ? FACH_AZ : FACH_W) {
+      const ts = f.t.filter(t => S.thSet.has(t.id)); if (!ts.length) continue;
+      const x = C.fs[f.k], closed = S.thClosed.has(f.k) && !open;
+      parts.push(['h' + f.k, `<div class="tgh"><button class="tgb" data-act="thgrp" data-f="${f.k}" aria-expanded="${!closed}"><span class="car" aria-hidden="true">${closed ? '▸' : '▾'}</span><span class="tgn"><b>${esc(f.n)}</b><small>${esc(f.st)} · ${String(f.w).replace('.', ',')} % der Fragen · ${x.any} von ${x.n} Themen mit Stern${ts.length < f.t.length ? ' · ' + ts.length + ' im Filter' : ''}</small></span><span class="sb">${sbar(x)}</span><b class="tgp">${pc(x.p)}</b></button></div>`]);
+      if (!closed) ts.forEach(t => parts.push(['t' + t.id, topicRow(t, C)]));
+    }
+  } else S.thIds.forEach(id => parts.push(['t' + id, topicRow(TOP.get(id), C, true)]));
+  if (!parts.length) parts.push(['leer', '<p class="note">Keine Themen für diese Auswahl.</p>']);
+  $('#thcount').textContent = S.thIds.length === TOP.size ? `Alle ${de(TOP.size)} Themen` : `${de(S.thIds.length)} von ${de(TOP.size)} Themen`;
+  $('#thlist').classList.toggle('grp', grouped);
+  patch($('#thlist'), parts);
+}
+
+/* ---------- Meditricks: Katalog, eigene Liste, Bewertung ---------- */
+function mtSuggest(C) {
+  const L = Object.entries(C.mt.st), old = (a, b) => (a[1].last || '') < (b[1].last || '') ? -1 : 1;
+  const w = L.filter(([, x]) => x.r === 3).sort(old)[0]; if (w) return MT.items.get(w[0]).n + ' wiederholen';
+  const o = L.filter(([, x]) => !x.r).sort((a, b) => (a[1].a || '') < (b[1].a || '') ? -1 : 1)[0];
+  return o ? MT.items.get(o[0]).n : '';
+}
+const mtPass = (id, st) => { const it = MT.items.get(id), F = S.mtFl; return !(F.m2 && !it.m2) && !(F.k && !it.k) && !(F.neu && st[id]) && (S.mtf === '' || it.su.includes(+S.mtf)); };
+function mtBar(ids, st) {
+  const n = ids.length || 1; let g = 0, m = 0, w = 0, o = 0;
+  ids.forEach(id => { const x = st[id]; if (!x) return; if (x.r === 1) g++; else if (x.r === 2) m++; else if (x.r === 3) w++; else o++; });
+  return `<i class="g" style="width:${g / n * 100}%"></i><i class="m" style="width:${m / n * 100}%"></i><i class="w" style="width:${w / n * 100}%"></i><i class="o" style="width:${o / n * 100}%"></i>`;
+}
+function mtRow(id, C, ctx) {
+  const it = MT.items.get(id), x = C.mt.st[id];
+  const meta = [it.f ? it.f + ' Fakten' : '', it.m ? it.m + ' Min.' : '', ctx === 1 ? MT.subj[it.su[0]].n + ' › ' + it.sub : ctx === 2 ? it.sub : ''].filter(Boolean).join(' · ');
+  const badges = (it.k ? '<span class="mb k">Kompakt</span>' : '') + (!it.m2 && it.m1 ? '<span class="mb">Vorklinik</span>' : '');
+  const link = `<a class="mlk" href="https://www.meditricks.de/${encodeURIComponent(id)}/" target="_blank" rel="noopener" title="Bei Meditricks öffnen" aria-label="${esc(it.n)} bei Meditricks öffnen">↗</a>`;
+  if (!x) return `<div class="mrow"><label class="mck"><input type="checkbox" data-mt="sel" data-id="${esc(id)}"${S.mtSel.has(id) ? ' checked' : ''}><span class="mn"><span class="mt1">${esc(it.n)}</span>${badges}<small>${esc(meta)}</small></span></label>${link}</div>`;
+  const when = x.last ? (x.last === C.td ? 'heute' : x.last === addD(C.td, -1) ? 'gestern' : 'am ' + fD(x.last)) : '';
+  const stt = x.r ? `${MTR[x.r]} · bewertet ${when}${x.h.length > 1 ? ' · ' + x.h.length + '× angesehen' : ''}` : 'Auf deiner Liste, noch nicht bewertet';
+  return `<div class="mrow on r${x.r}"><span class="mdot" aria-hidden="true"></span><span class="mn"><span class="mt1">${esc(it.n)}</span>${badges}<small>${esc(meta)}${meta ? ' · ' : ''}<b class="mss">${esc(stt)}</b></small></span><span class="mrt">${[1, 2, 3].map(r => `<button class="rbt r${r}" data-act="mt-rate" data-id="${esc(id)}" data-r="${r}" aria-pressed="${x.r === r}">${MTR[r]}</button>`).join('')}<button class="rbt rx" data-act="mt-del" data-id="${esc(id)}" title="Von deiner Liste entfernen" aria-label="${esc(it.n)} von deiner Liste entfernen">✕</button>${link}</span></div>`;
+}
+function renderMeditricks(C) {
+  const M = C.mt, st = M.st, tot = MT.items.size, q = S.mtq.trim().toLowerCase(), pass = id => mtPass(id, st);
+  $('#mtsum').textContent = `${de(tot)} Meditricks aus ${MT.subj.length} klinischen Fächern · Katalog Stand ${MT_STAND}`;
+  $('#mtstat').innerHTML = `<div><b>${de(M.list)}</b><span>auf deiner Liste${M.off ? ', ' + de(M.off) + ' noch offen' : ''}</span></div><div><b class="okt">${de(M.gut)}</b><span>gut</span></div><div><b style="color:var(--warn)">${de(M.mit)}</b><span>mittel</span></div><div><b style="color:var(--red)">${de(M.wdh)}</b><span>wiederholen</span></div>`;
+  $('#mtprog').innerHTML = mtBar([...MT.items.keys()], st);
+  const V = [['kat', 'Katalog', tot], ['meine', 'Meine Liste', M.list]];
+  const FL = [['m2', 'Nur M2-Lernplan'], ['k', 'Nur Kompakt']].concat(S.mtv === 'kat' ? [['neu', 'Nur noch nicht auf der Liste']] : []);
+  const ST = [['alle', 'Alle', M.list], ['off', 'Noch offen', M.off], ['wdh', 'Wiederholen', M.wdh], ['mit', 'Mittel', M.mit], ['gut', 'Gut', M.gut]];
+  patch($('#mtchips'), V.map(([k, n, c]) => ['v' + k, `<button class="fchip" data-act="mtview" data-v="${k}" aria-pressed="${S.mtv === k}">${n} <span class="cnt">${de(c)}</span></button>`])
+    .concat([['s1', '<span class="cdiv" aria-hidden="true"></span>']], FL.map(([k, n]) => ['f' + k, `<button class="fchip" data-act="mtflt" data-v="${k}" aria-pressed="${!!S.mtFl[k]}">${n}</button>`]))
+    .concat(S.mtv === 'meine' ? [['s2', '<span class="csep" aria-hidden="true"></span>']].concat(ST.map(([k, n, c]) => ['s' + k, `<button class="fchip st-${k}" data-act="mtstat" data-v="${k}" aria-pressed="${S.mtS === k}">${n} <span class="cnt">${de(c)}</span></button>`])) : []));
+  const parts = [], grp = new Map();
+  const selBtn = (key, ids) => { const free = ids.filter(id => !st[id]); grp.set(key, free); if (!free.length) return ''; const all = free.every(id => S.mtSel.has(id)); return `<button class="btn sm ghost msa" data-act="mt-selall" data-g="${key}">${all ? 'Auswahl aufheben' : free.length === 1 ? 'Auswählen' : 'Alle ' + de(free.length) + ' auswählen'}</button>`; };
+  if (S.mtv === 'kat' && q.length < 2) {
+    for (const s of MT.subj) {
+      if (S.mtf !== '' && s.i !== +S.mtf) continue;
+      const ids = s.ids.filter(pass); if (!ids.length) continue;
+      const open = S.mtf !== '' || S.mtOpen.has(s.i), on = s.ids.filter(id => st[id]).length;
+      parts.push(['s' + s.i, `<div class="mgs"><button class="mgt" data-act="mt-open" data-s="${s.i}" aria-expanded="${open}"><span class="car" aria-hidden="true">${open ? '▾' : '▸'}</span><span class="tgn"><b>${esc(s.n)}</b><small>${de(s.ids.length)} Meditricks · ${de(on)} auf deiner Liste${ids.length < s.ids.length ? ' · ' + de(ids.length) + ' im Filter' : ''}</small></span><span class="sb mtb">${mtBar(s.ids, st)}</span></button>${open ? selBtn('s' + s.i, ids) : ''}</div>`]);
+      if (!open) continue;
+      for (const c of s.c) {
+        const us = c.u.map(u => [u, u.ids.filter(pass)]).filter(x => x[1].length); if (!us.length) continue;
+        parts.push(['c' + s.i + c.n, `<h3 class="mgc">${esc(c.n)}</h3>`]);
+        for (const [u, uids] of us) {
+          parts.push(['u' + u.g, `<div class="mgu"><span>${esc(u.n)}</span>${selBtn('u' + u.g, uids)}</div>`]);
+          uids.forEach(id => parts.push([u.g + ':' + id, mtRow(id, C, 0)]));
+        }
+      }
+    }
+    if (!parts.length) parts.push(['leer', '<p class="note">Keine Meditricks für diese Auswahl.</p>']);
+  } else if (S.mtv === 'kat') {
+    const hit = [...MT.items.values()].filter(it => it.q.includes(q) && pass(it.id)).sort((a, b) => a.n.localeCompare(b.n, 'de')).map(it => it.id), show = hit.slice(0, 150);
+    parts.push(['qh', `<div class="mgu"><span>${hit.length ? de(hit.length) + ' Treffer' + (hit.length > show.length ? ', die ersten ' + show.length : '') : 'Keine Treffer'}</span>${selBtn('q', show)}</div>`]);
+    show.forEach(id => parts.push(['q' + id, mtRow(id, C, 1)]));
+  } else {
+    /* Eigene Liste: Auswahl und Reihenfolge bleiben stehen, bis sich Filter oder Listengröße ändern */
+    const key = [S.mtS, q, S.mtf, !!S.mtFl.m2, !!S.mtFl.k, M.list].join('|');
+    if (S.mtKey !== key || !S.mtIds) {
+      const want = { alle: -1, off: 0, gut: 1, mit: 2, wdh: 3 }[S.mtS], so = S.mtf !== '' ? MT.subj[+S.mtf].ids : null;
+      const ids = Object.keys(st).filter(id => (want < 0 || st[id].r === want) && pass(id) && (q.length < 2 || MT.items.get(id).q.includes(q)));
+      if (S.mtS === 'wdh' || S.mtS === 'mit') ids.sort((a, b) => (st[a].last || '') < (st[b].last || '') ? -1 : (st[a].last || '') > (st[b].last || '') ? 1 : MT.items.get(a).o - MT.items.get(b).o);
+      else ids.sort((a, b) => so ? so.indexOf(a) - so.indexOf(b) : MT.items.get(a).o - MT.items.get(b).o);
+      S.mtKey = key; S.mtIds = ids;
+    }
+    const ids = S.mtIds.filter(id => st[id]);
+    if (S.mtS === 'wdh' || S.mtS === 'mit') {
+      if (ids.length) parts.push(['hint', `<div class="mgu"><span>Älteste Bewertung zuerst. Nochmal ansehen und neu bewerten.</span></div>`]);
+      ids.forEach(id => parts.push(['m' + id, mtRow(id, C, 1)]));
+    } else {
+      let cur = -1;
+      for (const id of ids) { const s = S.mtf !== '' ? +S.mtf : MT.items.get(id).su[0]; if (s !== cur) { cur = s; parts.push(['h' + s, `<h3 class="mgc">${esc(MT.subj[s].n)}</h3>`]); } parts.push(['m' + id, mtRow(id, C, 2)]); }
+    }
+    if (!parts.length) parts.push(['leer', `<p class="note">${!M.list ? 'Deine Liste ist noch leer. Wähle im Katalog Meditricks aus und füge sie hinzu.' : S.mtS === 'wdh' ? 'Nichts zu wiederholen.' : 'Keine Meditricks für diese Auswahl.'}</p>`]);
+  }
+  S.mtGrp = grp;
+  patch($('#mtlist'), parts);
+  renderMtBar();
+}
+function renderMtBar() {
+  const b = $('#mtbar'); if (!b) return;
+  if (S.C) for (const id of [...S.mtSel]) if (S.C.mt.st[id] || !MT.items.has(id)) S.mtSel.delete(id);
+  const n = S.mtSel.size; b.hidden = !n || S.view !== 'meditricks'; if (!n) return;
+  const h = `<b class="mbn">${n === 1 ? '1 Meditrick' : de(n) + ' Meditricks'} ausgewählt</b><button class="btn pri sm" data-act="mt-add" data-r="0"><span class="ldsk">Zur Liste hinzufügen</span><span class="lmob">Hinzufügen</span></button><span class="mbl">oder gleich bewerten:</span><button class="btn sm rb1" data-act="mt-add" data-r="1">Gut</button><button class="btn sm rb2" data-act="mt-add" data-r="2">Mittel</button><button class="btn sm rb3" data-act="mt-add" data-r="3">Wiederholen</button><button class="btn sm ghost mbx" data-act="mt-clear" aria-label="Auswahl aufheben">✕<span> Auswahl aufheben</span></button>`;
+  if (b._h !== h) { b.innerHTML = h; b._h = h; }
+}
+function mtAdd(r) {
+  const C = S.C, td = today(), upd = {};
+  for (const id of S.mtSel) if (MT.items.has(id) && !C.mt.st[id]) upd[id] = { r, a: td, h: r ? [[td, r]] : [] };
+  S.mtSel.clear(); const n = Object.keys(upd).length;
+  if (!n) { renderMeditricks(C); return; }
+  setMany('side/mt', upd);
+  toast(r ? '+' + de(8 * n) : '', `${n === 1 ? '1 Meditrick' : de(n) + ' Meditricks'} ${r ? 'als „' + MTR[r] + '“ abgehakt' : 'auf deine Liste gesetzt'}`);
+}
+function mtRate(id, r) {
+  const e = (D('side/mt') || {})[id], it = MT.items.get(id); if (!e || e.del || !it || !(r >= 1 && r <= 3)) return;
+  const td = today(), h = (Array.isArray(e.h) ? e.h : []).slice(), last = h[h.length - 1]; let xp = 0, undo = false;
+  if (last && last[0] === td) { if (last[1] === r) { h.pop(); undo = true; } else h[h.length - 1] = [td, r]; }
+  else { h.push([td, r]); xp = h.length === 1 ? 8 : 5; if (h.length > 1 && r === 1 && h[h.length - 2][1] === 3) xp += 5; }
+  setKey('side/mt', id, { r: h.length ? h[h.length - 1][1] : 0, a: e.a || td, h: h.slice(-60) });
+  toast(xp ? '+' + xp : '', undo ? 'Bewertung von heute zurückgenommen: ' + esc(it.n) : `${MTR[r]}: ${esc(it.n)}`);
+}
+function mtDel(id) {
+  const e = (D('side/mt') || {})[id], it = MT.items.get(id); if (!e || e.del || !it) return;
+  S.mtUndo = { id, e: clean(e) };
+  setKey('side/mt', id, Object.assign({}, e, { del: 1 }));
+  toast('', `Von deiner Liste entfernt: ${esc(it.n)} <button class="tbtn" data-act="mt-undo">Rückgängig</button>`, 7000);
+}
+function mtUndo() {
+  const u = S.mtUndo; if (!u) return; S.mtUndo = null;
+  const x = Object.assign({}, u.e); delete x.del; delete x.t;
+  setKey('side/mt', u.id, x); toast('', 'Wieder auf deiner Liste: ' + esc(MT.items.get(u.id).n));
+}
+
 function renderPlan(C) {
   const c = C.c, pl = C.pl, td = C.td;
   const first = monday(pl.start), last = addD(EXAM, 2), doneBy = {};
@@ -894,7 +1179,7 @@ function renderKarriere(C) {
   const onN = C.achs.filter(a => a.on).length;
   $('#careerview').innerHTML = `<div class="row2"><h1 style="font-size:40px">Karriere</h1><span class="muted">${de(C.xp)} XP · ${esc(li.L[1])}</span></div>
   <div class="g2 sec"><div class="card"><h2>Woher deine XP kommen</h2><div class="xpb">${Object.entries(C.xpB).map(([k, v]) => `<div><span>${k}</span><span class="bar1"><i style="width:${v / mxB * 100}%"></i></span><em>${de(v)}</em></div>`).join('')}</div>
-  <p class="note">Sterne: Gelesen 15, Gemerkt 25, Gekreuzt 40 XP, bei High-Yield mal 1,5. Kapitel 10, Meditrick 8, Kreuzfrage 1 (+25 ab 70 %), 5 Anki-Karten 1, Visite 50, Lerntag 60, Tagesaufgabe 20.</p></div>
+  <p class="note">Sterne: Gelesen 15, Gemerkt 25, Gekreuzt 40 XP, bei High-Yield mal 1,5. Kapitel 10, Meditrick abhaken 8 (jede Wiederholung 5, von „wiederholen“ auf „gut“ 5 extra), Kreuzfrage 1 (+25 ab 70 %), 5 Anki-Karten 1, Visite 50, Lerntag 60, Tagesaufgabe 20.</p></div>
   <div class="card"><h2>Karriereleiter</h2><div class="lad">${LEVELS.map((L, i) => `<div class="lv${i === C.lv ? ' cur' : i > C.lv ? ' lock' : ''}"><div class="n">${i + 1}</div><div><b><span class="dot" style="background:${STAGES[L[2]]}"></span>${esc(L[1])}</b><small>${esc(L[3])}</small></div><span class="muted nw">${de(L[0])} XP</span></div>`).join('')}</div></div></div>
   <div class="card sec"><div class="row2"><h2>Side Quests</h2><span class="muted">${C.sides.filter(s => s.on).length} von ${C.sides.length} geschafft</span></div>${C.sides.map(s => `<div class="sq${s.on ? ' done' : ''}"><div><b>${esc(s.name)}</b><small>${esc(s.desc)}</small><div class="bar1" style="margin-top:6px;max-width:420px"><i style="width:${s.cur / s.goal * 100}%"></i></div><small>${de(s.cur)} von ${de(s.goal)}</small></div><div style="text-align:right"><div class="xp">+${de(s.xp)} XP</div>${s.manual && !s.on ? `<button class="btn sm" data-act="side-inc" data-id="${s.id}">+1</button>` : ''}${s.manual && s.cur > 0 ? `<button class="btn sm ghost" data-act="side-dec" data-id="${s.id}" aria-label="Eins zurück">−1</button>` : ''}</div></div>`).join('')}</div>
   <div class="sec"><div class="row2"><h2>Erfolge</h2><span class="muted">${onN} von ${C.achs.length} freigeschaltet</span></div>${cats.map(cat => { const list = C.achs.filter(a => a.cat === cat); return `<h3 style="margin:18px 0 8px">${esc(cat)} <span class="muted" style="font:500 14px Barlow,sans-serif">${list.filter(a => a.on).length}/${list.length}</span></h3><div class="ach">${list.map(a => { const hide = a.secret && !a.on, ad = (D('ach/main') || {})[a.id]; return `<div class="a1${a.on ? ' on' : ''}${a.on && cat === 'Stationen' && C.fs[a.id.slice(3)] && C.fs[a.id.slice(3)].full === C.fs[a.id.slice(3)].n ? ' gold' : ''}"><div class="ic">${a.on ? '★' : hide ? '?' : Math.floor(a.cur / a.goal * 100) + '%'}</div><div><b>${hide ? 'Geheimer Erfolg' : esc(a.name)}</b><small>${hide ? 'Wird sichtbar, sobald du ihn schaffst.' : esc(a.desc)}${a.on && ad && ad.d ? ' · seit ' + fD(ad.d) : ''} · ${de(a.xp)} XP</small>${!a.on && !hide ? `<div class="pb"><i style="width:${a.cur / a.goal * 100}%"></i></div>` : ''}</div></div>`; }).join('')}</div>`; }).join('')}</div>`;
@@ -1017,9 +1302,9 @@ function addLog(o, quiet) {
   const n = +o.n || 0, xp = o.k === 'kap' ? 10 * n : o.k === 'mt' ? 8 * n : o.k === 'kz' ? n + (n >= 20 ? (o.p >= 70 ? 25 : o.p >= 60 ? 10 : 0) : 0) : o.k === 'ak' ? Math.floor(n / 5) : 0;
   toast(xp ? '+' + de(xp) : '', esc(KIND[o.k]) + ' eingetragen');
 }
-function toast(big, html) {
+function toast(big, html, ms) {
   const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = (big ? `<b>${esc(big)}</b>` : '') + `<span>${html}</span>`;
-  const box = $('#toasts'); box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), 3800);
+  const box = $('#toasts'); box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), ms || 3800);
 }
 function levelUp(lv) { if (!S.open) openModal('lvup', lv); else toast('Level ' + (lv + 1), 'Beförderung: <b style="color:#fff;font:inherit">' + esc(LEVELS[lv][1]) + '</b>'); }
 document.addEventListener('click', async e => {
@@ -1036,6 +1321,7 @@ document.addEventListener('click', async e => {
   else if (a === 'filt') { S.filt = el.dataset.v; if (S.open) renderOpen(C); if (S.view === 'stationen') renderStationen(C); }
   else if (a === 'f-topic') { S.sq = ''; openModal('search', 'topic'); }
   else if (a === 'f-vi') { S.sq = ''; openModal('search', 'visite'); }
+  else if (a === 'f-mt') { if (S.open) closeModal(); if (el.dataset.v === 'q' && (C.mt.wdh || C.mt.off)) { S.mtv = 'meine'; S.mtS = C.mt.wdh ? 'wdh' : 'off'; } if (location.hash === '#meditricks') renderMeditricks(C); else location.hash = '#meditricks'; }
   else if (a.startsWith('f-')) openModal('form', a.slice(2));
   else if (a === 'q-toggle') { const td = today(), k = td + ':' + el.dataset.q, ex = (D('quests/' + month(td)) || {})[k]; setKey('quests/' + month(td), k, ex && !ex.del ? { del: 1 } : {}); }
   else if (a === 'lt-done') { const n = C.pl.doneN + 1; if (n > C.pl.lt) return; setKey('plan/main', 'lt' + n, { d: today() }); toast('+60', `Lerntag ${n} geschafft`); }
@@ -1044,6 +1330,19 @@ document.addEventListener('click', async e => {
   else if (a === 'set-save') { setCfg({ name: $('#s-name').value.trim().slice(0, 24) || 'Marcel', fade: Math.max(14, Math.min(365, +$('#s-fade').value || 60)), m2: $('#s-m2').checked }); toast('', 'Gespeichert'); }
   else if (a === 'backup') { try { await navigator.clipboard.writeText(JSON.stringify({ v: 1, at: new Date().toISOString(), docs: S.docs })); toast('', 'Sicherung in die Zwischenablage kopiert'); } catch (err) { toast('', 'Kopieren hat nicht geklappt'); } }
   else if (a === 'log-del') { const p = el.dataset.p, e0 = (D(p) || {})[id]; if (e0) setKey(p, id, Object.assign({}, e0, { del: 1 })); }
+  else if (a === 'thfilt') { S.thf = el.dataset.v; renderThemen(C); }
+  else if (a === 'thgrp') { const f = el.dataset.f; if (S.thClosed.has(f)) S.thClosed.delete(f); else S.thClosed.add(f); renderThemen(C); }
+  else if (a === 'thall') { if (el.dataset.v === 'zu') FACH.forEach(f => S.thClosed.add(f.k)); else S.thClosed.clear(); renderThemen(C); }
+  else if (a === 'mtview') { S.mtv = el.dataset.v; if (S.mtv !== 'kat') S.mtFl.neu = false; renderMeditricks(C); }
+  else if (a === 'mtstat') { S.mtS = el.dataset.v; renderMeditricks(C); }
+  else if (a === 'mtflt') { const v = el.dataset.v; S.mtFl[v] = !S.mtFl[v]; renderMeditricks(C); }
+  else if (a === 'mt-open') { const i = +el.dataset.s; if (S.mtOpen.has(i)) S.mtOpen.delete(i); else S.mtOpen.add(i); renderMeditricks(C); }
+  else if (a === 'mt-selall') { const ids = S.mtGrp.get(el.dataset.g) || [], all = ids.length && ids.every(x => S.mtSel.has(x)); ids.forEach(x => { if (all) S.mtSel.delete(x); else S.mtSel.add(x); }); renderMeditricks(C); }
+  else if (a === 'mt-add') mtAdd(+el.dataset.r || 0);
+  else if (a === 'mt-clear') { S.mtSel.clear(); renderMeditricks(C); }
+  else if (a === 'mt-rate') mtRate(id, +el.dataset.r);
+  else if (a === 'mt-del') mtDel(id);
+  else if (a === 'mt-undo') { el.disabled = true; mtUndo(); }
   else if (a === 'side-inc' || a === 'side-dec') { const cur = ((D('side/main') || {})[id] || {}).c || 0; setKey('side/main', id, { c: Math.max(0, cur + (a === 'side-inc' ? 1 : -1)) }); }
 });
 document.addEventListener('submit', e => {
@@ -1054,7 +1353,15 @@ document.addEventListener('submit', e => {
   else addLog({ k, n, f, d });
   closeModal();
 });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.mt === 'sel') { const id = t.dataset.id; if (t.checked) S.mtSel.add(id); else S.mtSel.delete(id); $$('input[data-mt="sel"]').forEach(x => { if (x.dataset.id === id) x.checked = t.checked; }); renderMeditricks(S.C); }
+  else if (t.id === 'thg') { S.thg = t.value; renderThemen(S.C); }
+  else if (t.id === 'mtf') { S.mtf = t.value; renderMeditricks(S.C); }
+});
 document.addEventListener('input', e => {
+  if (e.target.id === 'thq') { S.thq = e.target.value; renderThemen(S.C); }
+  if (e.target.id === 'mtq') { S.mtq = e.target.value; renderMeditricks(S.C); }
   if (e.target.id === 'tq') { S.q = e.target.value; renderStationen(S.C); }
   if (e.target.id === 'sq') { S.sq = e.target.value; renderOpen(S.C); }
 });
@@ -1062,7 +1369,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('room')) { e.preventDefault(); openModal('station', e.target.dataset.f); }
 });
-function route() { const h = (location.hash || '#heute').slice(1); S.view = ['heute', 'stationen', 'dienstplan', 'karriere', 'logbuch'].includes(h) ? h : 'heute'; if (S.C) { renderHeader(S.C); renderView(S.C); } window.scrollTo(0, 0); }
+function route() { const h = (location.hash || '#heute').slice(1); S.view = VIEWS.includes(h) ? h : 'heute'; S.thIds = null; if (S.C) { renderHeader(S.C); renderView(S.C); } renderMtBar(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);
 
 /* ---------- Sync-Knopf (nur in Claude) ---------- */
@@ -1119,10 +1426,12 @@ window.kqSummary = () => {
     heute: (C.qday[td] || { dn: 0 }).dn, lerntage: C.pl.doneN, puffer: C.pl.left, erfolgeLetzte7Tage: Object.entries(ad).filter(([k, e]) => k !== 't' && e && e.d && dd(e.d, td) <= 7).map(([k]) => (C.achs.find(a => a.id === k) || {}).name).filter(Boolean),
     woche: (() => { let x = 0, s = 0, kz = 0; for (let i = 0; i < 7; i++) { const d = addD(td, -i), a = C.act[d]; if (a) { x += a.xp; s += a.st; kz += a.kz; } } return { xp: x, sterne: s, fragen: kz }; })(),
     schwaechsteStationen: FACH.map(f => ({ f, x: f.w * (1 - C.fs[f.k].pe) })).sort((a, b) => b.x - a.x).slice(0, 3).map(({ f }) => f.st + ' (' + pc(C.fs[f.k].p) + ')'),
-    visiteAnfragen: req, visiteTipps: tipp };
+    visiteAnfragen: req, visiteTipps: tipp,
+    meditricks: { liste: C.mt.list, gut: C.mt.gut, mittel: C.mt.mit, wiederholen: C.mt.wdh, offen: C.mt.off, zuWiederholen: Object.entries(C.mt.st).filter(([, x]) => x.r === 3).sort((a, b) => (a[1].last || '') < (b[1].last || '') ? -1 : 1).slice(0, 5).map(([id]) => MT.items.get(id).n) } };
 };
 
 /* ---------- Start ---------- */
+$('#mtf').innerHTML = '<option value="">Alle Fächer</option>' + MT.subj.map(s => `<option value="${s.i}">${esc(s.n)} (${s.ids.length})</option>`).join('');
 route();
 S.C = calc(); refresh();
 const cl = window.claude;
@@ -1134,12 +1443,12 @@ else if (cl && typeof cl.use === 'function') {
   cl.use('db').then(db => {
     if (!db) { S.mode = 'local'; S.docs = loc || {}; S.loaded = true; setStore(storeOk()); refresh(); return; }
     S.db = db; S.mode = 'db'; setStore(storeOk());
-    const timer = setTimeout(() => { if (!S.loaded) setStore('Daten noch nicht erreichbar, bitte später neu laden'); }, 10000);
+    const timer = setTimeout(() => { if (S.loaded) return; if (S.colsSeen.size) { S.loaded = true; S.prev = null; S.thIds = null; S.mtIds = null; setStore(storeOk()); refresh(); } else setStore('Daten noch nicht erreichbar, bitte später neu laden'); }, 10000);
     for (const c of COLS) db.collection(c).onSnapshot(snap => {
       const remote = {}; snap.docs.forEach(d => { remote[c + '/' + d.id] = clean(d.data()); });
       ingest(remote, c + '/');
       if (!(snap.metadata && snap.metadata.fromCache)) S.colsSeen.add(c);
-      if (!S.loaded && S.colsSeen.size === COLS.length) { S.loaded = true; clearTimeout(timer); S.prev = null; setStore(storeOk()); }
+      if (!S.loaded && S.colsSeen.size === COLS.length) { S.loaded = true; clearTimeout(timer); S.prev = null; S.thIds = null; S.mtIds = null; setStore(storeOk()); }
       refresh(); showSync();
     }, err => { const code = err && err.code; setStore(code === 'quota_exceeded' ? 'Speicher voll' : 'Speicherfehler: ' + String((err && err.message) || code).slice(0, 60)); });
   }).catch(() => { S.mode = 'local'; S.docs = loc || {}; S.loaded = true; setStore(storeOk()); refresh(); });
